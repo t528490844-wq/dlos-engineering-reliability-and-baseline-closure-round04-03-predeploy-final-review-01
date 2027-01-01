@@ -1,0 +1,36 @@
+  [     1s] pid=11492 ws=157.16 (priv=83.88 mapped=12.89 image=60.39 shared=71.53) commit=741.82
+   committed: {"image:R": 88.9, "image:RW": 1.34, "image:RX": 307.63, "image:WCOPY": 3.8, "mapped:NOACCESS": 68.66, "mapped:R": 150.99, "mapped:RW": 29.68, "private:R": 1.56, "private:RW": 86.75, "private:RWX": 2.5, "private:RX": 0.01}
+   big: {"base": "0x7ff5b7904000", "size_mb": 52.5, "type": "mapped", "prot": "NOACCESS", "name": ""}
+   big: {"base": "0x287dd260000", "size_mb": 35.9, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"}
+   big: {"base": "0x384c02000000", "size_mb": 28.25, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x287f3300000", "size_mb": 18.79, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"}
+   big: {"base": "0x287f1410000", "size_mb": 17.47, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"}
+   big: {"base": "0x287f5880000", "size_mb": 16.95, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\NotoSansSC-VF.ttf"}
+   big: {"base": "0x287f0320000", "size_mb": 16.1, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"}
+   big: {"base": "0x287dc3b0000", "size_mb": 11.7, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"}
+  [   301s] pid=11492 ws=152.84 (priv=80.95 mapped=11.1 image=60.79 shared=70.12) commit=760.79
+  [   601s] pid=11492 ws=157.6 (priv=85.56 mapped=11.12 image=60.91 shared=70.26) commit=765.83
+  [   901s] pid=11492 ws=156.2 (priv=84.12 mapped=11.12 image=60.96 shared=70.31) commit=764.31
+  [  1201s] pid=11492 ws=157.46 (priv=85.29 mapped=11.13 image=61.04 shared=70.4) commit=765.12
+  [  1501s] pid=11492 ws=159.08 (priv=86.86 mapped=11.14 image=61.09 shared=70.45) commit=767.25
+  [  1801s] pid=11492 ws=136.25 (priv=64.13 mapped=11.06 image=61.05 shared=70.49) commit=752.41
+  [  2101s] pid=11492 ws=140.26 (priv=68.54 mapped=11.06 image=60.66 shared=70.54) commit=757.37
+  [  2401s] pid=11492 ws=138.55 (priv=66.86 mapped=11.06 image=60.63 shared=70.55) commit=760.8
+  [  2701s] pid=11492 ws=140.49 (priv=68.82 mapped=11.06 image=60.6 shared=70.56) commit=763.04
+  [  3001s] pid=11492 ws=137.93 (priv=66.38 mapped=11.06 image=60.48 shared=71.12) commit=762.9
+  [  3301s] pid=11492 ws=139.57 (priv=68.02 mapped=11.06 image=60.49 shared=71.12) commit=764.74
+  [  3601s] pid=11492 ws=131.53 (priv=59.94 mapped=11.06 image=60.52 shared=71.14) commit=753.88
+  [  3901s] pid=11492 ws=133.65 (priv=62.02 mapped=11.07 image=60.56 shared=72.24) commit=755.86
+  [  4201s] pid=11492 ws=135.32 (priv=63.68 mapped=11.07 image=60.57 shared=72.25) commit=757.55
+saved: .uishot/region-fix2-renderer.json samples: 15
+
+=== Δ over 4200s (1.17h) ===
+ws_total 157.16 -> 135.32  Δ-21.84 MB  (-18.7 MB/h)
+ws_private 83.88 -> 63.68  Δ-20.20 MB  (-17.3 MB/h)
+ws_mapped  12.89 -> 11.07  Δ-1.82 MB  (-1.6 MB/h)
+ws_image   60.39 -> 60.57  Δ+0.18 MB  (+0.2 MB/h)
+ws_shared 71.53 -> 72.25  Δ+0.72
+ws_priv_only 85.63 -> 63.07  Δ-22.56
+committed_total 741.82 -> 757.55  Δ+15.73 MB  (+13.5 MB/h)
+  committed[mapped:RW       ]     29.68 ->     49.68  Δ  +20.00 MB (+17.1 MB/h)
+  committed[private:RW      ]     86.75 ->     82.47  Δ   -4.28 MB (-3.7 MB/h)

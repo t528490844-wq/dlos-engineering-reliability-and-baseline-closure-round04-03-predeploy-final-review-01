@@ -1,0 +1,18 @@
+instrument: installed
+{"ts": "2026-12-18 22:12:41", "mode": "app", "root_pid": null, "gpu_pid": null, "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+[0.00h] proc:  gpu=NoneMB
+[0.08h] proc:  gpu=NoneMB
+[0.17h] proc:  gpu=NoneMB
+[0.25h] proc:  gpu=NoneMB
+[0.33h] proc:  gpu=NoneMB
+[0.42h] proc:  gpu=NoneMB
+[0.50h] proc:  gpu=NoneMB
+[0.58h] proc:  gpu=NoneMB
+[0.67h] proc:  gpu=NoneMB
+[0.75h] proc:  gpu=NoneMB
+[0.83h] proc:  gpu=NoneMB
+[0.92h] proc:  gpu=NoneMB
+[1.00h] proc:  gpu=NoneMB
+[1.08h] proc:  gpu=NoneMB
+[1.17h] proc:  gpu=NoneMB
+done {"t": 4320.0, "frames": 251864, "sum_ms": 4320395.6, "hitches": 1390, "samples": 2160, "errs": 0}

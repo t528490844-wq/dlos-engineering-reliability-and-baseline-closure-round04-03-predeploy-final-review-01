@@ -1,0 +1,2549 @@
+{
+ "tag": "app8h-gpu",
+ "profile": "jarvis-leak-app",
+ "role": "gpu",
+ "minutes": 20.0,
+ "interval": 60.0,
+ "samples": [
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 303.4,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 460.71,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1058,
+    "mapped:RW": 4012,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1357.0,
+   "ws_total_mb": 61.82,
+   "ws_by_type_mb": {
+    "private": 38.59,
+    "mapped": 10.41,
+    "image": 12.82
+   },
+   "ws_shared_mb": 22.23,
+   "ws_private_only_mb": 39.59,
+   "ws_valid_pages": 15826,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14506000000",
+     "size_mb": 22.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 16.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145050a0000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ee000000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 0.9,
+   "ts": "19:44:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 304.27,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 465.11,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1029,
+    "mapped:RW": 4026,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1362.27,
+   "ws_total_mb": 49.66,
+   "ws_by_type_mb": {
+    "private": 34.77,
+    "mapped": 4.65,
+    "image": 10.24
+   },
+   "ws_shared_mb": 14.4,
+   "ws_private_only_mb": 35.26,
+   "ws_valid_pages": 12712,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 24.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145050a0000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ee000000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1451dbb0000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 61.9,
+   "ts": "19:45:46"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 305.4,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 462.8,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1031,
+    "mapped:RW": 4044,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1361.08,
+   "ws_total_mb": 53.06,
+   "ws_by_type_mb": {
+    "private": 35.39,
+    "mapped": 5.66,
+    "image": 12.01
+   },
+   "ws_shared_mb": 16.82,
+   "ws_private_only_mb": 36.24,
+   "ws_valid_pages": 13584,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 19.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ee000000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1451dbb0000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1451e930000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 121.6,
+   "ts": "19:46:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 306.4,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 495.27,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1024,
+    "mapped:RW": 4060,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1394.55,
+   "ws_total_mb": 50.57,
+   "ws_by_type_mb": {
+    "private": 35.12,
+    "mapped": 4.91,
+    "image": 10.55
+   },
+   "ws_shared_mb": 14.95,
+   "ws_private_only_mb": 35.62,
+   "ws_valid_pages": 12947,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14480d80000",
+     "size_mb": 18.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 18.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 182.4,
+   "ts": "19:47:46"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 307.46,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 473.15,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1045,
+    "mapped:RW": 4077,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1373.5,
+   "ws_total_mb": 52.62,
+   "ws_by_type_mb": {
+    "private": 35.8,
+    "mapped": 6.2,
+    "image": 10.61
+   },
+   "ws_shared_mb": 16.31,
+   "ws_private_only_mb": 36.31,
+   "ws_valid_pages": 13471,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14480d80000",
+     "size_mb": 18.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 241.0,
+   "ts": "19:48:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 308.59,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 444.54,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1040,
+    "mapped:RW": 4095,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1346.01,
+   "ws_total_mb": 54.49,
+   "ws_by_type_mb": {
+    "private": 35.83,
+    "mapped": 7.61,
+    "image": 11.05
+   },
+   "ws_shared_mb": 18.13,
+   "ws_private_only_mb": 36.36,
+   "ws_valid_pages": 13949,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14480d80000",
+     "size_mb": 18.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 300.7,
+   "ts": "19:49:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 309.46,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 464.64,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1057,
+    "mapped:RW": 4109,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1366.98,
+   "ws_total_mb": 56.57,
+   "ws_by_type_mb": {
+    "private": 36.81,
+    "mapped": 8.65,
+    "image": 11.11
+   },
+   "ws_shared_mb": 19.23,
+   "ws_private_only_mb": 37.34,
+   "ws_valid_pages": 14482,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 19.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 19.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 18.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 361.0,
+   "ts": "19:50:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 310.59,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 478.08,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1044,
+    "mapped:RW": 4127,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1381.55,
+   "ws_total_mb": 71.75,
+   "ws_by_type_mb": {
+    "private": 36.52,
+    "mapped": 22.51,
+    "image": 12.73
+   },
+   "ws_shared_mb": 34.36,
+   "ws_private_only_mb": 37.39,
+   "ws_valid_pages": 18368,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 19.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 19.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 421.5,
+   "ts": "19:51:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 311.71,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 493.51,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1026,
+    "mapped:RW": 4145,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1398.11,
+   "ws_total_mb": 74.67,
+   "ws_by_type_mb": {
+    "private": 38.33,
+    "mapped": 23.62,
+    "image": 12.72
+   },
+   "ws_shared_mb": 35.47,
+   "ws_private_only_mb": 39.2,
+   "ws_valid_pages": 19115,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 19.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 19.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 481.0,
+   "ts": "19:52:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 312.77,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 434.61,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1064,
+    "mapped:RW": 4162,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1340.27,
+   "ws_total_mb": 74.12,
+   "ws_by_type_mb": {
+    "private": 36.72,
+    "mapped": 24.67,
+    "image": 12.73
+   },
+   "ws_shared_mb": 36.53,
+   "ws_private_only_mb": 37.59,
+   "ws_valid_pages": 18975,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 540.8,
+   "ts": "19:53:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 313.84,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 482.38,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1065,
+    "mapped:RW": 4179,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1389.11,
+   "ws_total_mb": 75.94,
+   "ws_by_type_mb": {
+    "private": 37.47,
+    "mapped": 25.74,
+    "image": 12.73
+   },
+   "ws_shared_mb": 37.59,
+   "ws_private_only_mb": 38.34,
+   "ws_valid_pages": 19440,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 19.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 18.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 601.1,
+   "ts": "19:54:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 314.9,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 515.19,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1091,
+    "mapped:RW": 4196,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1422.97,
+   "ws_total_mb": 81.0,
+   "ws_by_type_mb": {
+    "private": 39.87,
+    "mapped": 26.85,
+    "image": 14.28
+   },
+   "ws_shared_mb": 40.25,
+   "ws_private_only_mb": 40.75,
+   "ws_valid_pages": 20736,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 661.6,
+   "ts": "19:55:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 315.9,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 472.64,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1047,
+    "mapped:RW": 4212,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1381.43,
+   "ws_total_mb": 80.64,
+   "ws_by_type_mb": {
+    "private": 38.5,
+    "mapped": 27.86,
+    "image": 14.28
+   },
+   "ws_shared_mb": 41.25,
+   "ws_private_only_mb": 39.38,
+   "ws_valid_pages": 20643,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 25.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 720.9,
+   "ts": "19:56:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 316.96,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 472.64,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1048,
+    "mapped:RW": 4229,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1382.5,
+   "ws_total_mb": 81.96,
+   "ws_by_type_mb": {
+    "private": 38.64,
+    "mapped": 28.94,
+    "image": 14.38
+   },
+   "ws_shared_mb": 42.43,
+   "ws_private_only_mb": 39.53,
+   "ws_valid_pages": 20982,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145025c0000",
+     "size_mb": 16.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 781.1,
+   "ts": "19:57:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 317.96,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 456.14,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1082,
+    "mapped:RW": 4245,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1367.0,
+   "ws_total_mb": 83.91,
+   "ws_by_type_mb": {
+    "private": 39.55,
+    "mapped": 29.98,
+    "image": 14.38
+   },
+   "ws_shared_mb": 43.46,
+   "ws_private_only_mb": 40.44,
+   "ws_valid_pages": 21480,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 840.8,
+   "ts": "19:58:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 318.9,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 484.54,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1052,
+    "mapped:RW": 4260,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1396.32,
+   "ws_total_mb": 83.82,
+   "ws_by_type_mb": {
+    "private": 38.51,
+    "mapped": 30.93,
+    "image": 14.38
+   },
+   "ws_shared_mb": 44.42,
+   "ws_private_only_mb": 39.4,
+   "ws_valid_pages": 21458,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 900.9,
+   "ts": "19:59:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 320.09,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 479.14,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1059,
+    "mapped:RW": 4279,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1392.12,
+   "ws_total_mb": 85.4,
+   "ws_by_type_mb": {
+    "private": 38.96,
+    "mapped": 32.07,
+    "image": 14.38
+   },
+   "ws_shared_mb": 45.55,
+   "ws_private_only_mb": 39.85,
+   "ws_valid_pages": 21863,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 961.0,
+   "ts": "20:00:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 321.09,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 444.97,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1042,
+    "mapped:RW": 4295,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1358.95,
+   "ws_total_mb": 85.88,
+   "ws_by_type_mb": {
+    "private": 38.42,
+    "mapped": 33.08,
+    "image": 14.38
+   },
+   "ws_shared_mb": 46.56,
+   "ws_private_only_mb": 39.31,
+   "ws_valid_pages": 21984,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 1020.6,
+   "ts": "20:01:44"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 322.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 448.46,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1056,
+    "mapped:RW": 4312,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1363.5,
+   "ws_total_mb": 87.2,
+   "ws_by_type_mb": {
+    "private": 38.64,
+    "mapped": 34.18,
+    "image": 14.38
+   },
+   "ws_shared_mb": 47.67,
+   "ws_private_only_mb": 39.54,
+   "ws_valid_pages": 22324,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 1080.8,
+   "ts": "20:02:45"
+  },
+  {
+   "pid": 18592,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.68,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 65.39,
+    "mapped:R": 31.75,
+    "mapped:RW": 323.27,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 492.41,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 1045,
+    "mapped:RW": 4330,
+    "mapped:R": 76,
+    "private:RX": 2,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 37,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 159,
+    "image:WCOPY": 107
+   },
+   "committed_total_mb": 1408.57,
+   "ws_total_mb": 90.83,
+   "ws_by_type_mb": {
+    "private": 41.14,
+    "mapped": 35.31,
+    "image": 14.38
+   },
+   "ws_shared_mb": 48.8,
+   "ws_private_only_mb": 42.03,
+   "ws_valid_pages": 23252,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.25,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x144fa800000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144f9000000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ccc0000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145062c0000",
+     "size_mb": 18.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x144ec000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145099c0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1450ecc0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14500b80000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14520430000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x14521b70000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x145232b0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 1141.1,
+   "ts": "20:03:45"
+  }
+ ]
+}

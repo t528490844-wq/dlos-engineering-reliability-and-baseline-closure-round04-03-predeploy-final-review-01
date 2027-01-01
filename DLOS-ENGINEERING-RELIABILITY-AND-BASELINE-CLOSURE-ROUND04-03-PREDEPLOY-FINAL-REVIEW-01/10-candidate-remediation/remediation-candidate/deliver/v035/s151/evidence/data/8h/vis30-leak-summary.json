@@ -1,0 +1,250 @@
+{
+ "tag": "vis30",
+ "mode": "appvis",
+ "meta": {
+  "ts": "2026-12-18 15:14:38",
+  "url": "http://127.0.0.1:8843/?space=presence&t=1797578075226",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+   1440,
+   900
+  ],
+  "headless": false,
+  "screen": "{\"sw\":2560,\"sh\":1440,\"aw\":2560,\"ah\":1440,\"dpr\":1,\"iw\":1440,\"ih\":900,\"sx\":40,\"sy\":40,\"ow\":1440,\"oh\":900}",
+  "visibility": "{\"vis\":\"visible\",\"hid\":false,\"focus\":true}",
+  "listeners_start": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 5355.0999999940395
+  }
+ },
+ "gc_heap": [],
+ "listeners": [],
+ "end": {
+  "t": 1800.4,
+  "frames": 104772,
+  "sum_ms": 1802018,
+  "hitches": 732,
+  "samples": 901,
+  "errs": 0,
+  "listeners_end": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 1805747
+  }
+ },
+ "proc": {
+  "browser": {
+   "n": 6,
+   "ws_start": 156.3,
+   "ws_end": 187.6,
+   "ws_min": 156.3,
+   "ws_max": 187.6,
+   "ws_slope_mb_h": 52.91,
+   "ws_delta": 31.3,
+   "priv_start": 50.1,
+   "priv_end": 58.9,
+   "priv_slope_mb_h": 16.68,
+   "priv_delta": 8.8
+  },
+  "crashpad-handler": {
+   "n": 6,
+   "ws_start": 13.6,
+   "ws_end": 16.4,
+   "ws_min": 13.6,
+   "ws_max": 16.5,
+   "ws_slope_mb_h": 4.73,
+   "ws_delta": 2.8,
+   "priv_start": 2.5,
+   "priv_end": 2.9,
+   "priv_slope_mb_h": 0.54,
+   "priv_delta": 0.4
+  },
+  "gpu-process": {
+   "n": 6,
+   "ws_start": 126.0,
+   "ws_end": 147.3,
+   "ws_min": 126.0,
+   "ws_max": 147.3,
+   "ws_slope_mb_h": 39.22,
+   "ws_delta": 21.3,
+   "priv_start": 550.6,
+   "priv_end": 440.4,
+   "priv_slope_mb_h": -219.37,
+   "priv_delta": -110.2
+  },
+  "renderer": {
+   "n": 6,
+   "ws_start": 530.7,
+   "ws_end": 254.9,
+   "ws_min": 221.8,
+   "ws_max": 530.7,
+   "ws_slope_mb_h": -444.81,
+   "ws_delta": -275.8,
+   "priv_start": 272.0,
+   "priv_end": 148.4,
+   "priv_slope_mb_h": -195.48,
+   "priv_delta": -123.6
+  },
+  "utility": {
+   "n": 6,
+   "ws_start": 70.4,
+   "ws_end": 105.1,
+   "ws_min": 70.4,
+   "ws_max": 105.4,
+   "ws_slope_mb_h": 59.75,
+   "ws_delta": 34.7,
+   "priv_start": 22.3,
+   "priv_end": 29.7,
+   "priv_slope_mb_h": 12.6,
+   "priv_delta": 7.4
+  },
+  "renderer_max": {
+   "n": 6,
+   "ws_start": 159.6,
+   "ws_end": 218.6,
+   "ws_min": 159.6,
+   "ws_max": 218.6,
+   "ws_slope_mb_h": 125.91,
+   "ws_delta": 59.0,
+   "priv_start": 99.7,
+   "priv_end": 131.3,
+   "priv_slope_mb_h": 68.81,
+   "priv_delta": 31.6
+  },
+  "total_no_crashpad": {
+   "n": 6,
+   "ws_start": 883.4,
+   "ws_end": 694.9,
+   "ws_min": 650.6,
+   "ws_max": 883.4,
+   "ws_slope_mb_h": -292.94,
+   "ws_delta": -188.5,
+   "priv_start": 895.0,
+   "priv_end": 677.4,
+   "priv_slope_mb_h": -385.57,
+   "priv_delta": -217.6
+  },
+  "gpu_dedicated_mb": {
+   "n": 6,
+   "start": 378.7,
+   "end": 367.2,
+   "min": 367.2,
+   "max": 383.7,
+   "slope_mb_h": -36.43
+  },
+  "ram_used_pct": {
+   "start": 80.0,
+   "end": 74.0,
+   "min": 71.0,
+   "max": 80.0,
+   "slope_pct_h": -18.38
+  }
+ },
+ "page": {
+  "samples": 901,
+  "duration_s": 1802.0,
+  "fps_min": 55.4,
+  "fps_p50": 60,
+  "fps_p05": 58.1,
+  "fps_mean": 59.9,
+  "fps_below59": 102,
+  "renderMs_max": 0.31,
+  "frameMaxMs_max": 18.2,
+  "calls": [
+   19
+  ],
+  "lines": [
+   0,
+   98,
+   135
+  ],
+  "mem_geo": [
+   4
+  ],
+  "mem_tex": [
+   15
+  ],
+  "mem_prog": [
+   14
+  ],
+  "mem_passes": [
+   3
+  ],
+  "canvas": [
+   4
+  ],
+  "hc_cards": [
+   0,
+   7
+  ],
+  "hc_lines": [
+   0,
+   7
+  ],
+  "heap_mb": {
+   "min": 19.14,
+   "max": 26.58,
+   "start": 22.95,
+   "end": 22.18
+  },
+  "dom": {
+   "min": 551,
+   "max": 656,
+   "start": 551,
+   "end": 656
+  },
+  "switches": 60,
+  "interrupts": 0
+ },
+ "hitch": {
+  "n": 732,
+  "per_min": 24.39,
+  "p50_ms": 27.8,
+  "p90_ms": 38.9,
+  "max_ms": 49978.7,
+  "gt33": 258,
+  "gt50": 4,
+  "frames": 104772,
+  "frame_avg_ms": 17.2,
+  "frame_fps": 58.14,
+  "hitch_pct": 0.7
+ }
+}

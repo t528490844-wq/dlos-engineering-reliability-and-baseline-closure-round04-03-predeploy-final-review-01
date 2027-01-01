@@ -1,0 +1,79 @@
+{
+ "phases": [
+  {
+   "phase": "A_baseline",
+   "sec": 75.0,
+   "renderer_64k": [
+    1,
+    1
+   ],
+   "gpu_64k": [
+    9,
+    26
+   ],
+   "rate_per_min": 0.0,
+   "gpu_rate_per_min": 13.6,
+   "dbg": "{\"form\":\"stardust\",\"fps\":61.3,\"morph\":1,\"calls\":19}"
+  },
+  {
+   "phase": "B_hide_2d_canvases",
+   "sec": 75.0,
+   "renderer_64k": [
+    1,
+    1
+   ],
+   "gpu_64k": [
+    27,
+    44
+   ],
+   "rate_per_min": 0.0,
+   "gpu_rate_per_min": 13.6,
+   "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19}"
+  },
+  {
+   "phase": "C_hide_backdrop_filter_dom",
+   "sec": 75.0,
+   "renderer_64k": [
+    1,
+    1
+   ],
+   "gpu_64k": [
+    45,
+    62
+   ],
+   "rate_per_min": 0.0,
+   "gpu_rate_per_min": 13.6,
+   "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19}"
+  },
+  {
+   "phase": "D_stop_raf",
+   "sec": 75.0,
+   "renderer_64k": [
+    1,
+    1
+   ],
+   "gpu_64k": [
+    62,
+    62
+   ],
+   "rate_per_min": 0.0,
+   "gpu_rate_per_min": 0.0,
+   "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19}"
+  },
+  {
+   "phase": "E_clear_body",
+   "sec": 75.0,
+   "renderer_64k": [
+    1,
+    1
+   ],
+   "gpu_64k": [
+    61,
+    61
+   ],
+   "rate_per_min": 0.0,
+   "gpu_rate_per_min": 0.0,
+   "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19}"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+  [     1s] pid=24176 ws=130.49 (priv=73.67 mapped=9.3 image=47.52 shared=54.37) commit=1057.97
+   committed: {"image:R": 133.32, "image:RW": 1.66, "image:RX": 355.53, "image:WCOPY": 4.92, "mapped:NOACCESS": 67.12, "mapped:R": 34.58, "mapped:RW": 30.05, "mapped:WCOPY": 0.28, "private:R": 0.05, "private:RW": 430.46, "private:RX": 0.01}
+   big: {"base": "0x7ff5b7904000", "size_mb": 52.34, "type": "mapped", "prot": "NOACCESS", "name": ""}
+   big: {"base": "0x164b7ec0000", "size_mb": 32.0, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x164b2000000", "size_mb": 30.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x164b0180000", "size_mb": 30.5, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x164bb640000", "size_mb": 24.0, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1649f000000", "size_mb": 17.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x164b9ec0000", "size_mb": 15.5, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x164bd600000", "size_mb": 15.5, "type": "private", "prot": "RW", "name": ""}
+  [   301s] pid=24176 ws=133.13 (priv=74.46 mapped=10.36 image=48.3 shared=56.21) commit=1093.65
+  [   601s] pid=24176 ws=133.47 (priv=74.79 mapped=10.4 image=48.29 shared=56.23) commit=1094.25
+  [   901s] pid=24176 ws=133.61 (priv=74.92 mapped=10.4 image=48.29 shared=56.24) commit=1079.51
+  [  1201s] pid=24176 ws=135.29 (priv=76.59 mapped=10.41 image=48.29 shared=56.25) commit=1106.59
+  [  1501s] pid=24176 ws=133.85 (priv=75.14 mapped=10.41 image=48.29 shared=56.26) commit=1095.52
+  [  1801s] pid=24176 ws=107.12 (priv=48.82 mapped=10.38 image=47.91 shared=56.26) commit=1079.92
+  [  2101s] pid=24176 ws=97.75 (priv=40.21 mapped=10.38 image=47.15 shared=56.26) commit=1095.8
+  [  2401s] pid=24176 ws=89.3 (priv=31.41 mapped=10.38 image=47.52 shared=56.63) commit=1081.37
+  [  2701s] pid=24176 ws=90.43 (priv=32.61 mapped=10.38 image=47.45 shared=56.7) commit=1106.05
+  [  3001s] pid=24176 ws=89.11 (priv=31.34 mapped=10.38 image=47.39 shared=56.73) commit=1096.66
+  [  3301s] pid=24176 ws=89.19 (priv=31.42 mapped=10.38 image=47.39 shared=56.73) commit=1081.14
+  [  3601s] pid=24176 ws=89.42 (priv=31.64 mapped=10.38 image=47.4 shared=56.73) commit=1096.87
+  [  3901s] pid=24176 ws=89.77 (priv=31.99 mapped=10.38 image=47.4 shared=56.74) commit=1103.0
+  [  4201s] pid=24176 ws=89.67 (priv=31.89 mapped=10.38 image=47.4 shared=56.74) commit=1081.61
+saved: .uishot/region-fix2-gpu.json samples: 15
+
+=== Δ over 4200s (1.17h) ===
+ws_total 130.49 -> 89.67  Δ-40.82 MB  (-35.0 MB/h)
+ws_private 73.67 -> 31.89  Δ-41.78 MB  (-35.8 MB/h)
+ws_mapped  9.3 -> 10.38  Δ+1.08 MB  (+0.9 MB/h)
+ws_image   47.52 -> 47.4  Δ-0.12 MB  (-0.1 MB/h)
+ws_shared 54.37 -> 56.74  Δ+2.37
+ws_priv_only 76.12 -> 32.93  Δ-43.19
+committed_total 1057.97 -> 1081.61  Δ+23.64 MB  (+20.3 MB/h)
+  committed[mapped:R        ]     34.58 ->     34.63  Δ   +0.05 MB (+0.0 MB/h)
+  committed[mapped:RW       ]     30.05 ->     52.15  Δ  +22.10 MB (+18.9 MB/h)
+  committed[private:RW      ]    430.46 ->    431.95  Δ   +1.49 MB (+1.3 MB/h)

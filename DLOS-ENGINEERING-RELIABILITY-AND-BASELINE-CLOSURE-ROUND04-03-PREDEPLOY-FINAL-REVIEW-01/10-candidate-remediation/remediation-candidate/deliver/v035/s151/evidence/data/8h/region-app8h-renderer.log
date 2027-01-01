@@ -1,0 +1,13 @@
+  [     1s] pid=26252 ws=123.48 (priv=82.93 mapped=9.19 image=31.36 shared=40.07) commit=1076.43
+   committed: {"image:R": 88.9, "image:RW": 1.36, "image:RX": 307.63, "image:WCOPY": 3.79, "mapped:NOACCESS": 66.88, "mapped:R": 134.04, "mapped:RW": 297.68, "private:R": 1.56, "private:RW": 172.32, "private:RWX": 2.25, "private:RX": 0.01}
+   big: {"base": "0x7ff549228000", "size_mb": 49.43, "type": "mapped", "prot": "NOACCESS", "name": ""}
+   big: {"base": "0x395402000000", "size_mb": 43.62, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x2bf23fa0000", "size_mb": 35.9, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"}
+   big: {"base": "0x2bf9a070000", "size_mb": 18.79, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"}
+   big: {"base": "0x2bf98180000", "size_mb": 17.47, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"}
+   big: {"base": "0x2bf97090000", "size_mb": 16.1, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"}
+   big: {"base": "0x2bf9d8d0000", "size_mb": 16.0, "type": "mapped", "prot": "RW", "name": ""}
+   big: {"base": "0x2bf9e8d0000", "size_mb": 16.0, "type": "mapped", "prot": "RW", "name": ""}
+  [    61s] pid=26252 ws=105.34 (priv=74.44 mapped=5.85 image=25.05 shared=30.3) commit=1078.88
+  [   121s] pid=26252 ws=111.19 (priv=77.73 mapped=6.75 image=26.71 shared=32.91) commit=1078.43
+  [   182s] pid=26252 ws=106.95 (priv=75.43 mapped=5.95 image=25.58 shared=30.93) commit=1079.63

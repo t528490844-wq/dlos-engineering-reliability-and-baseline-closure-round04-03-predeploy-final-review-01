@@ -1,0 +1,5 @@
+# 证据包内的 data/ 与 logs/ 必须随证据包一起入库（根 .gitignore 的 data/、logs/ 规则仅用于运行期产物）
+!evidence/data/
+!evidence/data/**
+!evidence/logs/
+!evidence/logs/**

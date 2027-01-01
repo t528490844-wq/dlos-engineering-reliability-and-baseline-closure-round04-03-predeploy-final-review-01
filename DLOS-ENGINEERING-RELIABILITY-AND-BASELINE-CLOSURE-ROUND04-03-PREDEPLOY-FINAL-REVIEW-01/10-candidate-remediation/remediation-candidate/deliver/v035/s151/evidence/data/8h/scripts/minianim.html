@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>minianim</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{position:absolute;left:0;top:0;width:1440px;height:900px}</style>
+</head><body>
+<canvas id="gl" width="1440" height="900"></canvas>
+<canvas id="c2" width="1440" height="900"></canvas>
+<script>
+/* P1-1 归因对照页（仅探针用，不属于产品）：与引擎同尺寸/同实例数/同上传节奏的最小 WebGL2 + 2D 动画。
+   46000 实例 × 6 顶点绘制到 RGBA16F FBO → 后处理 pass 输出到画布；每 30s 对 46000×3 float(552KB) 实例缓冲做一次 bufferSubData；
+   另有 1440×900 2D canvas 每帧画 200 个星点。无 DOM 变更、无业务逻辑。 */
+const glc = document.getElementById('gl'), c2 = document.getElementById('c2');
+const gl = glc.getContext('webgl2', { antialias: false, alpha: false, depth: false, powerPreference: 'high-performance' });
+const N = 46000, W = 1440, H = 900;
+const ctx2 = c2.getContext('2d');
+
+function sh(type, src) {
+  const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+  return s;
+}
+function prog(vs, fs) {
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  return p;
+}
+const VS_P = `#version 300 es
+in vec2 aCorner; in vec3 aInst; uniform float uT; out vec3 vCol;
+void main(){
+  vec3 p = aInst;
+  p.x += 0.02*sin(uT*0.7 + p.y*3.0);
+  p.y += 0.02*cos(uT*0.5 + p.x*3.0);
+  gl_Position = vec4(p.xy + aCorner*0.0035, p.z*0.5, 1.0);
+  vCol = vec3(0.25+0.25*sin(uT+p.x*5.0), 0.55, 0.95);
+}`;
+const FS_P = `#version 300 es
+precision highp float; in vec3 vCol; out vec4 o;
+void main(){ o = vec4(vCol, 0.55); }`;
+const VS_Q = `#version 300 es
+in vec2 aCorner; out vec2 vUv;
+void main(){ vUv = aCorner*0.5+0.5; gl_Position = vec4(aCorner, 0.0, 1.0); }`;
+const FS_Q = `#version 300 es
+precision highp float; uniform sampler2D uTex; uniform float uT; in vec2 vUv; out vec4 o;
+void main(){
+  vec3 c = texture(uTex, vUv).rgb;
+  float b = max(c.r, max(c.g, c.b));
+  vec3 glow = c * smoothstep(0.25, 0.9, b) * 1.6;
+  o = vec4(c*0.35 + glow + 0.002*vec3(sin(uT), 0.6, 1.0), 1.0);
+}`;
+const pP = prog(VS_P, FS_P), pQ = prog(VS_Q, FS_Q);
+const uTp = gl.getUniformLocation(pP, 'uT'), uTq = gl.getUniformLocation(pQ, 'uT'), uTex = gl.getUniformLocation(pQ, 'uTex');
+
+// 粒子实例缓冲：46000 × 3 float = 552KB（与引擎 attrA 同量级）
+const inst = new Float32Array(N * 3);
+for (let i = 0; i < N; i++) {
+  const r = Math.sqrt(Math.random()), a = Math.random() * Math.PI * 2;
+  inst[i * 3] = r * Math.cos(a) * 1.1;
+  inst[i * 3 + 1] = r * Math.sin(a) * 1.1 * 0.9;
+  inst[i * 3 + 2] = Math.random() * 2 - 1;
+}
+const quad = new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]);
+const vaoP = gl.createVertexArray(); gl.bindVertexArray(vaoP);
+const bq = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bq); gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+const lc = gl.getAttribLocation(pP, 'aCorner'); gl.enableVertexAttribArray(lc); gl.vertexAttribPointer(lc, 2, gl.FLOAT, false, 0, 0);
+const bi = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bi); gl.bufferData(gl.ARRAY_BUFFER, inst, gl.DYNAMIC_DRAW);
+const li = gl.getAttribLocation(pP, 'aInst'); gl.enableVertexAttribArray(li); gl.vertexAttribPointer(li, 3, gl.FLOAT, false, 0, 0); gl.vertexAttribDivisor(li, 1);
+const vaoQ = gl.createVertexArray(); gl.bindVertexArray(vaoQ);
+const bq2 = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bq2); gl.bufferData(gl.ARRAY_BUFFER, quad, gl.STATIC_DRAW);
+const lq = gl.getAttribLocation(pQ, 'aCorner'); gl.enableVertexAttribArray(lq); gl.vertexAttribPointer(lq, 2, gl.FLOAT, false, 0, 0);
+gl.bindVertexArray(null);
+
+// FBO：RGBA16F 1440×900（与引擎 composer 同尺寸）
+const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
+gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, W, H, 0, gl.RGBA, gl.HALF_FLOAT, null);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+const fbo = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+// 2D 星点
+const grad = ctx2.createRadialGradient(0, 0, 0, 0, 0, 1.6);
+grad.addColorStop(0, 'rgba(190,225,255,0.9)'); grad.addColorStop(1, 'rgba(60,120,220,0)');
+const stars = new Float32Array(200 * 3);
+for (let i = 0; i < 200; i++) { stars[i * 3] = Math.random() * W; stars[i * 3 + 1] = Math.random() * H; stars[i * 3 + 2] = 0.6 + Math.random() * 1.4; }
+
+let lastUp = 0, frame = 0, t0 = performance.now();
+function loop(now) {
+  const t = (now - t0) / 1000;
+  // 每 30s 一次 552KB 实例缓冲上传（模拟形态切换时 attrA 的整块上传）
+  if (now - lastUp > 30000) {
+    lastUp = now;
+    for (let i = 0; i < N; i++) inst[i * 3 + 2] = Math.sin(i * 0.013 + t) * 0.98;
+    gl.bindBuffer(gl.ARRAY_BUFFER, bi); gl.bufferSubData(gl.ARRAY_BUFFER, 0, inst);
+  }
+  gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, W, H);
+  gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+  gl.useProgram(pP); gl.uniform1f(uTp, t); gl.bindVertexArray(vaoP);
+  gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, N);
+  gl.disable(gl.BLEND);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+  gl.useProgram(pQ); gl.uniform1f(uTq, t); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(uTex, 0);
+  gl.bindVertexArray(vaoQ); gl.drawArrays(gl.TRIANGLES, 0, 6);
+  gl.bindVertexArray(null);
+  // 2D canvas
+  ctx2.clearRect(0, 0, W, H);
+  ctx2.fillStyle = grad;
+  for (let i = 0; i < 200; i++) {
+    const x = (stars[i * 3] + t * 8 * (0.4 + stars[i * 3 + 2] * 0.3)) % W;
+    const y = stars[i * 3 + 1];
+    ctx2.save(); ctx2.translate(x, y); ctx2.scale(stars[i * 3 + 2], stars[i * 3 + 2]);
+    ctx2.beginPath(); ctx2.arc(0, 0, 1.6, 0, 6.2832); ctx2.fill(); ctx2.restore();
+  }
+  frame++;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

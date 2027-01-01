@@ -1,0 +1,9 @@
+pids 24184 22588 rings.js fixed: True dbg: {"form":"stardust","fps":60,"calls":19,"renderMs":0.33,"reduced":false}
+  {"t": 0.0, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.34}
+  {"t": 30.0, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.28}
+  {"t": 60.0, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.3}
+  {"t": 90.1, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.26}
+  {"t": 120.1, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.32}
+  {"t": 150.1, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.34}
+  {"t": 180.0, "renderer_64k": 11, "gpu_64k": 14, "fps": 60, "renderMs": 0.36}
+RESULT {"renderer_rate_per_min": 0.0, "gpu_rate_per_min": 0.0}

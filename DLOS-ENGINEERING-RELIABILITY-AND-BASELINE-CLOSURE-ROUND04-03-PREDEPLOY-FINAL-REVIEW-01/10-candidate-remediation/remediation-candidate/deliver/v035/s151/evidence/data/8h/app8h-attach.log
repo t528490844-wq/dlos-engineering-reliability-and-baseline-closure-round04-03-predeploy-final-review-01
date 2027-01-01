@@ -1,0 +1,32 @@
+attach page: http://127.0.0.1:8843/?space=presence&t=1797580122437#chat
+window.__L present: True page t: 14137
+root 26520 gpu 18592
+[3.93h] proc: browser:35MB crashpad-handler:2MB gpu-process:55MB utility:15MB utility:2MB renderer:127MB renderer:3MB utility:3MB gpu=349.9MB
+attach page: http://127.0.0.1:8843/?space=presence&t=1797580122437#chat
+window.__L present: True page t: 14284.1
+root 26520 gpu 18592
+[3.97h] proc: browser:32MB crashpad-handler:0MB gpu-process:48MB utility:8MB utility:1MB renderer:114MB renderer:1MB utility:1MB gpu=361.9MB
+[4.05h] proc: browser:49MB crashpad-handler:1MB gpu-process:65MB utility:16MB utility:2MB renderer:135MB renderer:2MB utility:3MB gpu=368.9MB
+[4.14h] proc: browser:48MB crashpad-handler:1MB gpu-process:74MB utility:16MB utility:2MB renderer:163MB renderer:2MB utility:2MB gpu=373.7MB
+[4.22h] proc: browser:49MB crashpad-handler:1MB gpu-process:80MB utility:16MB utility:2MB renderer:169MB renderer:2MB utility:2MB gpu=374.7MB
+[4.30h] proc: browser:49MB crashpad-handler:1MB gpu-process:87MB utility:17MB utility:2MB renderer:187MB renderer:2MB utility:2MB gpu=376.2MB
+[4.39h] proc: browser:49MB crashpad-handler:1MB gpu-process:91MB utility:17MB utility:2MB renderer:190MB renderer:2MB utility:2MB gpu=373.7MB
+[4.47h] proc: browser:53MB crashpad-handler:1MB gpu-process:96MB utility:18MB utility:2MB renderer:198MB renderer:3MB utility:3MB gpu=367.7MB
+[4.56h] proc: browser:57MB crashpad-handler:1MB gpu-process:102MB utility:22MB utility:2MB renderer:194MB renderer:3MB utility:4MB gpu=373.7MB
+[4.64h] proc: browser:57MB crashpad-handler:1MB gpu-process:106MB utility:22MB utility:2MB renderer:201MB renderer:3MB utility:4MB gpu=373.7MB
+[4.72h] proc: browser:59MB crashpad-handler:1MB gpu-process:113MB utility:22MB utility:4MB renderer:209MB renderer:4MB utility:5MB gpu=426.3MB
+[4.81h] proc: browser:59MB crashpad-handler:1MB gpu-process:118MB utility:23MB utility:4MB renderer:216MB renderer:4MB utility:5MB gpu=439.0MB
+[4.89h] proc: browser:58MB crashpad-handler:1MB gpu-process:124MB utility:22MB utility:4MB renderer:222MB renderer:4MB utility:5MB gpu=417.0MB
+[4.98h] proc: browser:59MB crashpad-handler:2MB gpu-process:129MB utility:23MB utility:5MB renderer:236MB renderer:6MB utility:6MB gpu=388.4MB
+[5.06h] proc: browser:60MB crashpad-handler:2MB gpu-process:135MB utility:23MB utility:6MB renderer:228MB renderer:6MB utility:6MB gpu=374.7MB
+[5.14h] proc: browser:60MB crashpad-handler:2MB gpu-process:140MB utility:23MB utility:6MB renderer:233MB renderer:6MB utility:6MB gpu=374.9MB
+[5.23h] proc: browser:59MB crashpad-handler:2MB gpu-process:145MB utility:23MB utility:6MB renderer:243MB renderer:6MB utility:6MB gpu=373.7MB
+[5.31h] proc: browser:59MB crashpad-handler:2MB gpu-process:150MB utility:23MB utility:6MB renderer:247MB renderer:6MB utility:6MB gpu=373.7MB
+[5.40h] proc: browser:59MB crashpad-handler:2MB gpu-process:156MB utility:23MB utility:6MB renderer:253MB renderer:6MB utility:6MB gpu=373.7MB
+[5.48h] proc: browser:61MB crashpad-handler:2MB gpu-process:161MB utility:23MB utility:6MB renderer:256MB renderer:6MB utility:6MB gpu=374.7MB
+[5.57h] proc: browser:60MB crashpad-handler:2MB gpu-process:168MB utility:22MB utility:6MB renderer:259MB renderer:6MB utility:5MB gpu=381.2MB
+[5.65h] proc: browser:60MB crashpad-handler:2MB gpu-process:171MB utility:22MB utility:6MB renderer:270MB renderer:6MB utility:5MB gpu=373.7MB
+[5.73h] proc: browser:60MB crashpad-handler:2MB gpu-process:177MB utility:22MB utility:6MB renderer:274MB renderer:6MB utility:5MB gpu=403.2MB
+[5.82h] proc: browser:59MB crashpad-handler:2MB gpu-process:182MB utility:22MB utility:6MB renderer:280MB renderer:6MB utility:5MB gpu=417.0MB
+[5.90h] proc: browser:60MB crashpad-handler:2MB gpu-process:189MB utility:22MB utility:6MB renderer:287MB renderer:6MB utility:5MB gpu=419.7MB
+[5.98h] proc: browser:61MB crashpad-handler:2MB gpu-process:196MB utility:22MB utility:6MB renderer:296MB renderer:6MB utility:5MB gpu=389.4MB

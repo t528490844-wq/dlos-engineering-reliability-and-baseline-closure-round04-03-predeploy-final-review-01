@@ -1,0 +1,709 @@
+{
+ "tag": "app8h2",
+ "mode": "app",
+ "meta": {
+  "ts": "2026-12-18 22:12:55",
+  "url": "http://127.0.0.1:8843/?space=presence&t=1797603172425",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+   1440,
+   900
+  ],
+  "headless": true,
+  "screen": "{\"sw\":800,\"sh\":600,\"aw\":800,\"ah\":600,\"dpr\":1,\"iw\":1440,\"ih\":900,\"sx\":10,\"sy\":10,\"ow\":1440,\"oh\":900}",
+  "visibility": "{\"vis\":\"visible\",\"hid\":false,\"focus\":false}",
+  "listeners_start": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 5004.699999999953
+  }
+ },
+ "reattach": [],
+ "proc_rows": 96,
+ "proc_gap_h": [],
+ "gc_heap": [
+  [
+   0.0,
+   19.54
+  ],
+  [
+   0.503,
+   20.57
+  ],
+  [
+   1.007,
+   20.62
+  ],
+  [
+   1.51,
+   20.78
+  ],
+  [
+   2.013,
+   20.95
+  ],
+  [
+   2.516,
+   21.11
+  ],
+  [
+   3.02,
+   21.24
+  ],
+  [
+   3.523,
+   21.41
+  ],
+  [
+   4.026,
+   21.56
+  ],
+  [
+   4.53,
+   21.73
+  ],
+  [
+   5.033,
+   21.86
+  ],
+  [
+   5.536,
+   22.04
+  ],
+  [
+   6.04,
+   22.17
+  ],
+  [
+   6.543,
+   22.33
+  ],
+  [
+   7.046,
+   22.5
+  ],
+  [
+   7.55,
+   22.46
+  ]
+ ],
+ "listeners": [
+  {
+   "t": 1811.9,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 1819143.7
+   }
+  },
+  {
+   "t": 3623.5,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 3630762.2
+   }
+  },
+  {
+   "t": 5435.2,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 5442434
+   }
+  },
+  {
+   "t": 7247.0,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 7254229.500000001
+   }
+  },
+  {
+   "t": 9058.8,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 9066089.1
+   }
+  },
+  {
+   "t": 10870.8,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 10878032.1
+   }
+  },
+  {
+   "t": 12682.6,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 12689881.799999999
+   }
+  },
+  {
+   "t": 14495.1,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 14502307.799999999
+   }
+  },
+  {
+   "t": 16306.9,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 16314148.599999998
+   }
+  },
+  {
+   "t": 18118.8,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 18126087.099999998
+   }
+  },
+  {
+   "t": 19930.7,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 19937983.099999998
+   }
+  },
+  {
+   "t": 21742.7,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 21749901.2
+   }
+  },
+  {
+   "t": 23554.5,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 23561718.599999998
+   }
+  },
+  {
+   "t": 25366.4,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 25373620.099999998
+   }
+  },
+  {
+   "t": 27178.2,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 27185497.4
+   }
+  }
+ ],
+ "end": {
+  "t": 28800.4,
+  "frames": 1630768,
+  "sum_ms": 28802585.6,
+  "hitches": 1371,
+  "samples": 14401,
+  "errs": 0,
+  "listeners_end": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 28805725.9
+  }
+ },
+ "proc": {
+  "browser": {
+   "n": 96,
+   "ws_start": 165.2,
+   "ws_end": 156.2,
+   "ws_min": 153.7,
+   "ws_max": 175.9,
+   "ws_slope_mb_h": -0.56,
+   "ws_delta": -9.0,
+   "priv_start": 56.2,
+   "priv_end": 58.3,
+   "priv_slope_mb_h": 0.0,
+   "priv_delta": 2.1
+  },
+  "crashpad-handler": {
+   "n": 96,
+   "ws_start": 9.1,
+   "ws_end": 11.3,
+   "ws_min": 9.1,
+   "ws_max": 12.2,
+   "ws_slope_mb_h": -0.01,
+   "ws_delta": 2.2,
+   "priv_start": 2.5,
+   "priv_end": 2.9,
+   "priv_slope_mb_h": 0.0,
+   "priv_delta": 0.4
+  },
+  "gpu-process": {
+   "n": 96,
+   "ws_start": 125.6,
+   "ws_end": 98.7,
+   "ws_min": 82.2,
+   "ws_max": 127.2,
+   "ws_slope_mb_h": 0.41,
+   "ws_delta": -26.9,
+   "priv_start": 559.4,
+   "priv_end": 462.2,
+   "priv_slope_mb_h": 1.47,
+   "priv_delta": -97.2
+  },
+  "renderer": {
+   "n": 96,
+   "ws_start": 471.6,
+   "ws_end": 177.5,
+   "ws_min": 159.5,
+   "ws_max": 471.6,
+   "ws_slope_mb_h": -1.4,
+   "ws_delta": -294.1,
+   "priv_start": 260.8,
+   "priv_end": 133.3,
+   "priv_slope_mb_h": 0.72,
+   "priv_delta": -127.5
+  },
+  "utility": {
+   "n": 96,
+   "ws_start": 83.9,
+   "ws_end": 88.4,
+   "ws_min": 83.9,
+   "ws_max": 94.7,
+   "ws_slope_mb_h": -0.08,
+   "ws_delta": 4.5,
+   "priv_start": 30.6,
+   "priv_end": 30.9,
+   "priv_slope_mb_h": 0.06,
+   "priv_delta": 0.3
+  },
+  "renderer_max": {
+   "n": 96,
+   "ws_start": 130.5,
+   "ws_end": 150.5,
+   "ws_min": 130.5,
+   "ws_max": 155.0,
+   "ws_slope_mb_h": 1.23,
+   "ws_delta": 20.0,
+   "priv_start": 77.9,
+   "priv_end": 112.4,
+   "priv_slope_mb_h": 1.94,
+   "priv_delta": 34.5
+  },
+  "total_no_crashpad": {
+   "n": 96,
+   "ws_start": 846.3,
+   "ws_end": 520.8,
+   "ws_min": 486.9,
+   "ws_max": 846.3,
+   "ws_slope_mb_h": -1.64,
+   "ws_delta": -325.5,
+   "priv_start": 907.0,
+   "priv_end": 684.7,
+   "priv_slope_mb_h": 2.25,
+   "priv_delta": -222.3
+  },
+  "gpu_dedicated_mb": {
+   "n": 96,
+   "start": 373.7,
+   "end": 376.9,
+   "min": 373.7,
+   "max": 443.8,
+   "slope_mb_h": 0.54
+  },
+  "ram_used_pct": {
+   "start": 96.0,
+   "end": 84.0,
+   "min": 77.0,
+   "max": 96.0,
+   "slope_pct_h": -0.05
+  }
+ },
+ "page": {
+  "samples": 14401,
+  "duration_s": 28802.0,
+  "fps_min": 55.5,
+  "fps_p50": 56.2,
+  "fps_p05": 55.8,
+  "fps_mean": 56.618,
+  "fps_below59": 13391,
+  "renderMs_max": 0.45,
+  "frameMaxMs_max": 19.1,
+  "calls": [
+   19
+  ],
+  "lines": [
+   0,
+   98,
+   135
+  ],
+  "mem_geo": [
+   4
+  ],
+  "mem_tex": [
+   15
+  ],
+  "mem_prog": [
+   14
+  ],
+  "mem_passes": [
+   3
+  ],
+  "canvas": [
+   4
+  ],
+  "hc_cards": [
+   0,
+   7
+  ],
+  "hc_lines": [
+   0,
+   7
+  ],
+  "heap_mb": {
+   "min": 19.23,
+   "max": 28.48,
+   "start": 21.36,
+   "end": 26.36
+  },
+  "dom": {
+   "min": 552,
+   "max": 657,
+   "start": 552,
+   "end": 657
+  },
+  "switches": 1199,
+  "interrupts": 239
+ },
+ "hitch": {
+  "n": 1371,
+  "per_min": 2.86,
+  "p50_ms": 27.8,
+  "p90_ms": 38.8,
+  "max_ms": 209.7,
+  "gt33": 248,
+  "gt50": 3,
+  "frames": 1630768,
+  "frame_avg_ms": 17.66,
+  "frame_fps": 56.62,
+  "hitch_pct": 0.08
+ }
+}

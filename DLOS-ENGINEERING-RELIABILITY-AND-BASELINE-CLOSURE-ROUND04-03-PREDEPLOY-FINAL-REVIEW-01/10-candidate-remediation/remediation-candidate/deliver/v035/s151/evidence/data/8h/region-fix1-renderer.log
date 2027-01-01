@@ -1,0 +1,24 @@
+  [     1s] pid=24612 ws=148.45 (priv=77.15 mapped=10.81 image=60.49 shared=69.61) commit=732.52
+   committed: {"image:R": 88.9, "image:RW": 1.34, "image:RX": 307.63, "image:WCOPY": 3.8, "mapped:NOACCESS": 66.88, "mapped:R": 151.0, "mapped:RW": 29.8, "private:R": 1.56, "private:RW": 79.08, "private:RWX": 2.5, "private:RX": 0.01}
+   big: {"base": "0x7ff549228000", "size_mb": 49.43, "type": "mapped", "prot": "NOACCESS", "name": ""}
+   big: {"base": "0x1def4bc0000", "size_mb": 35.9, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"}
+   big: {"base": "0x1fec02000000", "size_mb": 21.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x33726d40000", "size_mb": 18.79, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"}
+   big: {"base": "0x33725020000", "size_mb": 17.47, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"}
+   big: {"base": "0x33728ec0000", "size_mb": 16.95, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\NotoSansSC-VF.ttf"}
+   big: {"base": "0x33724000000", "size_mb": 16.1, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"}
+   big: {"base": "0x1def4000000", "size_mb": 11.7, "type": "mapped", "prot": "R", "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"}
+  [   301s] pid=24612 ws=148.56 (priv=74.21 mapped=12.15 image=62.21 shared=72.66) commit=751.03
+  [   601s] pid=24612 ws=151.41 (priv=78.58 mapped=10.44 image=62.4 shared=71.14) commit=755.79
+  [   901s] pid=24612 ws=152.85 (priv=80.34 mapped=10.25 image=62.27 shared=70.81) commit=757.57
+  [  1201s] pid=24612 ws=155.24 (priv=82.82 mapped=10.15 image=62.27 shared=70.72) commit=759.94
+  [  1501s] pid=24612 ws=155.07 (priv=82.61 mapped=10.16 image=62.3 shared=70.76) commit=759.38
+  [  1801s] pid=24612 ws=152.35 (priv=79.93 mapped=10.16 image=62.27 shared=73.91) commit=758.43
+  [  2101s] pid=24612 ws=142.91 (priv=70.51 mapped=10.15 image=62.25 shared=73.95) commit=753.83
+  [  2401s] pid=24612 ws=141.36 (priv=69.48 mapped=10.14 image=61.74 shared=73.98) commit=757.76
+  [  2701s] pid=24612 ws=143.46 (priv=71.64 mapped=10.13 image=61.69 shared=73.98) commit=759.95
+  [  3001s] pid=24612 ws=142.32 (priv=70.62 mapped=10.13 image=61.57 shared=73.98) commit=759.05
+  [  3301s] pid=24612 ws=142.48 (priv=70.79 mapped=10.13 image=61.57 shared=74.0) commit=759.21
+  [  3601s] pid=24612 ws=143.04 (priv=71.34 mapped=10.13 image=61.57 shared=74.0) commit=760.36
+  [  3901s] pid=24612 ws=138.53 (priv=66.6 mapped=10.14 image=61.79 shared=74.06) commit=755.61
+  [  4201s] pid=24612 ws=139.09 (priv=67.16 mapped=10.14 image=61.79 shared=74.06) commit=756.12

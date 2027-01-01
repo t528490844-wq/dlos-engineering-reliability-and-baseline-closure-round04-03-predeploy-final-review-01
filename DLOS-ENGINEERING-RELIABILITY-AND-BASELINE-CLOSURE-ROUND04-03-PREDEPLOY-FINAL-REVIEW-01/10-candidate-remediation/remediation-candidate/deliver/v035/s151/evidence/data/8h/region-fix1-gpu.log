@@ -1,0 +1,24 @@
+  [     1s] pid=22224 ws=130.21 (priv=72.46 mapped=9.04 image=48.71 shared=55.41) commit=1054.87
+   committed: {"image:R": 133.32, "image:RW": 1.66, "image:RX": 355.53, "image:WCOPY": 4.92, "mapped:NOACCESS": 65.39, "mapped:R": 35.82, "mapped:RW": 30.66, "mapped:WCOPY": 0.28, "private:R": 0.05, "private:RW": 427.24, "private:RX": 0.01}
+   big: {"base": "0x7ff549228000", "size_mb": 49.25, "type": "mapped", "prot": "NOACCESS", "name": ""}
+   big: {"base": "0x1c9d0000000", "size_mb": 30.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9ce000000", "size_mb": 24.25, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9e0ec0000", "size_mb": 24.0, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9ccd40000", "size_mb": 18.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9bb000000", "size_mb": 17.75, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9d5440000", "size_mb": 15.5, "type": "private", "prot": "RW", "name": ""}
+   big: {"base": "0x1c9d7180000", "size_mb": 15.5, "type": "private", "prot": "RW", "name": ""}
+  [   301s] pid=22224 ws=132.56 (priv=73.02 mapped=10.12 image=49.42 shared=57.19) commit=1074.09
+  [   601s] pid=22224 ws=132.89 (priv=73.31 mapped=10.14 image=49.45 shared=57.23) commit=1075.4
+  [   901s] pid=22224 ws=132.91 (priv=73.33 mapped=10.14 image=49.45 shared=57.23) commit=1074.41
+  [  1201s] pid=22224 ws=134.75 (priv=75.09 mapped=10.16 image=49.49 shared=57.3) commit=1087.2
+  [  1501s] pid=22224 ws=133.08 (priv=73.43 mapped=10.16 image=49.49 shared=57.3) commit=1078.44
+  [  1801s] pid=22224 ws=121.18 (priv=61.58 mapped=10.17 image=49.43 shared=58.44) commit=1079.38
+  [  2101s] pid=22224 ws=100.41 (priv=40.89 mapped=10.18 image=49.34 shared=58.45) commit=1079.57
+  [  2401s] pid=22224 ws=94.49 (priv=35.98 mapped=10.18 image=48.33 shared=58.46) commit=1079.77
+  [  2701s] pid=22224 ws=95.05 (priv=36.64 mapped=10.18 image=48.23 shared=58.46) commit=1099.59
+  [  3001s] pid=22224 ws=92.19 (priv=33.77 mapped=10.18 image=48.23 shared=58.46) commit=1080.18
+  [  3301s] pid=22224 ws=91.91 (priv=33.54 mapped=10.18 image=48.19 shared=58.46) commit=1086.49
+  [  3601s] pid=22224 ws=92.32 (priv=33.83 mapped=10.2 image=48.29 shared=58.55) commit=1080.51
+  [  3901s] pid=22224 ws=91.87 (priv=33.33 mapped=10.21 image=48.33 shared=58.56) commit=1087.94
+  [  4201s] pid=22224 ws=91.76 (priv=33.23 mapped=10.21 image=48.32 shared=58.56) commit=1088.1

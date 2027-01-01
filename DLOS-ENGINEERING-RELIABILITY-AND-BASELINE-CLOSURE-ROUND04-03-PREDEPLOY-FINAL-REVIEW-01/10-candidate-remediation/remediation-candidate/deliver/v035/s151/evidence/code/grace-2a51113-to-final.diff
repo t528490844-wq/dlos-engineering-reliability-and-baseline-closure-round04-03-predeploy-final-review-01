@@ -1,0 +1,164 @@
+diff --git a/jarvis/core/grace.py b/jarvis/core/grace.py
+index 341912a..4242297 100644
+--- a/jarvis/core/grace.py
++++ b/jarvis/core/grace.py
+@@ -147,10 +147,12 @@ class GraceStore:
+     """缓冲段持久化（SQLite 单文件）。**没有删除接口**：终态记录保留供追溯。"""
+ 
+     def __init__(self, db_path: str | Path):
+-        raw = str(db_path)
++        raw = str(db_path).strip()
++        # Qoder P1：缓冲段必须落盘（重启后仍能按原 due_at 恢复）；禁止 :memory:
++        if not raw or raw == ":memory:":
++            raise GraceError("缓冲段状态库必须是持久化文件路径，禁止 :memory:")
+         self.path = Path(raw)
+-        if raw != ":memory:":
+-            self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
+         self._lock = threading.RLock()
+         self.conn = sqlite3.connect(raw, check_same_thread=False)
+         self.conn.row_factory = sqlite3.Row
+@@ -242,6 +244,52 @@ class GraceStore:
+             task_id, GraceState.EXECUTING, dst,
+             {"updated_at": now, "finished_at": now, "result": result, "error": error})
+ 
++    def replace_pending(self, old_id: str, now: float, reason: str,
++                        new_task: GraceTask) -> bool:
++        """Qoder P1：`modify` 的原子替换。
++
++        单事务（BEGIN IMMEDIATE）里把旧任务 `pending_grace → canceled` 并插入
++        新任务；旧任务若已被 `due()` 抢占/取消（rowcount != 1）则整体回滚、
++        返回 False —— 不会出现"旧任务照常执行、新任务又被建立"的双授权。
++        """
++        if not can_transition(GraceState.PENDING, GraceState.CANCELED):
++            raise GraceError("非法状态迁移：pending_grace → canceled")
++        with self._lock:
++            try:
++                self.conn.execute("BEGIN IMMEDIATE")
++                cur = self.conn.execute(
++                    "UPDATE grace_tasks SET state=?, updated_at=?, finished_at=?, error=? "
++                    "WHERE task_id=? AND state=?",
++                    (GraceState.CANCELED.value, now, now, reason, old_id,
++                     GraceState.PENDING.value))
++                if cur.rowcount != 1:
++                    self.conn.rollback()
++                    return False
++                self.conn.execute(
++                    """INSERT INTO grace_tasks (
++                        task_id, nonce, master_directive_id, directive_hash, action,
++                        target, params_hash, scope_json, grace_period_ms, cancelable,
++                        auto_execute_on_timeout, state, due_at, created_at, updated_at,
++                        started_at, finished_at, result, error, execution_id, attempts,
++                        revision
++                    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
++                    (new_task.task_id, new_task.nonce, new_task.master_directive_id,
++                     new_task.directive_hash, new_task.action, new_task.target,
++                     new_task.params_hash, new_task.scope_json, new_task.grace_period_ms,
++                     int(new_task.cancelable), int(new_task.auto_execute_on_timeout),
++                     new_task.state, new_task.due_at, new_task.created_at,
++                     new_task.updated_at, new_task.started_at, new_task.finished_at,
++                     new_task.result, new_task.error, new_task.execution_id,
++                     new_task.attempts, new_task.revision))
++                self.conn.commit()
++                return True
++            except sqlite3.IntegrityError as e:
++                self.conn.rollback()
++                raise GraceError(f"新任务与已有任务冲突（task_id={new_task.task_id}）：{e}") from e
++            except Exception:
++                self.conn.rollback()
++                raise
++
+     def reconcile(self, task_id: str, ok: bool, now: float, note: str) -> bool:
+         """重启恢复时把停在 executing 的任务按核对结果落终态。"""
+         return self.finish(task_id, ok, now, result=note if ok else None,
+@@ -279,8 +327,14 @@ class GraceMachine:
+         if not vr.sovereign:
+             raise SovereignError("令牌校验失败，不能进入缓冲段：" + "；".join(vr.reasons),
+                                  reasons=vr.reasons)
+-        due = t + max(0, int(token.grace_period_ms)) / 1000.0
+-        task = GraceTask(
++        task = self._build_task(token, action=action, now=t)
++        self.store.insert(task)
++        return task
++
++    @staticmethod
++    def _build_task(token: SovereignToken, *, action: str, now: float) -> GraceTask:
++        due = now + max(0, int(token.grace_period_ms)) / 1000.0
++        return GraceTask(
+             task_id=token.master_directive_id,
+             nonce=token.nonce,
+             master_directive_id=token.master_directive_id,
+@@ -294,13 +348,11 @@ class GraceMachine:
+             auto_execute_on_timeout=bool(token.auto_execute_on_timeout),
+             state=GraceState.PENDING.value,
+             due_at=due,
+-            created_at=t,
+-            updated_at=t,
++            created_at=now,
++            updated_at=now,
+             execution_id=token.master_directive_id,
+             revision=1,
+         )
+-        self.store.insert(task)
+-        return task
+ 
+     # ------------------------------------------------------------ 取消 / 修改
+     def cancel(self, task_id: str, *, reason: str = "user_cancel",
+@@ -320,7 +372,13 @@ class GraceMachine:
+ 
+     def modify(self, task_id: str, *, new_token: SovereignToken, action: str,
+                target: str, params: dict | None, now: float | None = None) -> GraceTask:
+-        """缓冲期内修改指令：原任务作废（canceled/modified），新指令需新令牌。"""
++        """缓冲期内修改指令：原任务作废（canceled/modified），新指令需新令牌。
++
++        Qoder P1（竞态）：旧实现先读状态再 `cancel()`（且忽略返回值）再 `schedule()`，
++        `due()` 在两步之间抢占时会出现"旧任务已进入 executing 仍被新建新任务"。
++        现在：① 先校验新令牌（失败时旧任务保持 pending 不变）；② `replace_pending()`
++        在单事务里原子地取消旧任务 + 插入新任务，旧任务不再 pending 则整体失败。
++        """
+         t = self._now(now)
+         task = self.store.get(task_id)
+         if task is None:
+@@ -329,9 +387,18 @@ class GraceMachine:
+             raise GraceError(f"任务状态为 {task.state}，不能在缓冲期修改")
+         if not task.cancelable:
+             raise GraceError("该指令的缓冲段不可修改（cancelable=false）")
+-        self.store.cancel(task_id, t, "modified")
++        if not self.guard.enabled:
++            raise SovereignDisabled("L4 未启用（[reserve] sovereign_l4_enabled=false）")
++        vr = self.guard.verify(new_token, directive=new_token.directive, action=action,
++                               target=target, params=params, now=t)
++        if not vr.sovereign:
++            raise SovereignError("新令牌校验失败，不能修改缓冲段任务：" + "；".join(vr.reasons),
++                                 reasons=vr.reasons)
++        new_task = self._build_task(new_token, action=action, now=t)
++        if not self.store.replace_pending(task_id, t, "modified", new_task):
++            raise GraceError("任务已被到期调度抢占或状态已变化，不能修改")
+         self.guard.mark_finished(task.nonce, "canceled", outcome="modified", now=t)
+-        return self.schedule(new_token, action=action, target=target, params=params, now=t)
++        return self.store.get(new_task.task_id) or new_task
+ 
+     # ------------------------------------------------------------ 到期
+     def due(self, now: float | None = None) -> list[GraceTask]:
+@@ -352,6 +419,21 @@ class GraceMachine:
+                 continue
+             if not self.store.claim(task.task_id, t, task.task_id):
+                 continue                          # 被其它调度者抢先 / 已被取消
++            # Qoder P1（过期复核）：抢占后、执行前按凭证库复核令牌有效期与绑定，
++            # 防止"令牌已过期但缓冲段还没到点"的任务到期后照常执行。
++            cred = self.guard.store.get(task.nonce)
++            expired = (cred is None or not cred.get("expires_at")
++                       or t > float(cred["expires_at"]))
++            mismatch = (cred is not None and (
++                str(cred.get("directive_hash") or "") != str(task.directive_hash)
++                or str(cred.get("action") or "") != str(task.action)
++                or str(cred.get("target") or "") != str(task.target)
++                or str(cred.get("params_hash") or "") != str(task.params_hash)))
++            if expired or mismatch:
++                why = "token_expired" if expired else "credential_binding_mismatch"
++                self.store.finish(task.task_id, False, t, error=why)
++                self.guard.mark_finished(task.nonce, "failed", outcome=why, now=t)
++                continue
+             if not self.guard.consume_nonce(task.nonce, t):
+                 self.store.finish(task.task_id, False, t, error="nonce_already_consumed")
+                 self.guard.mark_finished(task.nonce, "failed",

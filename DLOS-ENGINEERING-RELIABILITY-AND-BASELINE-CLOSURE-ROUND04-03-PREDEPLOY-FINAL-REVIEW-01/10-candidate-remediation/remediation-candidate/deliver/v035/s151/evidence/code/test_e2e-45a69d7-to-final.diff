@@ -1,0 +1,147 @@
+diff --git a/tests/test_e2e.py b/tests/test_e2e.py
+index d5ac44b..9aa3e38 100644
+--- a/tests/test_e2e.py
++++ b/tests/test_e2e.py
+@@ -9,8 +9,10 @@
+ 
+ from __future__ import annotations
+ 
++import atexit
+ import json
+ import re
++import shutil
+ import sys
+ import tempfile
+ import threading
+@@ -74,24 +76,83 @@ class Client:
+ 
+ 
+ def main() -> int:
+-    cfg = load_config(ROOT)
+-    tmp = tempfile.mkdtemp(prefix="jarvis-e2e-")
+-    cfg.paths.data = Path(tmp)
++    # 隔离临时目录：配置、数据（记忆 / 审计 / 身份）全部落在 tmp 下，结束即删。
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-e2e-"))
++    # 隔离临时配置：不依赖仓库 config.toml 当前的 require_auth 取值。
++    # 仓库配置只当模板（模型名 / 策略 / 路由），临时副本里显式写入
++    # require_auth = false（门禁关闭的测试配置），并在用例里断言它确实生效。
++    src = (ROOT / "config.toml").read_text(encoding="utf-8")
++    m = re.search(r"(?ms)^\[security\][ \t]*\r?\n(.*?)(?=^\[|\Z)", src)
++    assert m, "config.toml 缺少 [security] 段，无法构造隔离 E2E 配置"
++    body = re.sub(r"(?m)^[ \t]*require_auth[ \t]*=.*$", "require_auth = false", m.group(1))
++    if "require_auth" not in body:
++        body = "require_auth = false\n" + body
++    iso_cfg = tmp / "config.toml"
++    iso_cfg.write_text(src[:m.start()] + "[security]\n" + body + src[m.end():], encoding="utf-8")
++    cfg = load_config(tmp)
++    cfg.paths.data = tmp / "data"
++    cfg.paths.data.mkdir(parents=True, exist_ok=True)
++    assert cfg.security.require_auth is False, "隔离临时配置未生效"
+ 
+     state = build_state(ROOT, cfg)
+     httpd, port = serve(state, 0)
+     threading.Thread(target=httpd.serve_forever, daemon=True).start()
+     c = Client(port)
+ 
++    cleaned = {"done": False}
++
++    def cleanup() -> None:
++        if cleaned["done"]:
++            return
++        cleaned["done"] = True
++        # 先关 HTTP / 推理 / 记忆，再关临时数据目录下的 SQLite 连接（否则 Windows 上文件被占用删不掉）
++        idem = getattr(state.executor, "idempotency", None)
++        closers = [
++            httpd.shutdown, httpd.server_close, state.inference.shutdown, state.memory.close,
++            getattr(state.tasks, "close", None),
++            getattr(state.lessons, "close", None),
++            getattr(getattr(state, "checkpoints", None), "close", None),
++            getattr(idem, "close", None),
++        ]
++        for fn in closers:
++            if fn is None:
++                continue
++            try:
++                fn()
++            except Exception:
++                pass
++        for _ in range(5):
++            shutil.rmtree(tmp, ignore_errors=True)
++            if not tmp.exists():
++                break
++            time.sleep(0.2)
++        print(f"  已清理临时目录：{tmp}（存在={tmp.exists()}）")
++
++    atexit.register(cleanup)
++
+     print(f"  数据目录：{tmp}")
++    print(f"  隔离配置：{iso_cfg}（require_auth=false 由测试显式写入，不读仓库取值）")
+     print("  加载模型…")
+     t0 = time.time()
+     try:
+         state.inference.load()
+     except Exception as e:
+-        print(f"  [跳过] 模型未加载：{e}")
++        # 真实模型加载失败必须判失败：E2E 的价值就是"真的加载、真的走链路"，
++        # 静默跳过会让 19 项在无模型时照样返回 0。
++        print(f"  [FAIL] 模型加载失败：{type(e).__name__}: {e}")
++        cleanup()
++        return 1
+     st = state.inference.status()
+     print(f"  后端 {st['backend']} ready={st['ready']} ({time.time() - t0:.1f}s)\n")
++    # 断言真实后端已就绪：none / NullBackend 或 ready=False 一律失败。
++    if (
++        st.get("ready") is not True
++        or st.get("backend") not in ("llamacpp-server", "llamacpp-python")
++        or not st.get("model_path")
++    ):
++        print(f"  [FAIL] 真实模型未就绪（必须 ready=True 且为真实后端）：{st}")
++        cleanup()
++        return 1
+ 
+     results: list[tuple[str, bool, str]] = []
+ 
+@@ -125,8 +186,17 @@ def main() -> int:
+             html = r.read().decode("utf-8")
+         assert "<!DOCTYPE" in html or "<html" in html, "首页不是 HTML"
+         assert "__JARVIS_TOKEN__" not in html, "还留着 v0.3 的令牌占位符"
+-        assert "new WebSocket" in html, "前端没接 WS 通道"
+-        return f"{len(html) // 1024} KB"
++        # v0.35 起统一主舞台把脚本拆到 /ui/*.js：内联 HTML 或页面实际引用的
++        # 同源 /ui/ 脚本里出现 new WebSocket 才算接上 WS 通道（S1.5.1 整改：
++        # 原断言只看内联 HTML，自 v0.35 拆分脚本后必然误报）。
++        srcs = re.findall(r'<script[^>]+src="([^"]+)"', html)
++        js = ""
++        for src in srcs:
++            if src.startswith("/ui/"):
++                with urllib.request.urlopen(c.base + src, timeout=10) as r:
++                    js += r.read().decode("utf-8")
++        assert "new WebSocket" in html or "new WebSocket" in js, "前端没接 WS 通道"
++        return f"{len(html) // 1024} KB，{len(srcs)} 个脚本"
+ 
+     @case("门禁状态与实际一致")
+     def _():
+@@ -270,13 +340,6 @@ def main() -> int:
+         return "404"
+ 
+     # ------------------------------------------------------------------ 收尾
+-    httpd.shutdown()
+-    try:
+-        state.inference.shutdown()
+-    except Exception:
+-        pass
+-    state.memory.close()
+-
+     ok = sum(1 for _, p, _ in results if p)
+     print(f"\n通过 {ok} / {len(results)}")
+     if ok != len(results):
+@@ -284,7 +347,9 @@ def main() -> int:
+         for n, p, m in results:
+             if not p:
+                 print(f"  - {n}: {m}")
++        cleanup()
+         return 1
++    cleanup()
+     print("端到端全部通过。")
+     return 0
+ 

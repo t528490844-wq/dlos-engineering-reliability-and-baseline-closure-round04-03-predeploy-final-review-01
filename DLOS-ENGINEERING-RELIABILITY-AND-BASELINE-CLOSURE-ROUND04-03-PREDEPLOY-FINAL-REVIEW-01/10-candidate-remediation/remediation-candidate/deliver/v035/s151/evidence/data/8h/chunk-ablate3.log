@@ -1,0 +1,13 @@
+pids: 26900 19944 renderers: [(26900, 147.2), (14260, 47.4), (30724, 45.5), (22448, 45.4), (19444, 43.8), (21604, 43.6), (17216, 43.0), (28448, 40.2), (14756, 32.5)] dbg: {"form":"stardust","fps":60,"w":1440,"h":900,"calls":19}
+PHASE {"phase": "A_baseline", "sec": 55.0, "raf": "raf-ok", "renderer_64k": [6, 19], "gpu_64k": [9, 22], "rate_per_min": 14.18, "gpu_rate_per_min": 14.18, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.29}"}
+  apply[B_bg_all_noop]: patched 30
+PHASE {"phase": "B_bg_all_noop", "sec": 55.0, "raf": "raf-ok", "renderer_64k": [19, 32], "gpu_64k": [22, 35], "rate_per_min": 14.18, "gpu_rate_per_min": 14.18, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.29}"}
+  apply[C_rings_all_noop]: patched 30
+PHASE {"phase": "C_rings_all_noop", "sec": 55.0, "raf": "raf-ok", "renderer_64k": [32, 32], "gpu_64k": [35, 35], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.28}"}
+  apply[D_rings_only_filltext_noop]: patched 2
+PHASE {"phase": "D_rings_only_filltext_noop", "sec": 55.0, "raf": "raf-ok", "renderer_64k": [32, 32], "gpu_64k": [35, 35], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.32}"}
+  apply[E_rings_all_again_control]: patched 30
+PHASE {"phase": "E_rings_all_again_control", "sec": 55.0, "raf": "raf-ok", "renderer_64k": [32, 32], "gpu_64k": [35, 35], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.27}"}
+  apply[F_stop_raf]: raf stopped
+PHASE {"phase": "F_stop_raf", "sec": 55.8, "raf": "raf-timeout", "renderer_64k": [32, 32], "gpu_64k": [35, 35], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.28}"}
+saved .uishot/chunk-ablate3.json

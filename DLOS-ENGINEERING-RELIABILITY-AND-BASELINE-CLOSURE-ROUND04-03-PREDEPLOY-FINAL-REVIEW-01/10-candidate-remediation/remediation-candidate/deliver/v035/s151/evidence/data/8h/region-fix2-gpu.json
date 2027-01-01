@@ -1,0 +1,3804 @@
+{
+ "tag": "fix2-gpu",
+ "profile": "jarvis-leak-fix2",
+ "role": "gpu",
+ "minutes": 72.0,
+ "interval": 300.0,
+ "samples": [
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.92,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.58,
+    "mapped:RW": 30.05,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 430.46,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 749,
+    "mapped:RW": 53,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 162,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 110
+   },
+   "committed_total_mb": 1057.97,
+   "ws_total_mb": 130.49,
+   "ws_by_type_mb": {
+    "private": 73.67,
+    "mapped": 9.3,
+    "image": 47.52
+   },
+   "ws_shared_mb": 54.37,
+   "ws_private_only_mb": 76.12,
+   "ws_valid_pages": 33405,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 11.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c1cc0000",
+     "size_mb": 8.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649c740000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4f40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 5.78,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 0.7,
+   "ts": "22:12:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.61,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 444.01,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 806,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1093.65,
+   "ws_total_mb": 133.13,
+   "ws_by_type_mb": {
+    "private": 74.46,
+    "mapped": 10.36,
+    "image": 48.3
+   },
+   "ws_shared_mb": 56.21,
+   "ws_private_only_mb": 76.91,
+   "ws_valid_pages": 34081,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 16.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 11.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164af400000",
+     "size_mb": 9.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 300.9,
+   "ts": "22:17:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.61,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 444.61,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 806,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1094.25,
+   "ws_total_mb": 133.47,
+   "ws_by_type_mb": {
+    "private": 74.79,
+    "mapped": 10.4,
+    "image": 48.29
+   },
+   "ws_shared_mb": 56.23,
+   "ws_private_only_mb": 77.24,
+   "ws_valid_pages": 34169,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 25.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164b7280000",
+     "size_mb": 9.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 9.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 600.7,
+   "ts": "22:22:49"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.61,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 429.88,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 809,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1079.51,
+   "ws_total_mb": 133.61,
+   "ws_by_type_mb": {
+    "private": 74.92,
+    "mapped": 10.4,
+    "image": 48.29
+   },
+   "ws_shared_mb": 56.24,
+   "ws_private_only_mb": 77.37,
+   "ws_valid_pages": 34204,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 900.9,
+   "ts": "22:27:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 456.93,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 837,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1106.59,
+   "ws_total_mb": 135.29,
+   "ws_by_type_mb": {
+    "private": 76.59,
+    "mapped": 10.41,
+    "image": 48.29
+   },
+   "ws_shared_mb": 56.25,
+   "ws_private_only_mb": 79.04,
+   "ws_valid_pages": 34635,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 16.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b48c0000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6f80000",
+     "size_mb": 13.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 10.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b3ec0000",
+     "size_mb": 9.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 1200.6,
+   "ts": "22:32:49"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 445.86,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 815,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1095.52,
+   "ws_total_mb": 133.85,
+   "ws_by_type_mb": {
+    "private": 75.14,
+    "mapped": 10.41,
+    "image": 48.29
+   },
+   "ws_shared_mb": 56.26,
+   "ws_private_only_mb": 77.59,
+   "ws_valid_pages": 34265,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6f80000",
+     "size_mb": 12.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164af400000",
+     "size_mb": 10.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a0980000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 1500.9,
+   "ts": "22:37:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 430.26,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 821,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1079.92,
+   "ws_total_mb": 107.12,
+   "ws_by_type_mb": {
+    "private": 48.82,
+    "mapped": 10.38,
+    "image": 47.91
+   },
+   "ws_shared_mb": 56.26,
+   "ws_private_only_mb": 50.86,
+   "ws_valid_pages": 27423,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 1801.1,
+   "ts": "22:42:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.66,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.91,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 446.14,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 818,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 161,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 109
+   },
+   "committed_total_mb": 1095.8,
+   "ws_total_mb": 97.75,
+   "ws_by_type_mb": {
+    "private": 40.21,
+    "mapped": 10.38,
+    "image": 47.15
+   },
+   "ws_shared_mb": 56.26,
+   "ws_private_only_mb": 41.49,
+   "ws_valid_pages": 25024,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 14.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 9.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b7280000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 2100.8,
+   "ts": "22:47:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 431.71,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 820,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1081.37,
+   "ws_total_mb": 89.3,
+   "ws_by_type_mb": {
+    "private": 31.41,
+    "mapped": 10.38,
+    "image": 47.52
+   },
+   "ws_shared_mb": 56.63,
+   "ws_private_only_mb": 32.67,
+   "ws_valid_pages": 22861,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 7.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 2401.0,
+   "ts": "22:52:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 456.39,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 856,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1106.05,
+   "ws_total_mb": 90.43,
+   "ws_by_type_mb": {
+    "private": 32.61,
+    "mapped": 10.38,
+    "image": 47.45
+   },
+   "ws_shared_mb": 56.7,
+   "ws_private_only_mb": 33.73,
+   "ws_valid_pages": 23150,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b0000000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 27.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4880000",
+     "size_mb": 18.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 14.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 10.8,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 2700.7,
+   "ts": "22:57:49"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 447.0,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 833,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1096.66,
+   "ws_total_mb": 89.11,
+   "ws_by_type_mb": {
+    "private": 31.34,
+    "mapped": 10.38,
+    "image": 47.39
+   },
+   "ws_shared_mb": 56.73,
+   "ws_private_only_mb": 32.38,
+   "ws_valid_pages": 22812,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 27.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 10.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b7280000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 3000.8,
+   "ts": "23:02:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 431.48,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 840,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1081.14,
+   "ws_total_mb": 89.19,
+   "ws_by_type_mb": {
+    "private": 31.42,
+    "mapped": 10.38,
+    "image": 47.39
+   },
+   "ws_shared_mb": 56.73,
+   "ws_private_only_mb": 32.46,
+   "ws_valid_pages": 22832,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 10.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 3301.0,
+   "ts": "23:07:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 447.21,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 839,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1096.87,
+   "ws_total_mb": 89.42,
+   "ws_by_type_mb": {
+    "private": 31.64,
+    "mapped": 10.38,
+    "image": 47.4
+   },
+   "ws_shared_mb": 56.73,
+   "ws_private_only_mb": 32.68,
+   "ws_valid_pages": 22891,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 23.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 15.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164ae340000",
+     "size_mb": 8.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 3600.7,
+   "ts": "23:12:49"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 453.34,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 840,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1103.0,
+   "ws_total_mb": 89.77,
+   "ws_by_type_mb": {
+    "private": 31.99,
+    "mapped": 10.38,
+    "image": 47.4
+   },
+   "ws_shared_mb": 56.74,
+   "ws_private_only_mb": 33.03,
+   "ws_valid_pages": 22981,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b43c0000",
+     "size_mb": 20.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164b7280000",
+     "size_mb": 10.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 8.53,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164ae340000",
+     "size_mb": 8.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 7.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164af400000",
+     "size_mb": 7.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 3900.8,
+   "ts": "23:17:50"
+  },
+  {
+   "pid": 24176,
+   "committed": {
+    "image:R": 133.32,
+    "image:RW": 1.67,
+    "image:RX": 355.53,
+    "image:WCOPY": 4.9,
+    "mapped:NOACCESS": 67.12,
+    "mapped:R": 34.63,
+    "mapped:RW": 52.15,
+    "mapped:WCOPY": 0.28,
+    "private:R": 0.05,
+    "private:RW": 431.95,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 4,
+    "private:RW": 852,
+    "mapped:RW": 40,
+    "mapped:R": 81,
+    "private:RX": 2,
+    "image:R": 189,
+    "image:RX": 116,
+    "image:RW": 160,
+    "mapped:WCOPY": 1,
+    "mapped:NOACCESS": 38,
+    "image:WCOPY": 108
+   },
+   "committed_total_mb": 1081.61,
+   "ws_total_mb": 89.67,
+   "ws_by_type_mb": {
+    "private": 31.89,
+    "mapped": 10.38,
+    "image": 47.4
+   },
+   "ws_shared_mb": 56.74,
+   "ws_private_only_mb": 32.93,
+   "ws_valid_pages": 22955,
+   "big_regions": [
+    {
+     "base": "0x7ff5b7904000",
+     "size_mb": 52.34,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164b7ec0000",
+     "size_mb": 32.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b2000000",
+     "size_mb": 30.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b0180000",
+     "size_mb": 30.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bb640000",
+     "size_mb": 24.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649f000000",
+     "size_mb": 17.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c6140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c7140000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b9ec0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bd600000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bed40000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c33c0000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b4940000",
+     "size_mb": 14.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164966f0000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x164c11c0000",
+     "size_mb": 10.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bfcc0000",
+     "size_mb": 9.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x1649b840000",
+     "size_mb": 8.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bce40000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164be580000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c2c00000",
+     "size_mb": 7.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bb494000",
+     "size_mb": 7.61,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x164a1000000",
+     "size_mb": 6.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164b6600000",
+     "size_mb": 6.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a4000000",
+     "size_mb": 6.11,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164a2440000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164bae40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4340000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c4940000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x164c5b40000",
+     "size_mb": 6.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff5bae8a000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    }
+   ],
+   "t": 4201.0,
+   "ts": "23:22:50"
+  }
+ ]
+}

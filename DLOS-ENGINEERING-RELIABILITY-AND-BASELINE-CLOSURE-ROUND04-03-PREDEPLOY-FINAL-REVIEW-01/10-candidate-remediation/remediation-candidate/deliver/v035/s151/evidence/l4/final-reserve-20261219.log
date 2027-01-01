@@ -1,0 +1,61 @@
+# ===== Jarvis S1.5.1 final-commit run =====
+# suite: RESERVE
+# tag: v0.35.8
+# code_commit: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# head_at_run: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# jarvis_version: 0.35.8
+# working_tree_code_diff_vs_tag: none
+# started_local: 2026-12-19 14:52:27 +0800
+# started_utc: 2026-12-19T06:52:27Z
+# command: python -X utf8 tests/test_reserve.py
+# ==========================================
+
+========================================================
+  test_reserve.py（S1.6 预留层）
+========================================================
+  [ok]   reserve_flags_default_off
+  [ok]   reserve_flags_string_false
+  [ok]   reserve_flags_truthy_and_nested
+  [ok]   all_off_means_disabled
+  [ok]   redlines_defaults_and_tighten_only
+  [ok]   l4_01_override_normal_policy
+  [ok]   l4_02_params_hash_mismatch
+  [ok]   l4_03_scope_binding
+  [ok]   l4_04_grace_cancel_and_modify
+  [ok]   l4_05_grace_auto_execute_on_timeout
+  [ok]   l4_06_restart_recovery
+  [ok]   l4_07_no_duplicate_execution
+  [ok]   l4_08_factors_missing_forged_expired
+  [ok]   l4_09_forged_by_model_plugin_web_learning
+  [ok]   l4_10_audit_failure_does_not_veto
+  [ok]   l4_11_credential_kept_when_audit_off
+  [ok]   l4_12_irreversible_records_scope_and_recovery
+  [ok]   l4_13_signed_bio_proof_required
+  [ok]   l4_14_token_binds_subject_and_issuer
+  [ok]   l4_15_concurrent_consume_once
+  [ok]   l4_16_irreversible_zero_grace_immediate
+  [ok]   l4_17_audit_corrupted_still_executes
+  [ok]   l4_18_l4_can_purge_credentials
+  [ok]   l4_19_config_cannot_restrict_l4
+  [ok]   l4_20_target_dotdot_cannot_escape
+  [ok]   l4_21_params_canonical_no_collision
+  [ok]   l4_22_no_memory_store_and_no_public_signer
+  [ok]   l4_23_destruction_requires_matching_credential
+  [ok]   l4_24_grace_modify_atomic_race
+  [ok]   l4_25_grace_due_rechecks_expiry
+  [ok]   comfy_workflow_authorize
+  [ok]   comfy_adapter_interface_and_service
+  [ok]   comfy_vram_admission
+  [ok]   learning_draft_store_only
+  [ok]   learning_review_state_machine
+  [ok]   learning_budget_and_pause
+  [ok]   learning_injection_and_lesson_isolation
+
+通过 37 / 37
+
+# ===== run footer =====
+# finished_local: 2026-12-19 14:52:29 +0800
+# finished_utc: 2026-12-19T06:52:29Z
+# exit_code: 0
+# duration_s: 1.3
+# ======================

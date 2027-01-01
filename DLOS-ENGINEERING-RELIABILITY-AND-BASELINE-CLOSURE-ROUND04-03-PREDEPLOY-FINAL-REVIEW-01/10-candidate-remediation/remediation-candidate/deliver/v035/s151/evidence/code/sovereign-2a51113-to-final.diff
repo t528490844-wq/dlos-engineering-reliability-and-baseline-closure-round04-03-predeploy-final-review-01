@@ -1,0 +1,269 @@
+diff --git a/jarvis/core/sovereign.py b/jarvis/core/sovereign.py
+index 9438b0e..b53fef9 100644
+--- a/jarvis/core/sovereign.py
++++ b/jarvis/core/sovereign.py
+@@ -52,6 +52,8 @@ from __future__ import annotations
+ import hashlib
+ import hmac
+ import json
++import math
++import posixpath
+ import secrets
+ import sqlite3
+ import threading
+@@ -97,9 +99,41 @@ def canonical_json(obj: object) -> str:
+                       separators=(",", ":"), default=str)
+ 
+ 
++def _strict_params(obj: object, depth: int = 0) -> object:
++    """把 params 收敛为严格 JSON 值域（Qoder P1：params 碰撞）。
++
++    旧实现 `params or {}` + `default=str` 会把不同输入折叠成同一哈希：
++    `None`/`{}`/`[]`/`""` 都是 `{}`；`Path("x")` 与 `"x"` 都是 `"x"`；
++    `{"1": 1}` 与 `{1: 1}` 都是 `{"1":1}`；`NaN` 输出非标准 `NaN`。
++    现在：只接受 dict/None、键必须是 str、值必须是 JSON 原生类型（list/tuple
++    归一为 list）、浮点必须有限；否则直接拒绝哈希。
++    """
++    if depth > 64:
++        raise SovereignError("params 嵌套过深，拒绝哈希")
++    if obj is None or isinstance(obj, (bool, int, str)):
++        return obj
++    if isinstance(obj, float):
++        if math.isnan(obj) or math.isinf(obj):
++            raise SovereignError("params 含非有限浮点数（NaN/Inf），拒绝哈希")
++        return obj
++    if isinstance(obj, (list, tuple)):
++        return [_strict_params(x, depth + 1) for x in obj]
++    if isinstance(obj, dict):
++        out = {}
++        for k, v in obj.items():
++            if not isinstance(k, str):
++                raise SovereignError(f"params 的键必须是字符串：{k!r}")
++            out[k] = _strict_params(v, depth + 1)
++        return out
++    raise SovereignError(f"params 含不可哈希类型：{type(obj).__name__}")
++
++
+ def params_hash(params: dict | None) -> str:
+     """参数哈希：`params` 的任何增删改都会改变哈希（指令绑定）。"""
+-    return hashlib.sha256(canonical_json(params or {}).encode("utf-8")).hexdigest()
++    if params is not None and not isinstance(params, dict):
++        raise SovereignError(f"params 必须是 dict 或 None，实际 {type(params).__name__}")
++    body = _strict_params({} if params is None else params)
++    return hashlib.sha256(canonical_json(body).encode("utf-8")).hexdigest()
+ 
+ 
+ def directive_hash(directive: str) -> str:
+@@ -108,13 +142,19 @@ def directive_hash(directive: str) -> str:
+ 
+ 
+ def normalize_target(target: str) -> str:
+-    """资源目标规范化：统一斜杠、小写、去尾部斜杠。
++    """资源目标规范化：统一斜杠、小写、词法折叠 `.` / `..`、去尾部斜杠。
+ 
+     不做 `resolve()`：目标可能还不存在，而且范围判定不应依赖文件系统状态。
++    但 `..` 必须做**词法**折叠（Qoder P1：路径 `..` 绕过）——否则
++    `~/Desktop/../Windows/System32` 以 `~/Desktop/` 前缀通过范围检查。
+     """
+     s = str(target or "").strip().replace("\\", "/").lower()
+     while "//" in s:
+         s = s.replace("//", "/")
++    if s:
++        s = posixpath.normpath(s)
++        if len(s) == 2 and s[1] == ":":      # normpath("c:/") -> "c:"，补回盘根斜杠
++            s += "/"
+     if len(s) > 1 and s.endswith("/") and not (len(s) == 3 and s[1] == ":"):
+         s = s.rstrip("/")
+     return s
+@@ -397,10 +437,13 @@ class CredentialStore:
+     """
+ 
+     def __init__(self, db_path: str | Path):
+-        raw = str(db_path)
++        raw = str(db_path).strip()
++        # Qoder P1：禁止默认/显式 :memory: —— 重启即丢失授权凭证与哈希链，
++        # L4 的"独立凭证可追溯"就失效了。必须是落盘文件。
++        if not raw or raw == ":memory:":
++            raise SovereignError("独立授权凭证库必须是持久化文件路径，禁止 :memory:")
+         self.path = Path(raw)
+-        if raw != ":memory:":
+-            self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
+         self._lock = threading.RLock()
+         self.conn = sqlite3.connect(raw, check_same_thread=False)
+         self.conn.row_factory = sqlite3.Row
+@@ -513,18 +556,39 @@ class CredentialStore:
+ 
+     # ------------------------------------------------------------ 销毁授权
+     def record_destruction(self, rec: dict) -> dict:
+-        """在执行"清空凭证/自毁"之前，先把本次 L4 授权记进墓碑表。"""
++        """在执行"清空凭证/自毁"之前，先把本次 L4 授权记进墓碑表。
++
++        Qoder P1：墓碑记录必须与库内**已存在的授权凭证**逐字段一致
++        （nonce / master_directive_id / directive_hash / action / target /
++        params_hash），且该凭证尚未消费或结束；否则任意拿到 store 的调用方
++        都能自己插一条墓碑再 `purge()` 清空整个凭证库，绕过 L4 验证。
++        """
++        nonce = str(rec.get("nonce") or "")
+         with self._lock:
+-            self.conn.execute(
+-                """INSERT INTO sovereign_destruction_log (
+-                    nonce, master_directive_id, directive_hash, action, target,
+-                    params_hash, issued_at, recorded_at, note
+-                ) VALUES (?,?,?,?,?,?,?,?,?)""",
+-                (rec["nonce"], rec["master_directive_id"], rec["directive_hash"],
+-                 rec["action"], rec["target"], rec["params_hash"],
+-                 rec["issued_at"], rec["recorded_at"], rec.get("note")))
+-            self.conn.commit()
+-        return self.get_destruction(rec["nonce"]) or {}
++            cred = self.get(nonce)
++            if cred is None:
++                raise SovereignError("没有对应的授权凭证记录，拒绝写入销毁授权")
++            if cred.get("execution_status") != "issued" or cred.get("consumed_at") is not None:
++                raise SovereignError("授权凭证已消费或已结束，不能用于销毁")
++            for k in ("master_directive_id", "directive_hash", "action", "target", "params_hash"):
++                if str(rec.get(k) or "") != str(cred.get(k) or ""):
++                    raise SovereignError(f"销毁授权与凭证不一致（{k}）")
++            if self.get_destruction(nonce) is not None:
++                raise SovereignError("该销毁授权已记录")
++            try:
++                self.conn.execute(
++                    """INSERT INTO sovereign_destruction_log (
++                        nonce, master_directive_id, directive_hash, action, target,
++                        params_hash, issued_at, recorded_at, note
++                    ) VALUES (?,?,?,?,?,?,?,?,?)""",
++                    (nonce, rec["master_directive_id"], rec["directive_hash"],
++                     rec["action"], rec["target"], rec["params_hash"],
++                     rec["issued_at"], rec["recorded_at"], rec.get("note")))
++                self.conn.commit()
++            except sqlite3.IntegrityError as e:
++                self.conn.rollback()
++                raise SovereignError(f"销毁授权记录冲突：{e}") from e
++        return self.get_destruction(nonce) or {}
+ 
+     def get_destruction(self, nonce: str) -> dict | None:
+         with self._lock:
+@@ -579,6 +643,52 @@ class CredentialStore:
+             self.conn.close()
+ 
+ 
++# ---------------------------------------------------------------- 门禁侧证明签发
++
++def derive_bio_key(secret: bytes) -> bytes:
++    """由共享密钥派生生物证明 MAC 密钥（与令牌签名密钥域分离）。"""
++    return hashlib.sha256(b"jarvis-bio-proof-v1|" + bytes(secret)).digest()
++
++
++class BioProofSigner:
++    """门禁侧 `BioProof` 签发器（与 `SovereignGuard` 的验证职责分离）。
++
++    Qoder P1：旧实现把 `sign_bio_proof()` 直接挂在 `SovereignGuard` 上，
++    任何拿到 guard 引用的代码（模型/插件/渲染层/普通脚本）都能用三个 `True`
++    铸出一张合法证明。现在 guard **不再暴露任何签发方法**，只有门禁
++    （`jarvis.security.gate` 在 `unlock()` 三因子真实通过后）持有本对象并
++    调用 `sign()`；guard 只保留 `_verify_bio_mac()` 做常量时间校验。
++    密钥来源：`key`（独立密钥，guard 传 `bio_key=`）或 `shared_secret`
++    （与 guard 的 `secret` 相同，按 `derive_bio_key()` 派生）。
++    """
++
++    def __init__(self, *, key: bytes | None = None, shared_secret: bytes | None = None):
++        if key is None:
++            if shared_secret is None:
++                raise SovereignError("BioProofSigner 需要 key 或 shared_secret")
++            key = derive_bio_key(shared_secret)
++        if not key:
++            raise SovereignError("BioProofSigner 密钥不能为空")
++        self._key = bytes(key)
++
++    def sign(self, *, password_ok: bool, voice_ok: bool, face_ok: bool,
++             voice_score: float = 0.0, face_score: float = 0.0,
++             verified_at: float | None = None, ttl_s: float = 60.0,
++             proof_id: str = "", now: float | None = None) -> BioProof:
++        t = time.time() if now is None else float(now)
++        vt = t if verified_at is None else float(verified_at)
++        base = BioProof(
++            password_ok=bool(password_ok), voice_ok=bool(voice_ok),
++            face_ok=bool(face_ok), voice_score=float(voice_score),
++            face_score=float(face_score), verified_at=vt, expires_at=vt + float(ttl_s),
++            source=BIO_SOURCE, proof_id=proof_id or ("bp-" + secrets.token_hex(6)),
++            forged=False,
++        )
++        mac = hmac.new(self._key, base.signing_payload().encode("utf-8"),
++                       hashlib.sha256).hexdigest()
++        return replace(base, proof_mac=mac)
++
++
+ # ---------------------------------------------------------------- 独立安全模块
+ 
+ class SovereignGuard:
+@@ -594,15 +704,27 @@ class SovereignGuard:
+ 
+     def __init__(self, *, flags: ReserveFlags | None = None,
+                  credential_store: CredentialStore | None = None,
+-                 secret: bytes | None = None, clock=time.time,
++                 store_path: str | Path | None = None,
++                 secret: bytes | None = None, bio_key: bytes | None = None,
++                 clock=time.time,
+                  ttl_s: int = DEFAULT_TTL_S,
+                  redlines: Redlines | None = None,
+                  reject_sink=None):
+         self.flags = flags or ReserveFlags()
+         self.enabled = bool(self.flags.sovereign_l4_enabled)
+         self.redlines = redlines or Redlines()
+-        self.store = credential_store or CredentialStore(":memory:")
++        # Qoder P1：不再默认 CredentialStore(":memory:")；必须显式给
++        # credential_store 或落盘路径 store_path，重启后凭证链仍在。
++        if credential_store is None:
++            if store_path is None:
++                raise SovereignError(
++                    "必须显式提供独立凭证库（credential_store 或 store_path）；"
++                    "禁止默认 :memory:（重启即丢失授权凭证链）")
++            credential_store = CredentialStore(store_path)
++        self.store = credential_store
+         self._secret = secret or secrets.token_bytes(32)
++        # 生物证明 MAC 用独立密钥（门禁侧由 BioProofSigner 持有）；未单独提供时由令牌密钥派生
++        self._bio_key = bio_key if bio_key is not None else derive_bio_key(self._secret)
+         self._clock = clock
+         self.ttl_s = int(ttl_s)
+         self._lock = threading.RLock()
+@@ -622,31 +744,8 @@ class SovereignGuard:
+             except Exception:                            # noqa: BLE001 - 审计异常不否决
+                 pass
+ 
+-    # ------------------------------------------------------------ 门禁证明签发
+-    def sign_bio_proof(self, *, password_ok: bool, voice_ok: bool, face_ok: bool,
+-                       voice_score: float = 0.0, face_score: float = 0.0,
+-                       verified_at: float | None = None, ttl_s: float = 60.0,
+-                       proof_id: str = "", now: float | None = None) -> BioProof:
+-        """**只应由门禁（`jarvis.security.gate`）在三因子全部真实通过后调用。**
+-
+-        产出带 `proof_mac` 的 `BioProof`；模型/插件/网页/普通脚本没有密钥，
+-        自己构造的 `BioProof` 过不了 `issue()` 的 MAC 校验。
+-        """
+-        t = self._clock() if now is None else float(now)
+-        vt = t if verified_at is None else float(verified_at)
+-        base = BioProof(
+-            password_ok=bool(password_ok), voice_ok=bool(voice_ok),
+-            face_ok=bool(face_ok), voice_score=float(voice_score),
+-            face_score=float(face_score), verified_at=vt, expires_at=vt + float(ttl_s),
+-            source=BIO_SOURCE, proof_id=proof_id or ("bp-" + secrets.token_hex(6)),
+-            forged=False,
+-        )
+-        mac = hmac.new(self._secret, base.signing_payload().encode("utf-8"),
+-                       hashlib.sha256).hexdigest()
+-        return replace(base, proof_mac=mac)
+-
+     def _verify_bio_mac(self, bio: BioProof) -> bool:
+-        expect = hmac.new(self._secret, bio.signing_payload().encode("utf-8"),
++        expect = hmac.new(self._bio_key, bio.signing_payload().encode("utf-8"),
+                           hashlib.sha256).hexdigest()
+         return bool(bio.proof_mac) and hmac.compare_digest(expect, bio.proof_mac)
+ 
+@@ -924,6 +1023,7 @@ __all__ = [
+     "LEVEL", "LEVEL_NAME", "ISSUER", "BIO_SOURCE", "DEFAULT_TTL_S", "DEFAULT_GRACE_MS",
+     "SovereignDisabled", "SovereignError", "BioProof", "ResourceScope",
+     "SovereignToken", "VerifyResult", "CredentialStore", "SovereignGuard",
++    "BioProofSigner", "derive_bio_key",
+     "OverrideDecision", "evaluate_l4_override",
+     "canonical_json", "params_hash", "directive_hash", "normalize_target",
+ ]

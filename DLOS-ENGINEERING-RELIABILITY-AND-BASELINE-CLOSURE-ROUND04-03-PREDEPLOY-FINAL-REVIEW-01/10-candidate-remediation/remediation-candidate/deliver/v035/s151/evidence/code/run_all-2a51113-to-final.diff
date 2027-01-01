@@ -1,0 +1,40 @@
+diff --git a/tests/run_all.py b/tests/run_all.py
+index c75e19f..7dbcc67 100644
+--- a/tests/run_all.py
++++ b/tests/run_all.py
+@@ -1,7 +1,7 @@
+ """一键跑全部测试。
+ 
+-    python tests/run_all.py           跑单元测试（快，不用模型）
+-    python tests/run_all.py --all     连端到端一起跑（会加载模型，约 30 秒）
++    python tests/run_all.py           跑 FAST（28 个文件，不加载真实模型，约 1 分钟）
++    python tests/run_all.py --all     连端到端一起跑（29 个文件，含 test_e2e.py，会加载真实模型）
+ 
+ 端到端会真的起服务、真的加载模型、真的发 HTTP 请求，
+ 所以它默认不在快速回归里 —— 但它才是唯一能发现"模型伪造汇报"这类问题的测试。
+@@ -47,14 +47,23 @@ FAST = [
+ ]
+ SLOW = ["test_e2e.py"]
+ 
++# 每个文件的超时（秒）：默认 600；E2E 要真实加载模型 + 19 条 HTTP 用例，放宽到 900。
++TIMEOUT_S = 600
++TIMEOUT_OVERRIDE = {"test_e2e.py": 900}
++
+ 
+ def run(names: list[str]) -> int:
+     failed = 0
+     for name in names:
+         path = HERE / name
++        limit = TIMEOUT_OVERRIDE.get(name, TIMEOUT_S)
+         print(f"\n{'=' * 56}\n  {name}\n{'=' * 56}")
+-        r = subprocess.run([sys.executable, str(path)], cwd=str(HERE.parent))
+-        if r.returncode != 0:
++        try:
++            r = subprocess.run([sys.executable, str(path)], cwd=str(HERE.parent), timeout=limit)
++            if r.returncode != 0:
++                failed += 1
++        except subprocess.TimeoutExpired:
++            print(f"  [TIMEOUT] {name} 超过 {limit}s 被终止")
+             failed += 1
+     return failed
+ 

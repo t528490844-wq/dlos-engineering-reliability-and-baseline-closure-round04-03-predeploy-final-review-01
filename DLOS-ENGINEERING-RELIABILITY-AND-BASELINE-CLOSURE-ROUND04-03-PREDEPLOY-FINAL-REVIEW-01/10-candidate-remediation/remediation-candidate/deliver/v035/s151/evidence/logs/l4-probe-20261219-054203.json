@@ -1,0 +1,87 @@
+{
+  "utc": "2026-12-19T05:42:03Z",
+  "passed": 16,
+  "total": 16,
+  "items": [
+    {
+      "item": "flags_default_off",
+      "ok": true,
+      "detail": "config.toml [reserve] -> {'sovereign_l4_enabled': False, 'comfyui_enabled': False, 'self_learning_enabled': False}"
+    },
+    {
+      "item": "main_path_zero_calls",
+      "ok": true,
+      "detail": "jarvis/ 非预留模块引用=[]"
+    },
+    {
+      "item": "bioproof_unforgeable",
+      "ok": true,
+      "detail": "raw=[SovereignError: 三重生物认证未通过，不能进入 L4：认证证明签名] other=[SovereignError: 三重生物认证未通过，不能进入 L4：认证证明签名] tampered=[SovereignError: 三重生物认证未通过，不能进入 L4：缺少/未通过]"
+    },
+    {
+      "item": "subject_and_token_binding",
+      "ok": true,
+      "detail": "valid=True subject_guest=[令牌签名不匹配（伪造或被改动）;令牌主体不是主用户：guest]"
+    },
+    {
+      "item": "params_change_invalidates_token",
+      "ok": true,
+      "detail": "params=[参数哈希与令牌不匹配] dir=False act=False target=False"
+    },
+    {
+      "item": "nonce_single_use_concurrent",
+      "ok": true,
+      "detail": "8 threads consume True=1 verify_after=False"
+    },
+    {
+      "item": "grace_restart_no_duplicate",
+      "ok": true,
+      "detail": "pending_after_reopen=['md-8c22f780ffd5fcf8'] early_due=0 ran=['md-8c22f780ffd5fcf8'] second_tick=[]"
+    },
+    {
+      "item": "switch_and_config_cannot_bypass",
+      "ok": true,
+      "detail": "off_issue=[SovereignDisabled: L4 未启用（[reserve] ] off_verify=(False,normal) ignored=['tier1.l4_cancelable_default', 'tier1.l4_override_normal_policy']"
+    },
+    {
+      "item": "irreversible_not_blocked_or_delayed",
+      "ok": true,
+      "detail": "applied=True confirm=False recovery=none_declared due_at=1000.0"
+    },
+    {
+      "item": "l4_can_purge_credentials",
+      "ok": true,
+      "detail": "no_auth_purge=[SovereignError: 没有销毁授权记录，拒绝清空独] purged=2 tombstone=1"
+    },
+    {
+      "item": "qoder_no_memory_default",
+      "ok": true,
+      "detail": "cred=[SovereignError: 独立授权凭证库必] grace=[GraceError: 缓冲段状态库必须是持久化] guard_default=[SovereignError: 必须显式提供独立凭证库（cr] has_sign=False"
+    },
+    {
+      "item": "qoder_dotdot_path_escape",
+      "ok": true,
+      "detail": "norm=~/windows/system32 verify_escape=False"
+    },
+    {
+      "item": "qoder_params_collision",
+      "ok": true,
+      "detail": "non-JSON/非字符串键/NaN 拒绝；1 vs '1' 哈希不同"
+    },
+    {
+      "item": "qoder_destruction_requires_credential",
+      "ok": true,
+      "detail": "fake=[SovereignError: 没有对应的授权凭证记] mismatch=[SovereignError: 销毁授权与凭证不一致] count=1"
+    },
+    {
+      "item": "qoder_grace_modify_race",
+      "ok": true,
+      "detail": "modify_after_claim=[GraceError: 任务状态为 executing，不能] replace_pending=False tasks=1"
+    },
+    {
+      "item": "qoder_due_expiry_recheck",
+      "ok": true,
+      "detail": "expires_at=1005.0 due_at=1010.0 ran=[] state=failed error=token_expired"
+    }
+  ]
+}

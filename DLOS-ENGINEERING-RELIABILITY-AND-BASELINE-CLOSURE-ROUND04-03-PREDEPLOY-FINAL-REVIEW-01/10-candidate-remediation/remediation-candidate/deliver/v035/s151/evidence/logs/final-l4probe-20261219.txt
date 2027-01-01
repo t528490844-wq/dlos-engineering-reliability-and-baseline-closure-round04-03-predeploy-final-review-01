@@ -1,0 +1,38 @@
+# ===== Jarvis S1.5.1 final-commit run =====
+# suite: PROBE
+# tag: v0.35.8
+# code_commit: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# head_at_run: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# jarvis_version: 0.35.8
+# working_tree_code_diff_vs_tag: none
+# started_local: 2026-12-19 14:52:29 +0800
+# started_utc: 2026-12-19T06:52:29Z
+# command: python -X utf8 .uishot/l4_probe.py
+# ==========================================
+tmp=C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-l4probe-pqjrrv06  utc=2026-12-19T06:52:29Z
+  [PASS] flags_default_off  config.toml [reserve] -> {'sovereign_l4_enabled': False, 'comfyui_enabled': False, 'self_learning_enabled': False}
+  [PASS] main_path_zero_calls  jarvis/ 非预留模块引用=[]
+  [PASS] bioproof_unforgeable  raw=[SovereignError: 三重生物认证未通过，不能进入 L4：认证证明签名] other=[SovereignError: 三重生物认证未通过，不能进入 L4：认证证明签名] tampered=[SovereignError: 三重生物认证未通过，不能进入 L4：缺少/未通过]
+  [PASS] subject_and_token_binding  valid=True subject_guest=[令牌签名不匹配（伪造或被改动）;令牌主体不是主用户：guest]
+  [PASS] params_change_invalidates_token  params=[参数哈希与令牌不匹配] dir=False act=False target=False
+  [PASS] nonce_single_use_concurrent  8 threads consume True=1 verify_after=False
+  [PASS] grace_restart_no_duplicate  pending_after_reopen=['md-3edf95089afc50f3'] early_due=0 ran=['md-3edf95089afc50f3'] second_tick=[]
+  [PASS] switch_and_config_cannot_bypass  off_issue=[SovereignDisabled: L4 未启用（[reserve] ] off_verify=(False,normal) ignored=['tier1.l4_cancelable_default', 'tier1.l4_override_normal_policy']
+  [PASS] irreversible_not_blocked_or_delayed  applied=True confirm=False recovery=none_declared due_at=1000.0
+  [PASS] l4_can_purge_credentials  no_auth_purge=[SovereignError: 没有销毁授权记录，拒绝清空独] purged=2 tombstone=1
+  [PASS] qoder_no_memory_default  cred=[SovereignError: 独立授权凭证库必] grace=[GraceError: 缓冲段状态库必须是持久化] guard_default=[SovereignError: 必须显式提供独立凭证库（cr] has_sign=False
+  [PASS] qoder_dotdot_path_escape  norm=~/windows/system32 verify_escape=False
+  [PASS] qoder_params_collision  non-JSON/非字符串键/NaN 拒绝；1 vs '1' 哈希不同
+  [PASS] qoder_destruction_requires_credential  fake=[SovereignError: 没有对应的授权凭证记] mismatch=[SovereignError: 销毁授权与凭证不一致] count=1
+  [PASS] qoder_grace_modify_race  modify_after_claim=[GraceError: 任务状态为 executing，不能] replace_pending=False tasks=1
+  [PASS] qoder_due_expiry_recheck  expires_at=1005.0 due_at=1010.0 ran=[] state=failed error=token_expired
+
+通过 16 / 16
+json=C:\Users\SHAONVDEMENG\Desktop\Jarvis\.uishot\l4-probe-20261219-065229.json
+
+# ===== run footer =====
+# finished_local: 2026-12-19 14:52:29 +0800
+# finished_utc: 2026-12-19T06:52:29Z
+# exit_code: 0
+# duration_s: 0.6
+# ======================

@@ -1,0 +1,136 @@
+{
+ "tag": "test-renderer",
+ "profile": "jarvis-leak-app",
+ "role": "renderer",
+ "minutes": 0.05,
+ "interval": 60.0,
+ "samples": [
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.88,
+    "mapped:R": 134.04,
+    "mapped:RW": 296.18,
+    "private:R": 1.56,
+    "private:RW": 171.56,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1490,
+    "mapped:RW": 3978,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1074.16,
+   "ws_total_mb": 125.18,
+   "ws_by_type_mb": {
+    "private": 84.3,
+    "mapped": 10.68,
+    "image": 30.2
+   },
+   "ws_shared_mb": 40.45,
+   "ws_private_only_mb": 84.73,
+   "ws_valid_pages": 32046,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 15.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 0.7,
+   "ts": "19:43:19"
+  }
+ ]
+}

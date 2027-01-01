@@ -1,0 +1,11 @@
+pids: 2672 31180 renderers: [(2672, 149.9), (9376, 50.1), (30948, 45.4), (10540, 45.4), (2540, 43.9), (16900, 43.6), (15376, 43.1), (29708, 40.3), (21392, 33.3)] dbg: {"form":"stardust","fps":60,"w":1440,"h":900,"calls":19}
+PHASE {"phase": "A_baseline", "sec": 60.0, "raf": "raf-ok", "renderer_64k": [6, 20], "gpu_64k": [9, 23], "rate_per_min": 13.99, "gpu_rate_per_min": 13.99, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.17}"}
+  apply[B_webgl_draw_noop]: gl draw patched: 9
+PHASE {"phase": "B_webgl_draw_noop", "sec": 60.0, "raf": "raf-ok", "renderer_64k": [20, 34], "gpu_64k": [23, 37], "rate_per_min": 14.0, "gpu_rate_per_min": 14.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.18}"}
+  apply[C_webgl_all_noop]: gl work methods patched: 146
+PHASE {"phase": "C_webgl_all_noop", "sec": 60.0, "raf": "raf-ok", "renderer_64k": [35, 49], "gpu_64k": [38, 52], "rate_per_min": 14.0, "gpu_rate_per_min": 14.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.25}"}
+  apply[D_restore_gl_then_c2d_noop]: c2d patched: 44
+PHASE {"phase": "D_restore_gl_then_c2d_noop", "sec": 60.0, "raf": "raf-ok", "renderer_64k": [49, 49], "gpu_64k": [52, 52], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.26}"}
+  apply[E_stop_raf]: raf stopped
+PHASE {"phase": "E_stop_raf", "sec": 60.8, "raf": "raf-timeout", "renderer_64k": [49, 49], "gpu_64k": [52, 52], "rate_per_min": 0.0, "gpu_rate_per_min": 0.0, "dbg": "{\"form\":\"stardust\",\"fps\":60,\"morph\":1,\"calls\":19,\"renderMs\":0.26}"}
+saved .uishot/chunk-ablate2.json

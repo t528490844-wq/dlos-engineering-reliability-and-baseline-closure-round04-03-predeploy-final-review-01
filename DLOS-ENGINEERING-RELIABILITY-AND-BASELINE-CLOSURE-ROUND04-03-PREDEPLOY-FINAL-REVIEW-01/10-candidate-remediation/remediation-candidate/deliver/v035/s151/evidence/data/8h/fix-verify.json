@@ -1,0 +1,58 @@
+{
+ "minutes": 3.0,
+ "app_port": 8843,
+ "series": [
+  {
+   "t": 0.0,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.34
+  },
+  {
+   "t": 30.0,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.28
+  },
+  {
+   "t": 60.0,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.3
+  },
+  {
+   "t": 90.1,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.26
+  },
+  {
+   "t": 120.1,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.32
+  },
+  {
+   "t": 150.1,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.34
+  },
+  {
+   "t": 180.0,
+   "renderer_64k": 11,
+   "gpu_64k": 14,
+   "fps": 60,
+   "renderMs": 0.36
+  }
+ ],
+ "renderer_rate_per_min": 0.0,
+ "gpu_rate_per_min": 0.0,
+ "note": "fixed rings.js (glyph atlas + drawImage); baseline unfixed was 13.6-14.2/min in ablate instances and ~17/min in app8h"
+}

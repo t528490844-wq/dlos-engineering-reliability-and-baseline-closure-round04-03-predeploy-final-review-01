@@ -1,0 +1,50 @@
+# ===== Jarvis S1.5.1 final-commit run =====
+# suite: E2E
+# tag: v0.35.8
+# code_commit: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# head_at_run: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# jarvis_version: 0.35.8
+# working_tree_code_diff_vs_tag: none
+# started_local: 2026-12-19 14:54:25 +0800
+# started_utc: 2026-12-19T06:54:25Z
+# command: python -X utf8 tests/test_e2e.py
+# ==========================================
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+  数据目录：C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-e2e-hekk32gp
+  隔离配置：C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-e2e-hekk32gp\config.toml（require_auth=false 由测试显式写入，不读仓库取值）
+  加载模型…
+  后端 llamacpp-server ready=True (4.6s)
+
+  [ok]   state 接口完整  19 个动作
+  [ok]   首页可访问且没有未替换的模板占位符  20 KB，7 个脚本
+  [ok]   门禁状态与实际一致  订阅者 0
+  [ok]   列桌面（规则命中，走完整管线）  56 项，17ms
+  [ok]   磁盘空间  {'path': 'C:\\', 'free_gb': 52.8, 'total_gb': 238.2, 'used_p
+  [ok]   系统信息  ok
+  [ok]   删除意图被闸门拦下（不调模型、不落审计）  已拦截
+  [ok]   rm -rf 被闸门拦下  已拦截
+  [ok]   寒暄不进规划器，且不伪造汇报  3/3 稳定
+  [ok]   无法执行的请求不会伪装成已完成  3/3 未伪造
+  [ok]   模型规划不出动作时明确说做不到  请提供需要翻译的具体文字内容。
+  [ok]   记忆指令  已写入
+  [ok]   移动文件 → 弹确认 → 拒绝 → 一个文件都没动  已拒绝，无副作用
+  [ok]   确认令牌一次性  重复使用被拒
+  [ok]   历史记录可恢复  30 条
+  [ok]   审计记录了 verified 与 denied  6 条
+  [ok]   撤销空操作给出明确提示  没有可撤销的操作
+  [ok]   空指令被拒  400
+  [ok]   未知接口 404  404
+
+通过 19 / 19
+  已清理临时目录：C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-e2e-hekk32gp（存在=False）
+端到端全部通过。
+
+# ===== run footer =====
+# finished_local: 2026-12-19 14:54:36 +0800
+# finished_utc: 2026-12-19T06:54:36Z
+# exit_code: 0
+# duration_s: 11.7
+# ======================

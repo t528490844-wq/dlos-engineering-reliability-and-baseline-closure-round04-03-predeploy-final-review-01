@@ -1,0 +1,106 @@
+diff --git a/jarvis/ui/rings.js b/jarvis/ui/rings.js
+index 13183b9..8e84f0e 100644
+--- a/jarvis/ui/rings.js
++++ b/jarvis/ui/rings.js
+@@ -48,6 +48,54 @@
+   var GLYPHS = "0123456789ABCDEF<>/\\[]{}·+=#%";
+   var CHARPOOL = 1400;
+ 
++  /* ------------------------------------------------------------ 字形图集（v0.35.6 内存整改）
++     原先字符环带每帧对 322 个字符逐个 ctx.fillText（20fps ≈ 6,440 次/秒）。
++     S1.5.1 8h 长稳归因（见 deliver/v035/s151/P1-1-工作集增长排查.md）证实：
++     GPU 加速 2D canvas 上的持续 fillText 会让 Chromium 以 ~17 个/分钟 的速率累积
++     64KB 匿名共享内存区段（MEM_MAPPED RW，renderer 与 gpu-process 各映射一份、零填充），
++     即 renderer / gpu-process 各 ~+63 MB/h 的无界增长；把 fillText 置空或停 rAF 后增长归零。
++     改为启动时把 29 个字形 × 3 种颜色 × 2 种字号预渲染成图集，每帧只做 drawImage
++     （与 starfield.js 预渲染辉光贴图同一思路），视觉不变、不再触发共享内存累积。 */
++  var FONT_FAMILY = "Consolas, 'Cascadia Mono', monospace";
++  var GLYPH_ROWS = [
++    "rgb(150,225,255)",   /* 0 普通 */
++    "rgb(220,248,255)",   /* 1 扫描弧点亮 */
++    "rgb(255,201,138)"    /* 2 金色点睛 */
++  ];
++  var ATLAS = null;
++
++  function atlasDpr() { return Math.min(window.devicePixelRatio || 1, 1.5); }
++
++  function buildAtlas() {
++    var d = atlasDpr();
++    var sizes = [];
++    for (var i = 0; i < RINGS.length; i++) {
++      if (RINGS[i].chars && sizes.indexOf(RINGS[i].size) < 0) sizes.push(RINGS[i].size);
++    }
++    var bySize = {};
++    for (var s = 0; s < sizes.length; s++) {
++      var size = sizes[s];
++      var cellCss = Math.ceil(size * 1.7);
++      var cellDev = Math.ceil(cellCss * d);
++      var cols = GLYPHS.length, rows = GLYPH_ROWS.length;
++      var el = document.createElement("canvas");
++      el.width = cols * cellDev; el.height = rows * cellDev;
++      var g2 = el.getContext("2d");
++      g2.setTransform(d, 0, 0, d, 0, 0);
++      g2.font = size + "px " + FONT_FAMILY;
++      g2.textAlign = "center";
++      g2.textBaseline = "middle";
++      for (var r = 0; r < rows; r++) {
++        g2.fillStyle = GLYPH_ROWS[r];
++        for (var ci = 0; ci < cols; ci++) {
++          g2.fillText(GLYPHS[ci], ci * cellCss + cellCss / 2, r * cellCss + cellCss / 2);
++        }
++      }
++      bySize[size] = { canvas: el, cellCss: cellCss, cellDev: cellDev };
++    }
++    ATLAS = { dpr: d, bySize: bySize };
++  }
++
+   function rnd(a, b) { return a + Math.random() * (b - a); }
+ 
+   var slots = [];
+@@ -157,15 +205,14 @@
+       ctx.stroke();
+     }
+ 
+-    /* 3. 字符环带（扫描弧点亮 + 少量金色字符点睛） */
+-    ctx.textAlign = "center";
+-    ctx.textBaseline = "middle";
++    /* 3. 字符环带（扫描弧点亮 + 少量金色字符点睛；预渲染字形图集 + drawImage） */
++    if (!ATLAS || ATLAS.dpr !== atlasDpr()) buildAtlas();
+     for (var q = 0; q < slots.length; q++) {
+       var sl = slots[q];
+       var gg = sl.ring;
++      var at = ATLAS.bySize[gg.size];
+       var rr = R * gg.r;
+       var brot = t * gg.spd * (0.5 + sm.spd * 0.5);
+-      ctx.font = gg.size + "px Consolas, 'Cascadia Mono', monospace";
+       for (var j = 0; j < sl.arr.length; j++) {
+         var it = sl.arr[j];
+         var ang = it.ang + brot;
+@@ -173,20 +220,22 @@
+         var scan = Math.exp(-(da * da) / 0.05);
+         var tickIdx = Math.floor(t * 2.8 + it.ph);
+         var ci = (it.ch + tickIdx * 131) % CHARPOOL;
+-        var ch = GLYPHS[(hash(ci) * GLYPHS.length) | 0];
++        var gi = (hash(ci) * GLYPHS.length) | 0;
+         var al = gg.a * it.br * lum * (0.50 + 0.50 * hash(ci + 7) + scan * 2.6);
+         if (al > 0.95) al = 0.95;
+         var gold = hash(ci + 31) < 0.07;
+-        if (scan > 0.25) ctx.fillStyle = "rgba(220,248,255," + al.toFixed(3) + ")";
+-        else if (gold) ctx.fillStyle = "rgba(255,201,138," + (al * 0.95).toFixed(3) + ")";
+-        else ctx.fillStyle = "rgba(150,225,255," + al.toFixed(3) + ")";
++        var row = scan > 0.25 ? 1 : (gold ? 2 : 0);
++        var ga = (scan > 0.25 || !gold) ? al : al * 0.95;
+         ctx.save();
+         ctx.translate(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr);
+         ctx.rotate(ang + Math.PI / 2);
+-        ctx.fillText(ch, 0, 0);
++        ctx.globalAlpha = ga;
++        ctx.drawImage(at.canvas, gi * at.cellDev, row * at.cellDev, at.cellDev, at.cellDev,
++                      -at.cellCss / 2, -at.cellCss / 2, at.cellCss, at.cellCss);
+         ctx.restore();
+       }
+     }
++    ctx.globalAlpha = 1;
+   }
+ 
+   resize();

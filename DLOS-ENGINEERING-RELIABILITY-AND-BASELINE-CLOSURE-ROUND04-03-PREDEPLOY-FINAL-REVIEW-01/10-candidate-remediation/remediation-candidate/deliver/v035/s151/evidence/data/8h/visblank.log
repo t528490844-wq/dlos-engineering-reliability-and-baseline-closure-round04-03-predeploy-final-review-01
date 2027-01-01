@@ -1,0 +1,13 @@
+instrument: installed
+{"ts": "2026-12-18 15:48:44", "mode": "blankvis", "root_pid": 28516, "gpu_pid": 28508, "gpu": "n/a (blank page, no WebGL)", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+[0.00h] proc: browser:170MB crashpad-handler:10MB gpu-process:85MB utility:43MB utility:19MB renderer:50MB renderer:46MB renderer:48MB renderer:44MB renderer:35MB renderer:48MB renderer:41MB renderer:46MB renderer:44MB utility:21MB gpu=39.9MB
+[0.08h] proc: browser:185MB crashpad-handler:13MB gpu-process:87MB utility:43MB utility:20MB renderer:65MB renderer:36MB utility:30MB utility:22MB gpu=40.1MB
+[0.17h] proc: browser:183MB crashpad-handler:13MB gpu-process:86MB utility:43MB utility:20MB renderer:68MB renderer:36MB utility:30MB gpu=38.6MB
+[0.25h] proc: browser:181MB crashpad-handler:13MB gpu-process:86MB utility:43MB utility:20MB renderer:68MB renderer:36MB utility:30MB gpu=38.6MB
+[0.34h] proc: browser:181MB crashpad-handler:13MB gpu-process:74MB utility:43MB utility:20MB renderer:67MB renderer:36MB utility:30MB gpu=38.6MB
+[0.42h] proc: browser:180MB crashpad-handler:13MB gpu-process:74MB utility:43MB utility:20MB renderer:67MB renderer:36MB utility:30MB gpu=38.6MB
+pull err [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+pull err [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+pull err [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+final pull err [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+done {"t": 1800.4, "frames": 94480, "sum_ms": 1575128.8, "hitches": 102, "samples": 787, "errs": 3}

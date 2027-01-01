@@ -1,0 +1,3045 @@
+{
+ "tag": "app8h-renderer2",
+ "profile": "jarvis-leak-app",
+ "role": "renderer",
+ "minutes": 12.0,
+ "interval": 60.0,
+ "samples": [
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.88,
+    "mapped:R": 134.04,
+    "mapped:RW": 308.49,
+    "private:R": 1.56,
+    "private:RW": 171.4,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1477,
+    "mapped:RW": 4173,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1086.32,
+   "ws_total_mb": 159.0,
+   "ws_by_type_mb": {
+    "private": 85.4,
+    "mapped": 41.0,
+    "image": 32.6
+   },
+   "ws_shared_mb": 73.33,
+   "ws_private_only_mb": 85.67,
+   "ws_valid_pages": 40705,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 8.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2d001900000",
+     "size_mb": 6.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bfaebb0000",
+     "size_mb": 2.29,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 0.6,
+   "ts": "19:54:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.88,
+    "mapped:R": 134.04,
+    "mapped:RW": 309.49,
+    "private:R": 1.56,
+    "private:RW": 169.89,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1455,
+    "mapped:RW": 4189,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1085.81,
+   "ws_total_mb": 158.93,
+   "ws_by_type_mb": {
+    "private": 84.25,
+    "mapped": 42.04,
+    "image": 32.65
+   },
+   "ws_shared_mb": 74.41,
+   "ws_private_only_mb": 84.52,
+   "ws_valid_pages": 40687,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 15.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    },
+    {
+     "base": "0x2bf96980000",
+     "size_mb": 1.77,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\SegUIVar.ttf"
+    }
+   ],
+   "t": 60.9,
+   "ts": "19:55:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.88,
+    "mapped:R": 134.04,
+    "mapped:RW": 310.55,
+    "private:R": 1.56,
+    "private:RW": 171.34,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1467,
+    "mapped:RW": 4206,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1088.32,
+   "ws_total_mb": 161.51,
+   "ws_by_type_mb": {
+    "private": 85.78,
+    "mapped": 43.07,
+    "image": 32.66
+   },
+   "ws_shared_mb": 75.45,
+   "ws_private_only_mb": 86.06,
+   "ws_valid_pages": 41347,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 15.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bfaebb0000",
+     "size_mb": 2.08,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 121.6,
+   "ts": "19:56:53"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 311.62,
+    "private:R": 1.56,
+    "private:RW": 175.1,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1518,
+    "mapped:RW": 4223,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1093.15,
+   "ws_total_mb": 165.76,
+   "ws_by_type_mb": {
+    "private": 88.98,
+    "mapped": 44.12,
+    "image": 32.67
+   },
+   "ws_shared_mb": 76.5,
+   "ws_private_only_mb": 89.26,
+   "ws_valid_pages": 42435,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 15.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x2bfaebb0000",
+     "size_mb": 2.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 180.8,
+   "ts": "19:57:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 312.62,
+    "private:R": 1.56,
+    "private:RW": 173.65,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1466,
+    "mapped:RW": 4239,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1092.7,
+   "ws_total_mb": 161.46,
+   "ws_by_type_mb": {
+    "private": 83.6,
+    "mapped": 45.13,
+    "image": 32.72
+   },
+   "ws_shared_mb": 77.57,
+   "ws_private_only_mb": 83.89,
+   "ws_valid_pages": 41333,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 15.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bfaebc0000",
+     "size_mb": 3.99,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 240.9,
+   "ts": "19:58:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 313.62,
+    "private:R": 1.56,
+    "private:RW": 172.09,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1487,
+    "mapped:RW": 4255,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1092.14,
+   "ws_total_mb": 165.36,
+   "ws_by_type_mb": {
+    "private": 86.52,
+    "mapped": 46.11,
+    "image": 32.73
+   },
+   "ws_shared_mb": 78.55,
+   "ws_private_only_mb": 86.81,
+   "ws_valid_pages": 42333,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 16.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    },
+    {
+     "base": "0x2bf96980000",
+     "size_mb": 1.77,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\SegUIVar.ttf"
+    }
+   ],
+   "t": 301.0,
+   "ts": "19:59:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 314.74,
+    "private:R": 1.56,
+    "private:RW": 170.43,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1465,
+    "mapped:RW": 4273,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1091.61,
+   "ws_total_mb": 164.93,
+   "ws_by_type_mb": {
+    "private": 84.96,
+    "mapped": 47.23,
+    "image": 32.74
+   },
+   "ws_shared_mb": 79.69,
+   "ws_private_only_mb": 85.24,
+   "ws_valid_pages": 42222,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 16.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    },
+    {
+     "base": "0x2bf96980000",
+     "size_mb": 1.77,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\SegUIVar.ttf"
+    }
+   ],
+   "t": 360.6,
+   "ts": "20:00:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 315.74,
+    "private:R": 1.56,
+    "private:RW": 169.58,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1463,
+    "mapped:RW": 4289,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1091.75,
+   "ws_total_mb": 165.36,
+   "ws_by_type_mb": {
+    "private": 84.33,
+    "mapped": 48.27,
+    "image": 32.76
+   },
+   "ws_shared_mb": 80.74,
+   "ws_private_only_mb": 84.62,
+   "ws_valid_pages": 42332,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 8.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2d001900000",
+     "size_mb": 6.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 420.8,
+   "ts": "20:01:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 316.87,
+    "private:R": 1.56,
+    "private:RW": 174.67,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1463,
+    "mapped:RW": 4307,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1097.96,
+   "ws_total_mb": 171.51,
+   "ws_by_type_mb": {
+    "private": 89.39,
+    "mapped": 49.36,
+    "image": 32.76
+   },
+   "ws_shared_mb": 81.84,
+   "ws_private_only_mb": 89.67,
+   "ws_valid_pages": 43906,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 18.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x2bfaf450000",
+     "size_mb": 2.45,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 480.9,
+   "ts": "20:02:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 317.99,
+    "private:R": 1.56,
+    "private:RW": 180.44,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1504,
+    "mapped:RW": 4325,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1104.86,
+   "ws_total_mb": 178.03,
+   "ws_by_type_mb": {
+    "private": 94.78,
+    "mapped": 50.47,
+    "image": 32.77
+   },
+   "ws_shared_mb": 82.96,
+   "ws_private_only_mb": 95.07,
+   "ws_valid_pages": 45575,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 23.25,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.38,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    },
+    {
+     "base": "0x2bf96980000",
+     "size_mb": 1.77,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\SegUIVar.ttf"
+    }
+   ],
+   "t": 541.1,
+   "ts": "20:03:53"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 318.93,
+    "private:R": 1.56,
+    "private:RW": 183.84,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1556,
+    "mapped:RW": 4340,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1109.2,
+   "ws_total_mb": 182.99,
+   "ws_by_type_mb": {
+    "private": 98.77,
+    "mapped": 51.41,
+    "image": 32.8
+   },
+   "ws_shared_mb": 83.93,
+   "ws_private_only_mb": 99.06,
+   "ws_valid_pages": 46845,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.62,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 18.5,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d0022c0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bfaf050000",
+     "size_mb": 3.7,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    }
+   ],
+   "t": 600.8,
+   "ts": "20:04:52"
+  },
+  {
+   "pid": 26252,
+   "committed": {
+    "image:R": 88.9,
+    "image:RW": 1.36,
+    "image:RX": 307.63,
+    "image:WCOPY": 3.79,
+    "mapped:NOACCESS": 66.89,
+    "mapped:R": 134.04,
+    "mapped:RW": 320.05,
+    "private:R": 1.56,
+    "private:RW": 182.75,
+    "private:RWX": 2.25,
+    "private:RX": 0.01
+   },
+   "committed_n": {
+    "private:R": 24,
+    "private:RW": 1555,
+    "mapped:RW": 4358,
+    "mapped:R": 63,
+    "private:RX": 3,
+    "mapped:NOACCESS": 22,
+    "image:R": 71,
+    "image:RX": 42,
+    "image:RW": 105,
+    "image:WCOPY": 88,
+    "private:RWX": 1
+   },
+   "committed_total_mb": 1109.23,
+   "ws_total_mb": 183.22,
+   "ws_by_type_mb": {
+    "private": 97.85,
+    "mapped": 52.56,
+    "image": 32.81
+   },
+   "ws_shared_mb": 85.09,
+   "ws_private_only_mb": 98.13,
+   "ws_valid_pages": 46904,
+   "big_regions": [
+    {
+     "base": "0x7ff549228000",
+     "size_mb": 49.43,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x395402000000",
+     "size_mb": 43.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23fa0000",
+     "size_mb": 35.9,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\resources.pak"
+    },
+    {
+     "base": "0x2d001000000",
+     "size_mb": 22.75,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9a070000",
+     "size_mb": 18.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyh.ttc"
+    },
+    {
+     "base": "0x2bf98180000",
+     "size_mb": 17.47,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\simsun.ttc"
+    },
+    {
+     "base": "0x2bf97090000",
+     "size_mb": 16.1,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhbd.ttc"
+    },
+    {
+     "base": "0x2bf9d8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9e8d0000",
+     "size_mb": 16.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23000000",
+     "size_mb": 11.7,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\icudtl.dat"
+    },
+    {
+     "base": "0x2bf993e0000",
+     "size_mb": 11.62,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Fonts\\msyhl.ttc"
+    },
+    {
+     "base": "0x395404c40000",
+     "size_mb": 11.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54cef5000",
+     "size_mb": 8.69,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54c4b8000",
+     "size_mb": 5.73,
+     "type": "mapped",
+     "prot": "R",
+     "name": ""
+    },
+    {
+     "base": "0x7ff54ca98000",
+     "size_mb": 4.32,
+     "type": "mapped",
+     "prot": "NOACCESS",
+     "name": ""
+    },
+    {
+     "base": "0x2bf26390000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf96ba0000",
+     "size_mb": 4.0,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c4d0000",
+     "size_mb": 4.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf21b70000",
+     "size_mb": 3.23,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Windows\\Globalization\\Sorting\\SortDefault.nls"
+    },
+    {
+     "base": "0x707ff604000",
+     "size_mb": 2.43,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x7ffab1f00000",
+     "size_mb": 2.25,
+     "type": "private",
+     "prot": "RWX",
+     "name": ""
+    },
+    {
+     "base": "0x2bfaf050000",
+     "size_mb": 2.05,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9b540000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c0d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf9c2d0000",
+     "size_mb": 2.0,
+     "type": "mapped",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400e04000",
+     "size_mb": 1.94,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400804000",
+     "size_mb": 1.88,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400204000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2d400404000",
+     "size_mb": 1.81,
+     "type": "private",
+     "prot": "RW",
+     "name": ""
+    },
+    {
+     "base": "0x2bf23ce0000",
+     "size_mb": 1.79,
+     "type": "mapped",
+     "prot": "R",
+     "name": "\\Device\\HarddiskVolume3\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\159.0.4402.55\\msedge_200_percent.pak"
+    }
+   ],
+   "t": 661.0,
+   "ts": "20:05:52"
+  }
+ ]
+}

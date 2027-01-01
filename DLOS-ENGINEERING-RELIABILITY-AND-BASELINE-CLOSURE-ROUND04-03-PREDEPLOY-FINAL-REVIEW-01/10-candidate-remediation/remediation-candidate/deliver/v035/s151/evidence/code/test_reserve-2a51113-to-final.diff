@@ -1,0 +1,212 @@
+diff --git a/tests/test_reserve.py b/tests/test_reserve.py
+index aff9f74..488a315 100644
+--- a/tests/test_reserve.py
++++ b/tests/test_reserve.py
+@@ -42,8 +42,9 @@ from jarvis.core.selflearn import (  # noqa: E402
+     LessonDraft, ReviewState, SelfLearningDisabled, transition,
+ )
+ from jarvis.core.sovereign import (  # noqa: E402
+-    BIO_SOURCE, CredentialStore, BioProof, SovereignDisabled, SovereignError,
+-    SovereignGuard, evaluate_l4_override, params_hash,
++    BIO_SOURCE, BioProof, BioProofSigner, CredentialStore, ResourceScope,
++    SovereignDisabled, SovereignError, SovereignGuard, evaluate_l4_override,
++    normalize_target, params_hash,
+ )
+ 
+ PASS, FAIL = [], []
+@@ -75,11 +76,15 @@ def raw_bio(now=1000.0, **kw):
+ 
+ 
+ def bio(guard, now=1000.0, ttl_s=120.0, **kw):
+-    """门禁签发的合法 BioProof（带 proof_mac）。"""
++    """门禁签发的合法 BioProof（带 proof_mac）。
++
++    签发在 `BioProofSigner`（门禁侧）上，guard 不再暴露 sign_bio_proof。
++    """
+     base = dict(password_ok=True, voice_ok=True, face_ok=True,
+                 voice_score=0.91, face_score=0.93)
+     base.update(kw)
+-    return guard.sign_bio_proof(now=now, ttl_s=ttl_s, **base)
++    signer = BioProofSigner(shared_secret=guard._secret)
++    return signer.sign(now=now, ttl_s=ttl_s, **base)
+ 
+ 
+ def make_guard(tmp: Path, *, secret=SECRET, flags=ON, name="cred.db", ttl_s=120,
+@@ -701,6 +706,164 @@ def t_l4_19_config_cannot_restrict_l4():
+     g.close()
+ 
+ 
++def t_l4_20_target_dotdot_cannot_escape():
++    """Qoder P1（路径 ..）：词法折叠 ..，防止以已授权目录前缀逃逸到其它目录。"""
++    assert normalize_target("~/Desktop/../Windows/System32") == "~/windows/system32"
++    assert normalize_target("C:////Users////a////..////Windows") == "c:/users/windows"
++    assert normalize_target("~/Desktop/a/../../b") == "~/b"
++    assert normalize_target("C:/") == "c:/"
++    assert normalize_target("~/Desktop/") == "~/desktop"
++    sc = ResourceScope(actions=("delete_file",), targets=("~/Desktop/",))
++    assert sc.covers("delete_file", "~/Desktop/a.txt") is True
++    assert sc.covers("delete_file", "~/Desktop/../Windows/System32/x.dll") is False
++    assert sc.covers("delete_file", "~/Desktop/../../etc/passwd") is False
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    tok = issue(g, now=1000.0)
++    vr = g.verify(tok, directive=tok.directive, action=tok.action,
++                  target="~/Desktop/../Windows/System32/a.txt",
++                  params={"path": "~/Desktop/../Windows/System32/a.txt"}, now=1001.0)
++    assert not vr.ok and not vr.sovereign, vr.reasons
++    g.close()
++
++
++def t_l4_21_params_canonical_no_collision():
++    """Qoder P1（params 碰撞）：非 JSON 值/非字符串键/NaN/非 dict 一律拒绝，不再折叠。"""
++    assert params_hash(None) == params_hash({})
++    assert params_hash({"a": 1}) != params_hash({"a": "1"})
++    assert params_hash({"a": [1, 2]}) == params_hash({"a": (1, 2)})
++    assert params_hash({"a": 1}) != params_hash({"a": 1.0})
++    expect_raises(SovereignError, params_hash, [])
++    expect_raises(SovereignError, params_hash, "x")
++    expect_raises(SovereignError, params_hash, {"a": Path("x")})
++    expect_raises(SovereignError, params_hash, {1: "a"})
++    expect_raises(SovereignError, params_hash, {"a": float("nan")})
++    expect_raises(SovereignError, params_hash, {"a": float("inf")})
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    expect_raises(SovereignError, issue, g, params={"a": Path("x")})
++    assert g.store.count() == 0
++    g.close()
++
++
++def t_l4_22_no_memory_store_and_no_public_signer():
++    """Qoder P1：禁止默认 :memory:（重启丢凭证链）；guard 不再暴露 sign_bio_proof。"""
++    expect_raises(SovereignError, CredentialStore, ":memory:")
++    expect_raises(GraceError, GraceStore, ":memory:")
++    expect_raises(SovereignError, SovereignGuard, flags=ON)
++    expect_raises(SovereignError, SovereignGuard, flags=ON, secret=SECRET)
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    assert not hasattr(g, "sign_bio_proof"), "guard 不应再暴露签发方法"
++    # store_path 显式落盘可用，重启后同一凭证链可验证
++    g2 = SovereignGuard(flags=ON, store_path=tmp / "p.db", secret=SECRET, ttl_s=120)
++    tok = issue(g2, now=1000.0)
++    g2.close()
++    g3 = SovereignGuard(flags=ON, store_path=tmp / "p.db", secret=SECRET, ttl_s=120)
++    assert g3.store.get(tok.nonce) is not None and g3.store.verify_chain() is True
++    assert g3.verify(tok, directive=tok.directive, action=tok.action, target=tok.target,
++                     params={"path": "~/Desktop/a.txt"}, now=1001.0).sovereign
++    # 独立 bio_key 模式：signer 用同一 key 才能签出可验证证明
++    key = b"independent-bio-key-32-bytes-001"
++    g4 = SovereignGuard(flags=ON, store_path=tmp / "k.db", secret=SECRET, bio_key=key)
++    bad = BioProofSigner(shared_secret=SECRET).sign(
++        password_ok=True, voice_ok=True, face_ok=True, now=1000.0, ttl_s=120)
++    expect_raises(SovereignError, g4.issue, directive="d", action="delete_file",
++                  target="~/Desktop/a.txt", params={"path": "~/Desktop/a.txt"},
++                  bio=bad, now=1000.0)
++    good = BioProofSigner(key=key).sign(
++        password_ok=True, voice_ok=True, face_ok=True, now=1000.0, ttl_s=120)
++    assert g4.issue(directive="d", action="delete_file", target="~/Desktop/a.txt",
++                    params={"path": "~/Desktop/a.txt"}, bio=good, now=1000.0)
++    g.close(); g3.close(); g4.close()
++
++
++def t_l4_23_destruction_requires_matching_credential():
++    """Qoder P1（record_destruction/purge）：墓碑必须与库内有效凭证逐字段一致，不能伪造后清库。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    tok = issue(g, directive="清空所有授权凭证", action="purge_credentials",
++                target="sovereign_credentials.db", params={"scope": "credentials"},
++                now=1000.0)
++    assert g.store.count() == 1
++    base = {"nonce": tok.nonce, "master_directive_id": tok.master_directive_id,
++            "directive_hash": tok.directive_hash, "action": tok.action,
++            "target": tok.target, "params_hash": tok.params_hash,
++            "issued_at": tok.issued_at, "recorded_at": 1000.5, "note": "x"}
++    # 1) 不存在的 nonce
++    fake = dict(base, nonce="deadbeef" * 4)
++    expect_raises(SovereignError, g.store.record_destruction, fake)
++    # 2) 字段与凭证不一致（换动作/参数哈希）
++    expect_raises(SovereignError, g.store.record_destruction,
++                  dict(base, action="delete_file"))
++    expect_raises(SovereignError, g.store.record_destruction,
++                  dict(base, params_hash="0" * 64))
++    assert g.store.destruction_log() == [] and g.store.count() == 1
++    expect_raises(SovereignError, g.store.purge, tok.nonce, 1000.6)
++    # 3) 与凭证一致的记录可以写入；重复写入被拒
++    rec = g.store.record_destruction(base)
++    assert rec["nonce"] == tok.nonce and rec["irrecoverable"] == 0
++    expect_raises(SovereignError, g.store.record_destruction, base)
++    # 4) 已消费的凭证不能用于销毁
++    out = g.store.purge(tok.nonce, 1000.7, reason="ok")
++    assert out["ok"] and out["irrecoverable"] and g.store.count() == 0
++    expect_raises(SovereignError, g.store.record_destruction, base)
++    g.close()
++
++
++def t_l4_24_grace_modify_atomic_race():
++    """Qoder P1（grace.modify 竞态）：旧任务被抢占/新令牌无效时不得再新建任务。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    st = GraceStore(tmp / "grace.db")
++    gm = GraceMachine(st, g)
++    tok = issue(g, now=1000.0, grace_period_ms=5000)
++    task = gm.schedule(tok, action=tok.action, target=tok.target,
++                       params={"path": "~/Desktop/a.txt"}, now=1000.0)
++    # 新令牌无效（参数不匹配）→ 修改失败，旧任务仍 pending 不动
++    tok_bad = issue(g, target="~/Desktop/c.txt", params={"path": "~/Desktop/c.txt"},
++                    now=1001.0, grace_period_ms=3000)
++    expect_raises(SovereignError, gm.modify, task.task_id, new_token=tok_bad,
++                  action=tok_bad.action, target=tok_bad.target,
++                  params={"path": "~/Desktop/other.txt"}, now=1001.0)
++    assert st.get(task.task_id).state == GraceState.PENDING.value
++    assert len(st.all()) == 1
++    # 模拟 due() 已抢占旧任务（executing）：再 modify 必须失败，且不能插入新任务
++    assert st.claim(task.task_id, 1005.0, task.task_id) is True
++    tok_new = issue(g, target="~/Desktop/c.txt", params={"path": "~/Desktop/c.txt"},
++                    now=1005.0, grace_period_ms=3000)
++    expect_raises(GraceError, gm.modify, task.task_id, new_token=tok_new,
++                  action=tok_new.action, target=tok_new.target,
++                  params={"path": "~/Desktop/c.txt"}, now=1005.0)
++    assert st.get(task.task_id).state == GraceState.EXECUTING.value
++    assert len(st.all()) == 1, [t.task_id for t in st.all()]
++    # 直接打 replace_pending 的原子条件：旧任务已不是 pending → 返回 False 且不插入新任务
++    nt = gm._build_task(tok_new, action=tok_new.action, now=1005.0)
++    assert st.replace_pending(task.task_id, 1005.0, "modified", nt) is False
++    assert len(st.all()) == 1 and st.get(nt.task_id) is None
++    st.close(); g.close()
++
++
++def t_l4_25_grace_due_rechecks_expiry():
++    """Qoder P1（due 过期复核）：令牌 TTL 短于缓冲段时，到期不得执行。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp, ttl_s=5)
++    st = GraceStore(tmp / "grace.db")
++    gm = GraceMachine(st, g)
++    tok = issue(g, now=1000.0, grace_period_ms=10000)     # 过期 1005，到期 1010
++    assert tok.expires_at == 1005.0
++    task = gm.schedule(tok, action=tok.action, target=tok.target,
++                       params={"path": "~/Desktop/a.txt"}, now=1000.0)
++    assert gm.due(now=1004.0) == []
++    ran = []
++    rep = gm.run_due(lambda t: ran.append(t.task_id) or True, now=1010.0)
++    assert ran == [] and rep == [], (ran, rep)
++    t2 = st.get(task.task_id)
++    assert t2.state == GraceState.FAILED.value and t2.error == "token_expired", t2
++    assert g.store.get(tok.nonce)["execution_status"] == "failed"
++    st.close(); g.close()
++
++
+ # ============================================================ ComfyUI 预留
+ 
+ def _wf(wid="wf-txt2img", **kw):
+@@ -870,6 +1033,12 @@ TESTS = [
+     ("l4_17_audit_corrupted_still_executes", t_l4_17_audit_corrupted_still_executes),
+     ("l4_18_l4_can_purge_credentials", t_l4_18_l4_can_purge_credentials),
+     ("l4_19_config_cannot_restrict_l4", t_l4_19_config_cannot_restrict_l4),
++    ("l4_20_target_dotdot_cannot_escape", t_l4_20_target_dotdot_cannot_escape),
++    ("l4_21_params_canonical_no_collision", t_l4_21_params_canonical_no_collision),
++    ("l4_22_no_memory_store_and_no_public_signer", t_l4_22_no_memory_store_and_no_public_signer),
++    ("l4_23_destruction_requires_matching_credential", t_l4_23_destruction_requires_matching_credential),
++    ("l4_24_grace_modify_atomic_race", t_l4_24_grace_modify_atomic_race),
++    ("l4_25_grace_due_rechecks_expiry", t_l4_25_grace_due_rechecks_expiry),
+     ("comfy_workflow_authorize", t_comfy_workflow_authorize),
+     ("comfy_adapter_interface_and_service", t_comfy_adapter_interface_and_service),
+     ("comfy_vram_admission", t_comfy_vram_admission),

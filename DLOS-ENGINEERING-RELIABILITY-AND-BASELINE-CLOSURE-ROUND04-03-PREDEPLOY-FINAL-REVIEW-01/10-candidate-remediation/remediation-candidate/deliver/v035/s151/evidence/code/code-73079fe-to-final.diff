@@ -1,0 +1,842 @@
+diff --git a/jarvis/__init__.py b/jarvis/__init__.py
+index be49036..b855c15 100644
+--- a/jarvis/__init__.py
++++ b/jarvis/__init__.py
+@@ -6,4 +6,4 @@
+ # 这里曾经停在 0.15.0 很久（v0.16 ~ v0.23 都在改 README 没动它），
+ # 结果是 `/api/state` 报的版本号和文档对不上。v0.24 起跟着 README 走：
+ # **每一轮都要改这里**，它是"现在跑的是哪一版"的唯一答案。
+-__version__ = "0.35.6"
++__version__ = "0.35.8"
+diff --git a/jarvis/core/grace.py b/jarvis/core/grace.py
+index 341912a..4242297 100644
+--- a/jarvis/core/grace.py
++++ b/jarvis/core/grace.py
+@@ -147,10 +147,12 @@ class GraceStore:
+     """缓冲段持久化（SQLite 单文件）。**没有删除接口**：终态记录保留供追溯。"""
+ 
+     def __init__(self, db_path: str | Path):
+-        raw = str(db_path)
++        raw = str(db_path).strip()
++        # Qoder P1：缓冲段必须落盘（重启后仍能按原 due_at 恢复）；禁止 :memory:
++        if not raw or raw == ":memory:":
++            raise GraceError("缓冲段状态库必须是持久化文件路径，禁止 :memory:")
+         self.path = Path(raw)
+-        if raw != ":memory:":
+-            self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
+         self._lock = threading.RLock()
+         self.conn = sqlite3.connect(raw, check_same_thread=False)
+         self.conn.row_factory = sqlite3.Row
+@@ -242,6 +244,52 @@ class GraceStore:
+             task_id, GraceState.EXECUTING, dst,
+             {"updated_at": now, "finished_at": now, "result": result, "error": error})
+ 
++    def replace_pending(self, old_id: str, now: float, reason: str,
++                        new_task: GraceTask) -> bool:
++        """Qoder P1：`modify` 的原子替换。
++
++        单事务（BEGIN IMMEDIATE）里把旧任务 `pending_grace → canceled` 并插入
++        新任务；旧任务若已被 `due()` 抢占/取消（rowcount != 1）则整体回滚、
++        返回 False —— 不会出现"旧任务照常执行、新任务又被建立"的双授权。
++        """
++        if not can_transition(GraceState.PENDING, GraceState.CANCELED):
++            raise GraceError("非法状态迁移：pending_grace → canceled")
++        with self._lock:
++            try:
++                self.conn.execute("BEGIN IMMEDIATE")
++                cur = self.conn.execute(
++                    "UPDATE grace_tasks SET state=?, updated_at=?, finished_at=?, error=? "
++                    "WHERE task_id=? AND state=?",
++                    (GraceState.CANCELED.value, now, now, reason, old_id,
++                     GraceState.PENDING.value))
++                if cur.rowcount != 1:
++                    self.conn.rollback()
++                    return False
++                self.conn.execute(
++                    """INSERT INTO grace_tasks (
++                        task_id, nonce, master_directive_id, directive_hash, action,
++                        target, params_hash, scope_json, grace_period_ms, cancelable,
++                        auto_execute_on_timeout, state, due_at, created_at, updated_at,
++                        started_at, finished_at, result, error, execution_id, attempts,
++                        revision
++                    ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
++                    (new_task.task_id, new_task.nonce, new_task.master_directive_id,
++                     new_task.directive_hash, new_task.action, new_task.target,
++                     new_task.params_hash, new_task.scope_json, new_task.grace_period_ms,
++                     int(new_task.cancelable), int(new_task.auto_execute_on_timeout),
++                     new_task.state, new_task.due_at, new_task.created_at,
++                     new_task.updated_at, new_task.started_at, new_task.finished_at,
++                     new_task.result, new_task.error, new_task.execution_id,
++                     new_task.attempts, new_task.revision))
++                self.conn.commit()
++                return True
++            except sqlite3.IntegrityError as e:
++                self.conn.rollback()
++                raise GraceError(f"新任务与已有任务冲突（task_id={new_task.task_id}）：{e}") from e
++            except Exception:
++                self.conn.rollback()
++                raise
++
+     def reconcile(self, task_id: str, ok: bool, now: float, note: str) -> bool:
+         """重启恢复时把停在 executing 的任务按核对结果落终态。"""
+         return self.finish(task_id, ok, now, result=note if ok else None,
+@@ -279,8 +327,14 @@ class GraceMachine:
+         if not vr.sovereign:
+             raise SovereignError("令牌校验失败，不能进入缓冲段：" + "；".join(vr.reasons),
+                                  reasons=vr.reasons)
+-        due = t + max(0, int(token.grace_period_ms)) / 1000.0
+-        task = GraceTask(
++        task = self._build_task(token, action=action, now=t)
++        self.store.insert(task)
++        return task
++
++    @staticmethod
++    def _build_task(token: SovereignToken, *, action: str, now: float) -> GraceTask:
++        due = now + max(0, int(token.grace_period_ms)) / 1000.0
++        return GraceTask(
+             task_id=token.master_directive_id,
+             nonce=token.nonce,
+             master_directive_id=token.master_directive_id,
+@@ -294,13 +348,11 @@ class GraceMachine:
+             auto_execute_on_timeout=bool(token.auto_execute_on_timeout),
+             state=GraceState.PENDING.value,
+             due_at=due,
+-            created_at=t,
+-            updated_at=t,
++            created_at=now,
++            updated_at=now,
+             execution_id=token.master_directive_id,
+             revision=1,
+         )
+-        self.store.insert(task)
+-        return task
+ 
+     # ------------------------------------------------------------ 取消 / 修改
+     def cancel(self, task_id: str, *, reason: str = "user_cancel",
+@@ -320,7 +372,13 @@ class GraceMachine:
+ 
+     def modify(self, task_id: str, *, new_token: SovereignToken, action: str,
+                target: str, params: dict | None, now: float | None = None) -> GraceTask:
+-        """缓冲期内修改指令：原任务作废（canceled/modified），新指令需新令牌。"""
++        """缓冲期内修改指令：原任务作废（canceled/modified），新指令需新令牌。
++
++        Qoder P1（竞态）：旧实现先读状态再 `cancel()`（且忽略返回值）再 `schedule()`，
++        `due()` 在两步之间抢占时会出现"旧任务已进入 executing 仍被新建新任务"。
++        现在：① 先校验新令牌（失败时旧任务保持 pending 不变）；② `replace_pending()`
++        在单事务里原子地取消旧任务 + 插入新任务，旧任务不再 pending 则整体失败。
++        """
+         t = self._now(now)
+         task = self.store.get(task_id)
+         if task is None:
+@@ -329,9 +387,18 @@ class GraceMachine:
+             raise GraceError(f"任务状态为 {task.state}，不能在缓冲期修改")
+         if not task.cancelable:
+             raise GraceError("该指令的缓冲段不可修改（cancelable=false）")
+-        self.store.cancel(task_id, t, "modified")
++        if not self.guard.enabled:
++            raise SovereignDisabled("L4 未启用（[reserve] sovereign_l4_enabled=false）")
++        vr = self.guard.verify(new_token, directive=new_token.directive, action=action,
++                               target=target, params=params, now=t)
++        if not vr.sovereign:
++            raise SovereignError("新令牌校验失败，不能修改缓冲段任务：" + "；".join(vr.reasons),
++                                 reasons=vr.reasons)
++        new_task = self._build_task(new_token, action=action, now=t)
++        if not self.store.replace_pending(task_id, t, "modified", new_task):
++            raise GraceError("任务已被到期调度抢占或状态已变化，不能修改")
+         self.guard.mark_finished(task.nonce, "canceled", outcome="modified", now=t)
+-        return self.schedule(new_token, action=action, target=target, params=params, now=t)
++        return self.store.get(new_task.task_id) or new_task
+ 
+     # ------------------------------------------------------------ 到期
+     def due(self, now: float | None = None) -> list[GraceTask]:
+@@ -352,6 +419,21 @@ class GraceMachine:
+                 continue
+             if not self.store.claim(task.task_id, t, task.task_id):
+                 continue                          # 被其它调度者抢先 / 已被取消
++            # Qoder P1（过期复核）：抢占后、执行前按凭证库复核令牌有效期与绑定，
++            # 防止"令牌已过期但缓冲段还没到点"的任务到期后照常执行。
++            cred = self.guard.store.get(task.nonce)
++            expired = (cred is None or not cred.get("expires_at")
++                       or t > float(cred["expires_at"]))
++            mismatch = (cred is not None and (
++                str(cred.get("directive_hash") or "") != str(task.directive_hash)
++                or str(cred.get("action") or "") != str(task.action)
++                or str(cred.get("target") or "") != str(task.target)
++                or str(cred.get("params_hash") or "") != str(task.params_hash)))
++            if expired or mismatch:
++                why = "token_expired" if expired else "credential_binding_mismatch"
++                self.store.finish(task.task_id, False, t, error=why)
++                self.guard.mark_finished(task.nonce, "failed", outcome=why, now=t)
++                continue
+             if not self.guard.consume_nonce(task.nonce, t):
+                 self.store.finish(task.task_id, False, t, error="nonce_already_consumed")
+                 self.guard.mark_finished(task.nonce, "failed",
+diff --git a/jarvis/core/sovereign.py b/jarvis/core/sovereign.py
+index 9438b0e..b53fef9 100644
+--- a/jarvis/core/sovereign.py
++++ b/jarvis/core/sovereign.py
+@@ -52,6 +52,8 @@ from __future__ import annotations
+ import hashlib
+ import hmac
+ import json
++import math
++import posixpath
+ import secrets
+ import sqlite3
+ import threading
+@@ -97,9 +99,41 @@ def canonical_json(obj: object) -> str:
+                       separators=(",", ":"), default=str)
+ 
+ 
++def _strict_params(obj: object, depth: int = 0) -> object:
++    """把 params 收敛为严格 JSON 值域（Qoder P1：params 碰撞）。
++
++    旧实现 `params or {}` + `default=str` 会把不同输入折叠成同一哈希：
++    `None`/`{}`/`[]`/`""` 都是 `{}`；`Path("x")` 与 `"x"` 都是 `"x"`；
++    `{"1": 1}` 与 `{1: 1}` 都是 `{"1":1}`；`NaN` 输出非标准 `NaN`。
++    现在：只接受 dict/None、键必须是 str、值必须是 JSON 原生类型（list/tuple
++    归一为 list）、浮点必须有限；否则直接拒绝哈希。
++    """
++    if depth > 64:
++        raise SovereignError("params 嵌套过深，拒绝哈希")
++    if obj is None or isinstance(obj, (bool, int, str)):
++        return obj
++    if isinstance(obj, float):
++        if math.isnan(obj) or math.isinf(obj):
++            raise SovereignError("params 含非有限浮点数（NaN/Inf），拒绝哈希")
++        return obj
++    if isinstance(obj, (list, tuple)):
++        return [_strict_params(x, depth + 1) for x in obj]
++    if isinstance(obj, dict):
++        out = {}
++        for k, v in obj.items():
++            if not isinstance(k, str):
++                raise SovereignError(f"params 的键必须是字符串：{k!r}")
++            out[k] = _strict_params(v, depth + 1)
++        return out
++    raise SovereignError(f"params 含不可哈希类型：{type(obj).__name__}")
++
++
+ def params_hash(params: dict | None) -> str:
+     """参数哈希：`params` 的任何增删改都会改变哈希（指令绑定）。"""
+-    return hashlib.sha256(canonical_json(params or {}).encode("utf-8")).hexdigest()
++    if params is not None and not isinstance(params, dict):
++        raise SovereignError(f"params 必须是 dict 或 None，实际 {type(params).__name__}")
++    body = _strict_params({} if params is None else params)
++    return hashlib.sha256(canonical_json(body).encode("utf-8")).hexdigest()
+ 
+ 
+ def directive_hash(directive: str) -> str:
+@@ -108,13 +142,19 @@ def directive_hash(directive: str) -> str:
+ 
+ 
+ def normalize_target(target: str) -> str:
+-    """资源目标规范化：统一斜杠、小写、去尾部斜杠。
++    """资源目标规范化：统一斜杠、小写、词法折叠 `.` / `..`、去尾部斜杠。
+ 
+     不做 `resolve()`：目标可能还不存在，而且范围判定不应依赖文件系统状态。
++    但 `..` 必须做**词法**折叠（Qoder P1：路径 `..` 绕过）——否则
++    `~/Desktop/../Windows/System32` 以 `~/Desktop/` 前缀通过范围检查。
+     """
+     s = str(target or "").strip().replace("\\", "/").lower()
+     while "//" in s:
+         s = s.replace("//", "/")
++    if s:
++        s = posixpath.normpath(s)
++        if len(s) == 2 and s[1] == ":":      # normpath("c:/") -> "c:"，补回盘根斜杠
++            s += "/"
+     if len(s) > 1 and s.endswith("/") and not (len(s) == 3 and s[1] == ":"):
+         s = s.rstrip("/")
+     return s
+@@ -397,10 +437,13 @@ class CredentialStore:
+     """
+ 
+     def __init__(self, db_path: str | Path):
+-        raw = str(db_path)
++        raw = str(db_path).strip()
++        # Qoder P1：禁止默认/显式 :memory: —— 重启即丢失授权凭证与哈希链，
++        # L4 的"独立凭证可追溯"就失效了。必须是落盘文件。
++        if not raw or raw == ":memory:":
++            raise SovereignError("独立授权凭证库必须是持久化文件路径，禁止 :memory:")
+         self.path = Path(raw)
+-        if raw != ":memory:":
+-            self.path.parent.mkdir(parents=True, exist_ok=True)
++        self.path.parent.mkdir(parents=True, exist_ok=True)
+         self._lock = threading.RLock()
+         self.conn = sqlite3.connect(raw, check_same_thread=False)
+         self.conn.row_factory = sqlite3.Row
+@@ -513,18 +556,39 @@ class CredentialStore:
+ 
+     # ------------------------------------------------------------ 销毁授权
+     def record_destruction(self, rec: dict) -> dict:
+-        """在执行"清空凭证/自毁"之前，先把本次 L4 授权记进墓碑表。"""
++        """在执行"清空凭证/自毁"之前，先把本次 L4 授权记进墓碑表。
++
++        Qoder P1：墓碑记录必须与库内**已存在的授权凭证**逐字段一致
++        （nonce / master_directive_id / directive_hash / action / target /
++        params_hash），且该凭证尚未消费或结束；否则任意拿到 store 的调用方
++        都能自己插一条墓碑再 `purge()` 清空整个凭证库，绕过 L4 验证。
++        """
++        nonce = str(rec.get("nonce") or "")
+         with self._lock:
+-            self.conn.execute(
+-                """INSERT INTO sovereign_destruction_log (
+-                    nonce, master_directive_id, directive_hash, action, target,
+-                    params_hash, issued_at, recorded_at, note
+-                ) VALUES (?,?,?,?,?,?,?,?,?)""",
+-                (rec["nonce"], rec["master_directive_id"], rec["directive_hash"],
+-                 rec["action"], rec["target"], rec["params_hash"],
+-                 rec["issued_at"], rec["recorded_at"], rec.get("note")))
+-            self.conn.commit()
+-        return self.get_destruction(rec["nonce"]) or {}
++            cred = self.get(nonce)
++            if cred is None:
++                raise SovereignError("没有对应的授权凭证记录，拒绝写入销毁授权")
++            if cred.get("execution_status") != "issued" or cred.get("consumed_at") is not None:
++                raise SovereignError("授权凭证已消费或已结束，不能用于销毁")
++            for k in ("master_directive_id", "directive_hash", "action", "target", "params_hash"):
++                if str(rec.get(k) or "") != str(cred.get(k) or ""):
++                    raise SovereignError(f"销毁授权与凭证不一致（{k}）")
++            if self.get_destruction(nonce) is not None:
++                raise SovereignError("该销毁授权已记录")
++            try:
++                self.conn.execute(
++                    """INSERT INTO sovereign_destruction_log (
++                        nonce, master_directive_id, directive_hash, action, target,
++                        params_hash, issued_at, recorded_at, note
++                    ) VALUES (?,?,?,?,?,?,?,?,?)""",
++                    (nonce, rec["master_directive_id"], rec["directive_hash"],
++                     rec["action"], rec["target"], rec["params_hash"],
++                     rec["issued_at"], rec["recorded_at"], rec.get("note")))
++                self.conn.commit()
++            except sqlite3.IntegrityError as e:
++                self.conn.rollback()
++                raise SovereignError(f"销毁授权记录冲突：{e}") from e
++        return self.get_destruction(nonce) or {}
+ 
+     def get_destruction(self, nonce: str) -> dict | None:
+         with self._lock:
+@@ -579,6 +643,52 @@ class CredentialStore:
+             self.conn.close()
+ 
+ 
++# ---------------------------------------------------------------- 门禁侧证明签发
++
++def derive_bio_key(secret: bytes) -> bytes:
++    """由共享密钥派生生物证明 MAC 密钥（与令牌签名密钥域分离）。"""
++    return hashlib.sha256(b"jarvis-bio-proof-v1|" + bytes(secret)).digest()
++
++
++class BioProofSigner:
++    """门禁侧 `BioProof` 签发器（与 `SovereignGuard` 的验证职责分离）。
++
++    Qoder P1：旧实现把 `sign_bio_proof()` 直接挂在 `SovereignGuard` 上，
++    任何拿到 guard 引用的代码（模型/插件/渲染层/普通脚本）都能用三个 `True`
++    铸出一张合法证明。现在 guard **不再暴露任何签发方法**，只有门禁
++    （`jarvis.security.gate` 在 `unlock()` 三因子真实通过后）持有本对象并
++    调用 `sign()`；guard 只保留 `_verify_bio_mac()` 做常量时间校验。
++    密钥来源：`key`（独立密钥，guard 传 `bio_key=`）或 `shared_secret`
++    （与 guard 的 `secret` 相同，按 `derive_bio_key()` 派生）。
++    """
++
++    def __init__(self, *, key: bytes | None = None, shared_secret: bytes | None = None):
++        if key is None:
++            if shared_secret is None:
++                raise SovereignError("BioProofSigner 需要 key 或 shared_secret")
++            key = derive_bio_key(shared_secret)
++        if not key:
++            raise SovereignError("BioProofSigner 密钥不能为空")
++        self._key = bytes(key)
++
++    def sign(self, *, password_ok: bool, voice_ok: bool, face_ok: bool,
++             voice_score: float = 0.0, face_score: float = 0.0,
++             verified_at: float | None = None, ttl_s: float = 60.0,
++             proof_id: str = "", now: float | None = None) -> BioProof:
++        t = time.time() if now is None else float(now)
++        vt = t if verified_at is None else float(verified_at)
++        base = BioProof(
++            password_ok=bool(password_ok), voice_ok=bool(voice_ok),
++            face_ok=bool(face_ok), voice_score=float(voice_score),
++            face_score=float(face_score), verified_at=vt, expires_at=vt + float(ttl_s),
++            source=BIO_SOURCE, proof_id=proof_id or ("bp-" + secrets.token_hex(6)),
++            forged=False,
++        )
++        mac = hmac.new(self._key, base.signing_payload().encode("utf-8"),
++                       hashlib.sha256).hexdigest()
++        return replace(base, proof_mac=mac)
++
++
+ # ---------------------------------------------------------------- 独立安全模块
+ 
+ class SovereignGuard:
+@@ -594,15 +704,27 @@ class SovereignGuard:
+ 
+     def __init__(self, *, flags: ReserveFlags | None = None,
+                  credential_store: CredentialStore | None = None,
+-                 secret: bytes | None = None, clock=time.time,
++                 store_path: str | Path | None = None,
++                 secret: bytes | None = None, bio_key: bytes | None = None,
++                 clock=time.time,
+                  ttl_s: int = DEFAULT_TTL_S,
+                  redlines: Redlines | None = None,
+                  reject_sink=None):
+         self.flags = flags or ReserveFlags()
+         self.enabled = bool(self.flags.sovereign_l4_enabled)
+         self.redlines = redlines or Redlines()
+-        self.store = credential_store or CredentialStore(":memory:")
++        # Qoder P1：不再默认 CredentialStore(":memory:")；必须显式给
++        # credential_store 或落盘路径 store_path，重启后凭证链仍在。
++        if credential_store is None:
++            if store_path is None:
++                raise SovereignError(
++                    "必须显式提供独立凭证库（credential_store 或 store_path）；"
++                    "禁止默认 :memory:（重启即丢失授权凭证链）")
++            credential_store = CredentialStore(store_path)
++        self.store = credential_store
+         self._secret = secret or secrets.token_bytes(32)
++        # 生物证明 MAC 用独立密钥（门禁侧由 BioProofSigner 持有）；未单独提供时由令牌密钥派生
++        self._bio_key = bio_key if bio_key is not None else derive_bio_key(self._secret)
+         self._clock = clock
+         self.ttl_s = int(ttl_s)
+         self._lock = threading.RLock()
+@@ -622,31 +744,8 @@ class SovereignGuard:
+             except Exception:                            # noqa: BLE001 - 审计异常不否决
+                 pass
+ 
+-    # ------------------------------------------------------------ 门禁证明签发
+-    def sign_bio_proof(self, *, password_ok: bool, voice_ok: bool, face_ok: bool,
+-                       voice_score: float = 0.0, face_score: float = 0.0,
+-                       verified_at: float | None = None, ttl_s: float = 60.0,
+-                       proof_id: str = "", now: float | None = None) -> BioProof:
+-        """**只应由门禁（`jarvis.security.gate`）在三因子全部真实通过后调用。**
+-
+-        产出带 `proof_mac` 的 `BioProof`；模型/插件/网页/普通脚本没有密钥，
+-        自己构造的 `BioProof` 过不了 `issue()` 的 MAC 校验。
+-        """
+-        t = self._clock() if now is None else float(now)
+-        vt = t if verified_at is None else float(verified_at)
+-        base = BioProof(
+-            password_ok=bool(password_ok), voice_ok=bool(voice_ok),
+-            face_ok=bool(face_ok), voice_score=float(voice_score),
+-            face_score=float(face_score), verified_at=vt, expires_at=vt + float(ttl_s),
+-            source=BIO_SOURCE, proof_id=proof_id or ("bp-" + secrets.token_hex(6)),
+-            forged=False,
+-        )
+-        mac = hmac.new(self._secret, base.signing_payload().encode("utf-8"),
+-                       hashlib.sha256).hexdigest()
+-        return replace(base, proof_mac=mac)
+-
+     def _verify_bio_mac(self, bio: BioProof) -> bool:
+-        expect = hmac.new(self._secret, bio.signing_payload().encode("utf-8"),
++        expect = hmac.new(self._bio_key, bio.signing_payload().encode("utf-8"),
+                           hashlib.sha256).hexdigest()
+         return bool(bio.proof_mac) and hmac.compare_digest(expect, bio.proof_mac)
+ 
+@@ -924,6 +1023,7 @@ __all__ = [
+     "LEVEL", "LEVEL_NAME", "ISSUER", "BIO_SOURCE", "DEFAULT_TTL_S", "DEFAULT_GRACE_MS",
+     "SovereignDisabled", "SovereignError", "BioProof", "ResourceScope",
+     "SovereignToken", "VerifyResult", "CredentialStore", "SovereignGuard",
++    "BioProofSigner", "derive_bio_key",
+     "OverrideDecision", "evaluate_l4_override",
+     "canonical_json", "params_hash", "directive_hash", "normalize_target",
+ ]
+diff --git a/tests/run_all.py b/tests/run_all.py
+index c75e19f..7dbcc67 100644
+--- a/tests/run_all.py
++++ b/tests/run_all.py
+@@ -1,7 +1,7 @@
+ """一键跑全部测试。
+ 
+-    python tests/run_all.py           跑单元测试（快，不用模型）
+-    python tests/run_all.py --all     连端到端一起跑（会加载模型，约 30 秒）
++    python tests/run_all.py           跑 FAST（28 个文件，不加载真实模型，约 1 分钟）
++    python tests/run_all.py --all     连端到端一起跑（29 个文件，含 test_e2e.py，会加载真实模型）
+ 
+ 端到端会真的起服务、真的加载模型、真的发 HTTP 请求，
+ 所以它默认不在快速回归里 —— 但它才是唯一能发现"模型伪造汇报"这类问题的测试。
+@@ -47,14 +47,23 @@ FAST = [
+ ]
+ SLOW = ["test_e2e.py"]
+ 
++# 每个文件的超时（秒）：默认 600；E2E 要真实加载模型 + 19 条 HTTP 用例，放宽到 900。
++TIMEOUT_S = 600
++TIMEOUT_OVERRIDE = {"test_e2e.py": 900}
++
+ 
+ def run(names: list[str]) -> int:
+     failed = 0
+     for name in names:
+         path = HERE / name
++        limit = TIMEOUT_OVERRIDE.get(name, TIMEOUT_S)
+         print(f"\n{'=' * 56}\n  {name}\n{'=' * 56}")
+-        r = subprocess.run([sys.executable, str(path)], cwd=str(HERE.parent))
+-        if r.returncode != 0:
++        try:
++            r = subprocess.run([sys.executable, str(path)], cwd=str(HERE.parent), timeout=limit)
++            if r.returncode != 0:
++                failed += 1
++        except subprocess.TimeoutExpired:
++            print(f"  [TIMEOUT] {name} 超过 {limit}s 被终止")
+             failed += 1
+     return failed
+ 
+diff --git a/tests/test_e2e.py b/tests/test_e2e.py
+index d5ac44b..9aa3e38 100644
+--- a/tests/test_e2e.py
++++ b/tests/test_e2e.py
+@@ -9,8 +9,10 @@
+ 
+ from __future__ import annotations
+ 
++import atexit
+ import json
+ import re
++import shutil
+ import sys
+ import tempfile
+ import threading
+@@ -74,24 +76,83 @@ class Client:
+ 
+ 
+ def main() -> int:
+-    cfg = load_config(ROOT)
+-    tmp = tempfile.mkdtemp(prefix="jarvis-e2e-")
+-    cfg.paths.data = Path(tmp)
++    # 隔离临时目录：配置、数据（记忆 / 审计 / 身份）全部落在 tmp 下，结束即删。
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-e2e-"))
++    # 隔离临时配置：不依赖仓库 config.toml 当前的 require_auth 取值。
++    # 仓库配置只当模板（模型名 / 策略 / 路由），临时副本里显式写入
++    # require_auth = false（门禁关闭的测试配置），并在用例里断言它确实生效。
++    src = (ROOT / "config.toml").read_text(encoding="utf-8")
++    m = re.search(r"(?ms)^\[security\][ \t]*\r?\n(.*?)(?=^\[|\Z)", src)
++    assert m, "config.toml 缺少 [security] 段，无法构造隔离 E2E 配置"
++    body = re.sub(r"(?m)^[ \t]*require_auth[ \t]*=.*$", "require_auth = false", m.group(1))
++    if "require_auth" not in body:
++        body = "require_auth = false\n" + body
++    iso_cfg = tmp / "config.toml"
++    iso_cfg.write_text(src[:m.start()] + "[security]\n" + body + src[m.end():], encoding="utf-8")
++    cfg = load_config(tmp)
++    cfg.paths.data = tmp / "data"
++    cfg.paths.data.mkdir(parents=True, exist_ok=True)
++    assert cfg.security.require_auth is False, "隔离临时配置未生效"
+ 
+     state = build_state(ROOT, cfg)
+     httpd, port = serve(state, 0)
+     threading.Thread(target=httpd.serve_forever, daemon=True).start()
+     c = Client(port)
+ 
++    cleaned = {"done": False}
++
++    def cleanup() -> None:
++        if cleaned["done"]:
++            return
++        cleaned["done"] = True
++        # 先关 HTTP / 推理 / 记忆，再关临时数据目录下的 SQLite 连接（否则 Windows 上文件被占用删不掉）
++        idem = getattr(state.executor, "idempotency", None)
++        closers = [
++            httpd.shutdown, httpd.server_close, state.inference.shutdown, state.memory.close,
++            getattr(state.tasks, "close", None),
++            getattr(state.lessons, "close", None),
++            getattr(getattr(state, "checkpoints", None), "close", None),
++            getattr(idem, "close", None),
++        ]
++        for fn in closers:
++            if fn is None:
++                continue
++            try:
++                fn()
++            except Exception:
++                pass
++        for _ in range(5):
++            shutil.rmtree(tmp, ignore_errors=True)
++            if not tmp.exists():
++                break
++            time.sleep(0.2)
++        print(f"  已清理临时目录：{tmp}（存在={tmp.exists()}）")
++
++    atexit.register(cleanup)
++
+     print(f"  数据目录：{tmp}")
++    print(f"  隔离配置：{iso_cfg}（require_auth=false 由测试显式写入，不读仓库取值）")
+     print("  加载模型…")
+     t0 = time.time()
+     try:
+         state.inference.load()
+     except Exception as e:
+-        print(f"  [跳过] 模型未加载：{e}")
++        # 真实模型加载失败必须判失败：E2E 的价值就是"真的加载、真的走链路"，
++        # 静默跳过会让 19 项在无模型时照样返回 0。
++        print(f"  [FAIL] 模型加载失败：{type(e).__name__}: {e}")
++        cleanup()
++        return 1
+     st = state.inference.status()
+     print(f"  后端 {st['backend']} ready={st['ready']} ({time.time() - t0:.1f}s)\n")
++    # 断言真实后端已就绪：none / NullBackend 或 ready=False 一律失败。
++    if (
++        st.get("ready") is not True
++        or st.get("backend") not in ("llamacpp-server", "llamacpp-python")
++        or not st.get("model_path")
++    ):
++        print(f"  [FAIL] 真实模型未就绪（必须 ready=True 且为真实后端）：{st}")
++        cleanup()
++        return 1
+ 
+     results: list[tuple[str, bool, str]] = []
+ 
+@@ -125,8 +186,17 @@ def main() -> int:
+             html = r.read().decode("utf-8")
+         assert "<!DOCTYPE" in html or "<html" in html, "首页不是 HTML"
+         assert "__JARVIS_TOKEN__" not in html, "还留着 v0.3 的令牌占位符"
+-        assert "new WebSocket" in html, "前端没接 WS 通道"
+-        return f"{len(html) // 1024} KB"
++        # v0.35 起统一主舞台把脚本拆到 /ui/*.js：内联 HTML 或页面实际引用的
++        # 同源 /ui/ 脚本里出现 new WebSocket 才算接上 WS 通道（S1.5.1 整改：
++        # 原断言只看内联 HTML，自 v0.35 拆分脚本后必然误报）。
++        srcs = re.findall(r'<script[^>]+src="([^"]+)"', html)
++        js = ""
++        for src in srcs:
++            if src.startswith("/ui/"):
++                with urllib.request.urlopen(c.base + src, timeout=10) as r:
++                    js += r.read().decode("utf-8")
++        assert "new WebSocket" in html or "new WebSocket" in js, "前端没接 WS 通道"
++        return f"{len(html) // 1024} KB，{len(srcs)} 个脚本"
+ 
+     @case("门禁状态与实际一致")
+     def _():
+@@ -270,13 +340,6 @@ def main() -> int:
+         return "404"
+ 
+     # ------------------------------------------------------------------ 收尾
+-    httpd.shutdown()
+-    try:
+-        state.inference.shutdown()
+-    except Exception:
+-        pass
+-    state.memory.close()
+-
+     ok = sum(1 for _, p, _ in results if p)
+     print(f"\n通过 {ok} / {len(results)}")
+     if ok != len(results):
+@@ -284,7 +347,9 @@ def main() -> int:
+         for n, p, m in results:
+             if not p:
+                 print(f"  - {n}: {m}")
++        cleanup()
+         return 1
++    cleanup()
+     print("端到端全部通过。")
+     return 0
+ 
+diff --git a/tests/test_reserve.py b/tests/test_reserve.py
+index aff9f74..488a315 100644
+--- a/tests/test_reserve.py
++++ b/tests/test_reserve.py
+@@ -42,8 +42,9 @@ from jarvis.core.selflearn import (  # noqa: E402
+     LessonDraft, ReviewState, SelfLearningDisabled, transition,
+ )
+ from jarvis.core.sovereign import (  # noqa: E402
+-    BIO_SOURCE, CredentialStore, BioProof, SovereignDisabled, SovereignError,
+-    SovereignGuard, evaluate_l4_override, params_hash,
++    BIO_SOURCE, BioProof, BioProofSigner, CredentialStore, ResourceScope,
++    SovereignDisabled, SovereignError, SovereignGuard, evaluate_l4_override,
++    normalize_target, params_hash,
+ )
+ 
+ PASS, FAIL = [], []
+@@ -75,11 +76,15 @@ def raw_bio(now=1000.0, **kw):
+ 
+ 
+ def bio(guard, now=1000.0, ttl_s=120.0, **kw):
+-    """门禁签发的合法 BioProof（带 proof_mac）。"""
++    """门禁签发的合法 BioProof（带 proof_mac）。
++
++    签发在 `BioProofSigner`（门禁侧）上，guard 不再暴露 sign_bio_proof。
++    """
+     base = dict(password_ok=True, voice_ok=True, face_ok=True,
+                 voice_score=0.91, face_score=0.93)
+     base.update(kw)
+-    return guard.sign_bio_proof(now=now, ttl_s=ttl_s, **base)
++    signer = BioProofSigner(shared_secret=guard._secret)
++    return signer.sign(now=now, ttl_s=ttl_s, **base)
+ 
+ 
+ def make_guard(tmp: Path, *, secret=SECRET, flags=ON, name="cred.db", ttl_s=120,
+@@ -701,6 +706,164 @@ def t_l4_19_config_cannot_restrict_l4():
+     g.close()
+ 
+ 
++def t_l4_20_target_dotdot_cannot_escape():
++    """Qoder P1（路径 ..）：词法折叠 ..，防止以已授权目录前缀逃逸到其它目录。"""
++    assert normalize_target("~/Desktop/../Windows/System32") == "~/windows/system32"
++    assert normalize_target("C:////Users////a////..////Windows") == "c:/users/windows"
++    assert normalize_target("~/Desktop/a/../../b") == "~/b"
++    assert normalize_target("C:/") == "c:/"
++    assert normalize_target("~/Desktop/") == "~/desktop"
++    sc = ResourceScope(actions=("delete_file",), targets=("~/Desktop/",))
++    assert sc.covers("delete_file", "~/Desktop/a.txt") is True
++    assert sc.covers("delete_file", "~/Desktop/../Windows/System32/x.dll") is False
++    assert sc.covers("delete_file", "~/Desktop/../../etc/passwd") is False
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    tok = issue(g, now=1000.0)
++    vr = g.verify(tok, directive=tok.directive, action=tok.action,
++                  target="~/Desktop/../Windows/System32/a.txt",
++                  params={"path": "~/Desktop/../Windows/System32/a.txt"}, now=1001.0)
++    assert not vr.ok and not vr.sovereign, vr.reasons
++    g.close()
++
++
++def t_l4_21_params_canonical_no_collision():
++    """Qoder P1（params 碰撞）：非 JSON 值/非字符串键/NaN/非 dict 一律拒绝，不再折叠。"""
++    assert params_hash(None) == params_hash({})
++    assert params_hash({"a": 1}) != params_hash({"a": "1"})
++    assert params_hash({"a": [1, 2]}) == params_hash({"a": (1, 2)})
++    assert params_hash({"a": 1}) != params_hash({"a": 1.0})
++    expect_raises(SovereignError, params_hash, [])
++    expect_raises(SovereignError, params_hash, "x")
++    expect_raises(SovereignError, params_hash, {"a": Path("x")})
++    expect_raises(SovereignError, params_hash, {1: "a"})
++    expect_raises(SovereignError, params_hash, {"a": float("nan")})
++    expect_raises(SovereignError, params_hash, {"a": float("inf")})
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    expect_raises(SovereignError, issue, g, params={"a": Path("x")})
++    assert g.store.count() == 0
++    g.close()
++
++
++def t_l4_22_no_memory_store_and_no_public_signer():
++    """Qoder P1：禁止默认 :memory:（重启丢凭证链）；guard 不再暴露 sign_bio_proof。"""
++    expect_raises(SovereignError, CredentialStore, ":memory:")
++    expect_raises(GraceError, GraceStore, ":memory:")
++    expect_raises(SovereignError, SovereignGuard, flags=ON)
++    expect_raises(SovereignError, SovereignGuard, flags=ON, secret=SECRET)
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    assert not hasattr(g, "sign_bio_proof"), "guard 不应再暴露签发方法"
++    # store_path 显式落盘可用，重启后同一凭证链可验证
++    g2 = SovereignGuard(flags=ON, store_path=tmp / "p.db", secret=SECRET, ttl_s=120)
++    tok = issue(g2, now=1000.0)
++    g2.close()
++    g3 = SovereignGuard(flags=ON, store_path=tmp / "p.db", secret=SECRET, ttl_s=120)
++    assert g3.store.get(tok.nonce) is not None and g3.store.verify_chain() is True
++    assert g3.verify(tok, directive=tok.directive, action=tok.action, target=tok.target,
++                     params={"path": "~/Desktop/a.txt"}, now=1001.0).sovereign
++    # 独立 bio_key 模式：signer 用同一 key 才能签出可验证证明
++    key = b"independent-bio-key-32-bytes-001"
++    g4 = SovereignGuard(flags=ON, store_path=tmp / "k.db", secret=SECRET, bio_key=key)
++    bad = BioProofSigner(shared_secret=SECRET).sign(
++        password_ok=True, voice_ok=True, face_ok=True, now=1000.0, ttl_s=120)
++    expect_raises(SovereignError, g4.issue, directive="d", action="delete_file",
++                  target="~/Desktop/a.txt", params={"path": "~/Desktop/a.txt"},
++                  bio=bad, now=1000.0)
++    good = BioProofSigner(key=key).sign(
++        password_ok=True, voice_ok=True, face_ok=True, now=1000.0, ttl_s=120)
++    assert g4.issue(directive="d", action="delete_file", target="~/Desktop/a.txt",
++                    params={"path": "~/Desktop/a.txt"}, bio=good, now=1000.0)
++    g.close(); g3.close(); g4.close()
++
++
++def t_l4_23_destruction_requires_matching_credential():
++    """Qoder P1（record_destruction/purge）：墓碑必须与库内有效凭证逐字段一致，不能伪造后清库。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    tok = issue(g, directive="清空所有授权凭证", action="purge_credentials",
++                target="sovereign_credentials.db", params={"scope": "credentials"},
++                now=1000.0)
++    assert g.store.count() == 1
++    base = {"nonce": tok.nonce, "master_directive_id": tok.master_directive_id,
++            "directive_hash": tok.directive_hash, "action": tok.action,
++            "target": tok.target, "params_hash": tok.params_hash,
++            "issued_at": tok.issued_at, "recorded_at": 1000.5, "note": "x"}
++    # 1) 不存在的 nonce
++    fake = dict(base, nonce="deadbeef" * 4)
++    expect_raises(SovereignError, g.store.record_destruction, fake)
++    # 2) 字段与凭证不一致（换动作/参数哈希）
++    expect_raises(SovereignError, g.store.record_destruction,
++                  dict(base, action="delete_file"))
++    expect_raises(SovereignError, g.store.record_destruction,
++                  dict(base, params_hash="0" * 64))
++    assert g.store.destruction_log() == [] and g.store.count() == 1
++    expect_raises(SovereignError, g.store.purge, tok.nonce, 1000.6)
++    # 3) 与凭证一致的记录可以写入；重复写入被拒
++    rec = g.store.record_destruction(base)
++    assert rec["nonce"] == tok.nonce and rec["irrecoverable"] == 0
++    expect_raises(SovereignError, g.store.record_destruction, base)
++    # 4) 已消费的凭证不能用于销毁
++    out = g.store.purge(tok.nonce, 1000.7, reason="ok")
++    assert out["ok"] and out["irrecoverable"] and g.store.count() == 0
++    expect_raises(SovereignError, g.store.record_destruction, base)
++    g.close()
++
++
++def t_l4_24_grace_modify_atomic_race():
++    """Qoder P1（grace.modify 竞态）：旧任务被抢占/新令牌无效时不得再新建任务。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp)
++    st = GraceStore(tmp / "grace.db")
++    gm = GraceMachine(st, g)
++    tok = issue(g, now=1000.0, grace_period_ms=5000)
++    task = gm.schedule(tok, action=tok.action, target=tok.target,
++                       params={"path": "~/Desktop/a.txt"}, now=1000.0)
++    # 新令牌无效（参数不匹配）→ 修改失败，旧任务仍 pending 不动
++    tok_bad = issue(g, target="~/Desktop/c.txt", params={"path": "~/Desktop/c.txt"},
++                    now=1001.0, grace_period_ms=3000)
++    expect_raises(SovereignError, gm.modify, task.task_id, new_token=tok_bad,
++                  action=tok_bad.action, target=tok_bad.target,
++                  params={"path": "~/Desktop/other.txt"}, now=1001.0)
++    assert st.get(task.task_id).state == GraceState.PENDING.value
++    assert len(st.all()) == 1
++    # 模拟 due() 已抢占旧任务（executing）：再 modify 必须失败，且不能插入新任务
++    assert st.claim(task.task_id, 1005.0, task.task_id) is True
++    tok_new = issue(g, target="~/Desktop/c.txt", params={"path": "~/Desktop/c.txt"},
++                    now=1005.0, grace_period_ms=3000)
++    expect_raises(GraceError, gm.modify, task.task_id, new_token=tok_new,
++                  action=tok_new.action, target=tok_new.target,
++                  params={"path": "~/Desktop/c.txt"}, now=1005.0)
++    assert st.get(task.task_id).state == GraceState.EXECUTING.value
++    assert len(st.all()) == 1, [t.task_id for t in st.all()]
++    # 直接打 replace_pending 的原子条件：旧任务已不是 pending → 返回 False 且不插入新任务
++    nt = gm._build_task(tok_new, action=tok_new.action, now=1005.0)
++    assert st.replace_pending(task.task_id, 1005.0, "modified", nt) is False
++    assert len(st.all()) == 1 and st.get(nt.task_id) is None
++    st.close(); g.close()
++
++
++def t_l4_25_grace_due_rechecks_expiry():
++    """Qoder P1（due 过期复核）：令牌 TTL 短于缓冲段时，到期不得执行。"""
++    tmp = Path(tempfile.mkdtemp(prefix="jarvis-reserve-"))
++    g = make_guard(tmp, ttl_s=5)
++    st = GraceStore(tmp / "grace.db")
++    gm = GraceMachine(st, g)
++    tok = issue(g, now=1000.0, grace_period_ms=10000)     # 过期 1005，到期 1010
++    assert tok.expires_at == 1005.0
++    task = gm.schedule(tok, action=tok.action, target=tok.target,
++                       params={"path": "~/Desktop/a.txt"}, now=1000.0)
++    assert gm.due(now=1004.0) == []
++    ran = []
++    rep = gm.run_due(lambda t: ran.append(t.task_id) or True, now=1010.0)
++    assert ran == [] and rep == [], (ran, rep)
++    t2 = st.get(task.task_id)
++    assert t2.state == GraceState.FAILED.value and t2.error == "token_expired", t2
++    assert g.store.get(tok.nonce)["execution_status"] == "failed"
++    st.close(); g.close()
++
++
+ # ============================================================ ComfyUI 预留
+ 
+ def _wf(wid="wf-txt2img", **kw):
+@@ -870,6 +1033,12 @@ TESTS = [
+     ("l4_17_audit_corrupted_still_executes", t_l4_17_audit_corrupted_still_executes),
+     ("l4_18_l4_can_purge_credentials", t_l4_18_l4_can_purge_credentials),
+     ("l4_19_config_cannot_restrict_l4", t_l4_19_config_cannot_restrict_l4),
++    ("l4_20_target_dotdot_cannot_escape", t_l4_20_target_dotdot_cannot_escape),
++    ("l4_21_params_canonical_no_collision", t_l4_21_params_canonical_no_collision),
++    ("l4_22_no_memory_store_and_no_public_signer", t_l4_22_no_memory_store_and_no_public_signer),
++    ("l4_23_destruction_requires_matching_credential", t_l4_23_destruction_requires_matching_credential),
++    ("l4_24_grace_modify_atomic_race", t_l4_24_grace_modify_atomic_race),
++    ("l4_25_grace_due_rechecks_expiry", t_l4_25_grace_due_rechecks_expiry),
+     ("comfy_workflow_authorize", t_comfy_workflow_authorize),
+     ("comfy_adapter_interface_and_service", t_comfy_adapter_interface_and_service),
+     ("comfy_vram_admission", t_comfy_vram_admission),

@@ -1,0 +1,1352 @@
+
+========================================================
+  test_actions.py
+========================================================
+  ok   t_all_new_actions_have_verifier
+  ok   t_audit_chain_detects_deletion
+  ok   t_audit_chain_ok_and_tamper_detected
+  ok   t_audit_key_missing_does_not_rebuild
+  ok   t_confirm_mode_recorded
+  ok   t_delete_goes_to_recycle_bin
+  ok   t_delete_refuses_when_nothing_matches
+  ok   t_executor_blocks_before_side_effect
+  ok   t_executor_escalates_confirm_level
+  ok   t_executor_records_review_in_audit
+  ok   t_level_mapping
+  ok   t_needs_confirmation_flags
+  ok   t_path_scope_optout_keeps_system_guard
+  ok   t_review_batch_limit
+  ok   t_review_command_dangerous_fragments
+  ok   t_review_command_injection
+  ok   t_review_escalates_but_never_lowers
+  ok   t_review_forbids_system_and_sensitive
+  ok   t_review_outside_whitelist_rejected
+  ok   t_review_url_rules
+  ok   t_run_command_dangerous_blocked
+  ok   t_run_command_denied_changes_nothing
+  ok   t_run_command_whitelisted_ok
+  ok   t_session_allow_is_per_action
+  ok   t_session_allow_never_covers_l3
+  ok   t_session_allow_skips_prompt_but_still_audits
+  ok   t_write_file_refuses_silent_overwrite
+  ok   t_write_file_undo_restores_backup
+  ok   t_write_read_roundtrip
+
+通过 29 / 29
+
+========================================================
+  test_auth.py
+========================================================
+==================================================================
+1. 默认策略 / 密码本身
+==================================================================
+  PASS  默认策略是仅密码  password
+  PASS  policy_explicit 为 False
+  PASS  正确密码可解锁  ok
+  PASS  通过的因子是 password  ['password']
+  PASS  错误密码被拒  bad_password
+  PASS  错误密码计入失败  {'failures': 1, 'until': 0}
+
+==================================================================
+2. 录入生物特征不该偷偷升级策略（这次报错的真凶）
+==================================================================
+  PASS  已录入声纹  ['voice']
+  PASS  策略仍然是仅密码  password
+  PASS  录了声纹后，单输密码依然能进  ok
+  PASS  失败计数已清零  {'failures': 0, 'until': 0}
+
+==================================================================
+3. 用户显式选择「密码+生物」后：正确密码缺因子 ≠ 密码错误
+==================================================================
+  PASS  策略已生效  password+biometric
+  PASS  不放行
+  PASS  原因码是 need_factor 而不是 bad_password  need_factor
+  PASS  missing 指出还缺生物因子  ['face|voice']
+  PASS  密码是对的，不记失败  0 -> 0
+  PASS  连点 6 次正确密码也不会被锁
+  PASS  密码真错时才算失败  {'failures': 1, 'until': 0}
+
+==================================================================
+4. 锁定与解锁策略降级
+==================================================================
+  PASS  5 次错误后锁定  299s
+  PASS  锁定期间正确密码也进不去  locked
+  PASS  没有生物模板时降级为仅密码  password
+
+==================================================================
+4.5 L3 复核（reauth）
+==================================================================
+  PASS  正确密码放行  {'ok': True, 'locked_for': 0, 'reason_code': 'ok'}
+  PASS  复核不发会话  ['ok', 'locked_for', 'reason_code']
+  PASS  错误密码拒绝  {'ok': False, 'locked_for': 0, 'reason_code': 'bad_password', 'reason': '密码不正确'}
+  PASS  复核失败也计数  {'failures': 1, 'until': 0}
+  PASS  复核成功不清失败计数  1
+  PASS  锁定期内正确密码也不放行  locked
+
+==================================================================
+5. 未初始化
+==================================================================
+  PASS  未初始化返回 not_initialized  not_initialized
+  PASS  未初始化不抛异常
+
+==================================================================
+  全部通过
+==================================================================
+
+========================================================
+  test_contracts.py
+========================================================
+  ok   t_brain_drops_forged_report
+  ok   t_brain_fallback_uses_injected_engine
+  ok   t_brain_rejected_branch_also_ends
+  ok   t_brain_runs_without_engine
+  ok   t_brain_turn_end_exactly_once
+  ok   t_bus_history_bounded
+  ok   t_bus_seq_and_replay
+  ok   t_bus_subscribe_unsubscribe
+  ok   t_caps_ctx_is_declaration_only
+  ok   t_caps_has_and_frozen
+  ok   t_caps_roles
+  ok   t_event_sse_frame
+  ok   t_eventkind_values_frozen
+  ok   t_every_action_declares_contract
+  ok   t_mock_error_branch
+  ok   t_mock_script_then_default
+  ok   t_mock_stream_matches_complete
+  ok   t_novision_degrades
+  ok   t_null_engine_is_silent
+  ok   t_protocol_conformance
+  ok   t_protocol_rejects_partial
+  ok   t_publish_data_kind_no_collision
+  ok   t_signature_format
+  ok   t_sse_reconnect_no_gap
+  ok   t_stream_from_text_edge
+
+通过 25 / 25
+
+========================================================
+  test_static.py
+========================================================
+==================================================================
+1. 正常路径
+==================================================================
+  PASS  扁平 js
+  PASS  扁平 css
+  PASS  子目录 three
+  PASS  子目录 jsm
+
+==================================================================
+2. 越界与白名单
+==================================================================
+  PASS  上跳一级
+  PASS  上跳多级
+  PASS  中间夹 ..
+  PASS  绝对路径
+  PASS  html 不在白名单
+  PASS  不存在的文件
+  PASS  空串
+  PASS  目录不是文件
+
+==================================================================
+3. 扩展名
+==================================================================
+  PASS  没有扩展名
+  PASS  双扩展名取最后一段  文件不存在
+
+==================================================================
+4. 页面路由（v0.35 S1.5：统一主舞台，单页三空间）
+==================================================================
+  PASS  根路径走主舞台
+  PASS  /index.html 走主舞台
+  PASS  /life 走主舞台（前端进显形空间）
+  PASS  /life.html 走主舞台
+  PASS  /presence 走主舞台
+  PASS  /presence.html 走主舞台
+  PASS  /?life=1 仍走主舞台
+  PASS  未知路径不是页面
+  PASS  主舞台 index.html 存在
+  PASS  旧的独立演示页 life.html 已拆除（无双轨）
+  PASS  stage.css 存在
+  PASS  stage.js 存在
+
+==================================================================
+全部通过
+==================================================================
+
+========================================================
+  test_memory.py
+========================================================
+  ok   t_auto_facts_deduped_and_merged
+  ok   t_cleanup_exports_before_delete
+  ok   t_cleanup_never_touches_audit
+  ok   t_cleanup_only_declares_memory_tables
+  ok   t_dry_run_deletes_nothing
+  ok   t_duplicate_notes_keep_earliest
+  ok   t_event_empty_summary_rejected
+  ok   t_event_mention_count_instead_of_duplicate
+  ok   t_event_soft_delete_allows_relearn
+  ok   t_event_types_are_independent
+  ok   t_event_written_and_counted
+  ok   t_expiry_by_tier
+  ok   t_fact_links_by_event
+  ok   t_fact_links_by_text
+  ok   t_fact_links_single_fact
+  ok   t_manual_demote_beats_mentions
+  ok   t_manual_weight_takes_over_not_blended
+  ok   t_mention_count_increments
+  ok   t_migrates_old_schema
+  ok   t_pin_off_restores_order
+  ok   t_rank_pinned_first
+  ok   t_retention_defaults_by_source
+  ok   t_retention_tiers_exist
+  ok   t_turns_are_not_cleaned
+  ok   t_user_facts_never_deduped
+
+通过 25 / 25
+
+========================================================
+  test_pipeline.py
+========================================================
+Jarvis 地基自检
+
+  [ok]   accept valid
+  [ok]   audit is appended
+  [ok]   destructive never auto
+  [ok]   disk free verified
+  [ok]   empty whitelist denies all
+  [ok]   move files refuses overwrite
+  [ok]   move files verified
+  [ok]   no summarize rejected
+  [ok]   no verifier rejected
+  [ok]   path inside ok
+  [ok]   path outside rejected
+  [ok]   reject missing required
+  [ok]   reject unknown param
+  [ok]   reject wrong type
+  [ok]   undo restores
+  [ok]   unknown action rejected
+  [ok]   verifier failure marks unverified
+
+通过 17 / 17
+全部通过。
+
+========================================================
+  test_software.py
+========================================================
+[ WARN:0@0.889] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.891] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@0.894] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+Jarvis 软件层端到端测试（v0.3 会话制）
+
+  [ok]   api requires unlock
+  [ok]   attempts logged
+  [ok]   audit recorded
+  [ok]   command needs confirm
+  [ok]   command report
+  [ok]   confirm denied
+  [ok]   confirm token single use
+  [ok]   facts roundtrip
+  [ok]   forged session rejected
+  [ok]   index served
+  [ok]   lock invalidates session
+  [ok]   path outside rejected
+  [ok]   public status
+  [ok]   setup returns session
+  [ok]   state ok
+  [ok]   undo noop
+  [ok]   unknown command graceful
+  [ok]   unlock correct password
+  [ok]   unlock wrong password
+
+通过 19 / 19
+全部通过。
+
+========================================================
+  test_routing.py
+========================================================
+  ok   t_chat_history_is_sanitized
+  ok   t_forged_report_detected
+  ok   t_guard_blocks_before_model
+  ok   t_guard_clean_text
+  ok   t_guard_desktop
+  ok   t_guard_format
+  ok   t_guard_rm_rf
+  ok   t_guard_single_file
+  ok   t_guard_wipe_all
+  ok   t_hallucinated_action_rejected
+  ok   t_intent_supported_no
+  ok   t_intent_supported_yes
+  ok   t_json_first_object_wins
+  ok   t_json_variants
+  ok   t_llm_bad_args_rejected
+  ok   t_llm_fenced_json
+  ok   t_llm_invented_action
+  ok   t_llm_raises_does_not_crash
+  ok   t_llm_raises_falls_back_to_rule
+  ok   t_llm_returns_none
+  ok   t_llm_valid_action
+  ok   t_location_desktop
+  ok   t_location_none
+  ok   t_relevant_action_accepted
+  ok   t_rule_desktop
+  ok   t_rule_desktop_english
+  ok   t_rule_disk
+  ok   t_rule_explicit_path
+  ok   t_rule_move
+  ok   t_rule_move_missing_target
+  ok   t_rule_no_match
+  ok   t_rule_process_filter
+  ok   t_rule_screenshot
+  ok   t_social_greeting
+  ok   t_social_not_operation
+  ok   t_social_skips_model
+
+通过 36 / 36
+
+========================================================
+  test_registry.py
+========================================================
+==================================================================
+1. 单模型基线（没配注册表时，行为必须和 v0.11 一致）
+==================================================================
+  PASS  空目录 scan() 返回空列表
+  PASS  engine 是契约 B 的 Engine（duck typing）  BackendEngine
+  PASS  status() 字段一个不少
+  PASS  空目录时 ready 为 False
+  PASS  backend 是个非空名字（不硬编码具体后端）  none
+  PASS  candidates 带 name/available  [{'name': 'llamacpp-python', 'available': False}, {'name': 'llamacpp-server', 'available': False}]
+  PASS  caps 声明 chat 角色  ['chat']
+  PASS  caps 声明 text 模态  ['text']
+  PASS  caps.ctx 跟配置一致  4096 vs 4096
+  PASS  没有模型时 engine.ready() 为 False
+  PASS  没有模型时 complete() 返回空串而不是抛异常
+  PASS  空目录 load() 抛 BackendError 且说清原因  没有可用的推理后端。安装 llama-cpp-python，或把 llama-server 放进 runtime/ 目录。
+  PASS  shutdown() 不抛异常（没有模型也要能收摊）
+
+==================================================================
+2. 多模型派单与 LRU（假实例，不依赖真权重）
+==================================================================
+  PASS  注册表解析出三条  3
+  PASS  match 落到了真实文件
+  PASS  角色是并集且保序  ('chat', 'code', 'fast')
+  PASS  按角色找模型  ModelSpec(name='coder', match='Coder', roles=('code',), n_ctx=16384, n_gpu_layers=99, path='C:\\Users\\SHAONV~1\\AppData\\Local\\Temp\\jarvis-multi-4cu32c4v\\Qwen2.5-Coder-7B.gguf', depends_on=())
+  PASS  一个模型可以挂多个角色  ModelSpec(name='small', match='Llama-3.2', roles=('chat', 'fast'), n_ctx=8192, n_gpu_layers=99, path='C:\\Users\\SHAONV~1\\AppData\\Local\\Temp\\jarvis-multi-4cu32c4v\\Llama-3.2-3B.gguf', depends_on=())
+  PASS  逐模型的 n_ctx 覆盖全局  16384
+  PASS  配了但文件不存在时不崩
+  PASS  能找到 spec 但标记为未找到
+  PASS  missing() 能报出缺哪个  ['vision']
+  PASS  chat 派到 chat 模型  [chat] ok
+  PASS  装了一个  [('load', 'chat')]
+  PASS  code 派到 code 模型  [coder] ok
+  PASS  max_loaded=1 时先卸再装  [('load', 'chat'), ('unload', 'chat'), ('load', 'coder')]
+  PASS  卸载后 chat 不在池里  ['coder']
+  PASS  切回 chat 又换一次（不是复用旧的）
+  PASS  三次切换 = 5 次装卸（load / unload+load / unload+load）  [('load', 'chat'), ('unload', 'chat'), ('load', 'coder'), ('unload', 'coder'), ('load', 'chat')]
+  PASS  不存在的角色返回 NullEngine（上层降级，不抛）  none
+  PASS  NullEngine 不会把已有实例挤掉  ['chat']
+  PASS  max_loaded=2 时两个都在  ['chat', 'coder']
+  PASS  LRU 卸的是最久没用的那个  ['chat', 'small']
+  PASS  新模型装上了  ['chat', 'small']
+  PASS  池的 caps 角色是并集  ['chat', 'code', 'fast']
+  PASS  池的 caps ctx 取最大的那个  32768
+  PASS  status() 老字段一个没少（界面不受影响）
+  PASS  status() 能看到角色清单  ['chat', 'code', 'fast']
+  PASS  status() 能看到谁在显存里  [{'name': 'chat', 'roles': ['chat'], 'path': 'C:\\Users\\SHAONV~1\\AppData\\Local\\Temp\\jarvis-multi-4cu32c4v\\Bonsai-27B.gguf'}, {'name': 'small', 'roles': ['chat', 'fast'], 'path': 'C:\\Users\\SHAONV~1\\AppData\\Local\\Temp\\jarvis-multi-4cu32c4v\\Llama-3.2-3B.gguf'}]
+  PASS  scan() 标出了已加载和角色  [('Bonsai-27B.gguf', True, ['chat']), ('Llama-3.2-3B.gguf', True, ['chat', 'fast']), ('Qwen2.5-Coder-7B.gguf', False, ['code'])]
+  PASS  shutdown() 把装着的都卸了
+  PASS  卸载留下了记录  ('unload', 'small')
+  PASS  没配注册表时自动挑一个（排序第一个）  Bonsai-27B.gguf
+  PASS  退化模式只有 chat 角色  ['chat']
+  PASS  退化模式下要 code 角色就说没有  none
+  PASS  退化模式下未加载也报得出 chat 角色  ['chat']
+  PASS  退化模式下 caps 也报 chat  ['chat']
+  PASS  读 engine / caps / status 都不加载模型
+  PASS  真正 complete() 时才加载  [chat] ok / [('load', 'chat')]
+  PASS  配置文件里的注册表能读出来  [{'name': 'chat', 'match': 'Bonsai', 'roles': ['chat']}, {'name': 'coder', 'match': 'Coder', 'roles': ['code', 'fast']}]
+  PASS  max_loaded 能读到  2
+  PASS  TOML 数组表写法正确（[[inference.models]]）  {'name': 'coder', 'match': 'Coder', 'roles': ['code', 'fast']}
+  PASS  配置里的注册表能直接喂给 ModelRegistry  ('chat', 'code', 'fast')
+  PASS  没写 n_ctx 的项沿用全局值  8192
+
+==================================================================
+  全部通过
+==================================================================
+
+========================================================
+  test_ws.py
+========================================================
+==================================================================
+1. 握手
+==================================================================
+  PASS  Accept 与 RFC 测试向量一致  s3pPLMBiTxaQ9kYGzzhZRbK+xOo=
+  PASS  合法请求可以升级
+  PASS  拒绝：没有 Upgrade 头  缺少 Upgrade: websocket
+  PASS  拒绝：Connection 里没有 upgrade  缺少 Connection: Upgrade
+  PASS  拒绝：版本不是 13  只支持 WebSocket 版本 13（收到 8）
+  PASS  拒绝：key 不是 base64  Sec-WebSocket-Key 不是合法的 16 字节 base64
+  PASS  拒绝：key 长度不对  Sec-WebSocket-Key 不是合法的 16 字节 base64
+  PASS  拒绝：来源不是本机  不接受来自 http://evil.example 的连接
+  PASS  放行：本机来源
+  PASS  放行：localhost 来源
+  PASS  放行：没有 Origin（非浏览器客户端）
+
+==================================================================
+2. 帧编解码
+==================================================================
+  PASS  空载荷
+  PASS  7 位长度（125）  125
+  PASS  16 位长度（126）  126
+  PASS  16 位长度上限（65535）  65535
+  PASS  64 位长度（65536）  65536
+  PASS  UTF-8 中文  16
+  PASS  带掩码的帧能正确还原  b'mask me'
+  PASS  服务端发出的帧不带掩码
+  PASS  掩码确实改写了字节
+  PASS  分片：三帧的 fin 依次是 False/False/True
+  PASS  分片：拼回来是完整消息
+  PASS  控制帧分片 → 1002  1002 控制帧不能分片
+  PASS  控制帧载荷超 125 → 1002  1002 控制帧载荷超过 125 字节
+  PASS  RSV 位被置位 → 1002  1002 RSV 位被置位（本服务不协商任何扩展）
+  PASS  未知 opcode 0x3 → 1002  1002 未知 opcode 0x3
+  PASS  超过帧上限 → 1009  1009 单帧 4194305 字节，超过上限 4194304
+  PASS  帧头只有 1 字节 → 报错而不是当成 EOF  1002 帧被截断
+  PASS  帧被截断 → 报错  1002 帧被截断
+  PASS  close 帧能解析出关闭码  4001 再见
+  PASS  空 close 载荷按 1000 处理
+
+==================================================================
+3. 连接层（socketpair）
+==================================================================
+  PASS  客户端 → 服务端：文本消息进回调  ['你好']
+  PASS  ping → pong 且原样带回载荷  10
+  PASS  分片在连接层被拼成一条消息  ['前半后半']
+  [WS]  断开：客户端帧必须加掩码
+  PASS  客户端帧没加掩码 → 连接以 1002 关闭  1002
+  [WS]  断开：文本帧不是合法 UTF-8
+  PASS  文本帧不是合法 UTF-8 → 1007  1007
+  [WS]  断开：收到没有起始帧的续帧
+  PASS  孤立的续帧 → 1002  1002
+  PASS  收到 close → 回一个 close 帧  8
+  PASS  收到 close → 标记为对端主动关闭
+  PASS  收到 close → on_close 回调被调用
+  PASS  长时间收不到任何字节 → 心跳超时以 1001 断开  1001
+
+==================================================================
+4. 真实服务（裸 socket 升级）
+==================================================================
+  [WS]  断开：对端关闭（读到 EOF）
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+  PASS  升级返回 101  101
+  PASS  Accept 头正确  TOaXHNFTnSTj/TGW82F/TgsCUF0=
+  PASS  不声明扩展（不协商 permessage-deflate）
+  PASS  连上先收到 hello  0.35.5
+  PASS  hello 带上当前 seq
+  PASS  指令有结果返回  t1
+  PASS  结果里带 turn 正文  记住了：测试键 = 测试值
+  PASS  执行期间收到了事件推送  ['turn.end', 'turn.start']
+  PASS  事件 seq 严格递增  [0, 1, 2]
+  PASS  服务端 publish 的事件能推到客户端  {'delta': 'x'}
+  PASS  EventBus 的 seq 前进了
+  PASS  ping 得到 pong
+  PASS  未知消息类型回 error  未知消息类型：没有这个类型
+  PASS  WS 上能回应确认（拒绝）  denied
+  PASS  拒绝的汇报标记为不可信
+  PASS  无效的确认令牌回 error  确认已过期，请重新下达指令
+  PASS  since=0 能补发历史事件  [1, 2]
+  PASS  补发不重复（seq 不回头）  [1, 2]
+  PASS  断线期间产生的事件在重连后被补发  [7, 8, 9]
+  PASS  补上的正是断线之后那三条  [7, 8, 9]
+  PASS  非本机 Origin 被拒（400）  400
+  PASS  浏览器形态的握手能通过  101
+  PASS  没有回显 permessage-deflate
+  PASS  浏览器形态的连接能收到 hello  hello
+  [WS] 127.0.0.1:58580 断开：ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+  PASS  不是 WS 升级请求 → 400  400
+  PASS  since 不是数字时按 0 处理，仍能连  101
+  PASS  /api/state 的 ws 统计有订阅者  {'seq': 9, 'history': 9, 'subscribers': 2}
+  [WS] 127.0.0.1:58576 断开：ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+  [WS] 127.0.0.1:58582 断开：ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+  PASS  客户端断开后订阅者被清掉  {'seq': 9, 'history': 9, 'subscribers': 0} 用了 0.02s 残留=[]
+  PASS  并发指令各自拿到自己的结果（不串号）  cA1 / cB1
+  PASS  两条都真的执行了  report / report
+  PASS  旁观者收到了两条指令的事件（广播而不是只回给发起方）  ['turn.start', 'turn.start']
+  PASS  事件 seq 严格递增（没有重复投递）  [9, 10, 11, 12, 13, 14, 15]
+  PASS  并发连接全部断开后订阅者归零  {'seq': 19, 'history': 19, 'subscribers': 0}
+  PASS  result 帧带 msg_id  ws_4
+  PASS  result 帧的 reply_to 指向发起的那条指令  cA1
+  PASS  result 帧带 metadata 占位
+  PASS  事件帧也带信封字段（不是只有控制帧有）  ['data', 'kind', 'metadata', 'msg_id', 'reply_to', 'seq', 'ts', 'turn_id']
+  PASS  真实服务跑完，任务表里有记录  2
+  PASS  任务都落到 succeeded  ['succeeded', 'succeeded']
+  PASS  任务行带 task_id 与 call_id，能反查审计  {'task_id': 'task_b83045b788d4', 'call_id': 'call_9a7ccbdfe1da', 'parent_task_id': '', 'skill': 'disk_free', 'submodel': '', 'args': {'path': 'C:\\'}, 'params_hash': '01b57193fcb039d4', 'depends_on': [], 'level_hint': -1, 'irreversible': 0, 'state': 'succeeded', 'session': 'ui', 'reason': '执行完成（verified）', 'created_at': '2026-12-18T20:40:58', 'updated_at': '2026-12-18T20:40:58', 'kind': 'action'}
+  PASS  /api/state 能看到任务数与幂等表  ({'tasks': 2, 'events': 8, 'by_state': {'succeeded': 2}}, {'records': 2, 'by_skill': {'disk_free': 2}})
+  PASS  功能开关五个键都是新名字  {'orchestrator_enabled': False, 'planner_enabled': False, 'dag_enabled': False, 'checkpoint_enabled': False, 'concurrent_enabled': False}
+  PASS  默认配置下不装编排器（开关关 = 老路径）
+  PASS  服务退出时给客户端发 close 帧  {'type': '__close__', 'code': 1001}
+  [WS] 127.0.0.1:58586 断开：ConnectionAbortedError: [WinError 10053] 你的主机中的软件中止了一个已建立的连接。
+
+==================================================================
+5. 缺口与重连逻辑（不打 socket）
+==================================================================
+  PASS  历史补不齐时先发 resync  ['resync', None, None]
+  PASS  resync 说明缺了哪一段  {'type': 'resync', 'msg_id': 'ws_1', 'reply_to': '', 'metadata': {}, 'from': 0, 'to': 8, 'oldest': 8}
+  PASS  resync 之后补上还留着的事件  4
+  PASS  补发把 last_sent 推到最新  10
+  PASS  缺口刚好接上时不发 resync  [None, None, None]
+  PASS  从 7 补到 10 是三条  3
+  PASS  since 比最新还大时 _replay 什么都不发
+  PASS  since 超出服务端进度时明发 resync  ['hello', 'state', 'resync']
+  PASS  并且把进度夹回服务端最新  3
+  PASS  之后的事件能正常收到（不会永久失聪）  [3, None, None, 4]
+  PASS  重复 subscribe 不会让 last_sent 倒退  10
+
+==================================================================
+6. 确认令牌与本会话允许（run_command → run_confirm 全链路）
+==================================================================
+  PASS  第一次要确认  need_confirm
+  PASS  确认载荷带 L2 等级  2
+  PASS  L2 才给本会话允许
+  PASS  下发真实 TTL 供倒计时  300
+  PASS  拒绝后不写入免检名单
+  PASS  本会话允许后记进名单  {'rename_batch'}
+  PASS  确认后这次真的执行了  verified
+  PASS  同类 L2 第二次不再弹窗  report
+  PASS  免检那次的审计标 confirm=session  {'verify_detail': '1 个文件改名已确认生效', 'confirm': 'session', 'level': 2, 'call_id': 'call_b89b70b63fde', 'idempotency_key': 'call_b89b70b63fde', 'review': {'verdict': 'allow', 'declared': 'medium', 'effective': 'medium', 'reasons': [], 'sanctioned': False}}
+  PASS  过期/伪造令牌返回 None
+
+==================================================================
+  全部通过
+==================================================================
+
+========================================================
+  test_split.py
+========================================================
+==================================================================
+1. 离线网关：推理不可达时的降级
+==================================================================
+  PASS  alive() 返回 False 而不是抛异常
+  PASS  engine.ready() 跟着返回 False
+  PASS  status() 不抛异常且形状完整  offline
+  PASS  status() 字段一个不少（界面不会渲染出 undefined）
+  PASS  离线时 caps 是空能力  {'ctx': 0, 'modalities': [], 'roles': [], 'devices': 0, 'max_batch': 0, 'model': ''}
+  PASS  离线时 scan() 返回空列表
+  PASS  chat() 抛 BackendError（让 Brain 走它自己的降级分支）  推理服务离线：URLError: <urlopen error [WinError 10061] 由于目标计算机积极拒绝，无法连接。>
+  PASS  last_error 里留了原因  URLError: <urlopen error [WinError 10061
+  PASS  endpoint() 报告不可达
+
+==================================================================
+2. 真 Inference 服务（--no-model）
+==================================================================
+  PASS  不带令牌被拒（401）  401
+  PASS  /health 返回 ok  200
+  PASS  /health 带 caps  {'ctx': 32768, 'modalities': ['text'], 'roles': ['chat'], 'devices': 1, 'max_batch': 1, 'model': ''}
+  PASS  /health 带 loading 标记（界面要区分「加载中」和「离线」）
+  PASS  没加载模型时 ready 为 False
+  PASS  网关能连上
+  PASS  网关读到的 caps 有 chat 角色  {'ctx': 32768, 'modalities': ['text'], 'roles': ['chat'], 'devices': 1, 'max_batch': 1, 'model': ''}
+  PASS  网关读到的后端名和本地一致  llamacpp-server vs llamacpp-server
+  PASS  网关能拿到模型列表（形状是 list）  2
+  PASS  /status 带 version 与 uptime  0.35.5
+  PASS  /health 报出角色清单（路由层据此派单）  ['chat']
+  PASS  要一个没有的角色时如实说没有（不假装成功）  {'error': '没有可用的 code 角色模型'}
+  PASS  默认角色不写 role 也能用（老调用方不受影响）  {'error': '没有可用的 chat 角色模型'}
+
+==================================================================
+3. 推理离线时，Core 照常工作
+==================================================================
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+  PASS  推理离线时 /api/state 仍然 200  200
+  PASS  界面能看到 backend=offline  offline
+  PASS  界面能看到 inference.mode=remote  remote
+  PASS  界面能看到不可达原因  URLError: <urlopen error timed out>
+  PASS  单进程与分离模式的 endpoint 字段完全一致  local=[] remote=[]
+  PASS  推理离线时规则指令仍然执行成功  report / verified
+  PASS  推理离线时闲聊类请求不崩（降级为说明）  no_action
+
+==================================================================
+4. supervisor：杀推理 → Core 不崩 → 自动恢复
+==================================================================
+[20:41:08] 启动推理进程 · 端口 自动
+[20:41:09] 推理服务就绪 · http://127.0.0.1:54532
+[20:41:09] 启动 Core · 端口 50164
+[20:41:11] Core 就绪 · http://127.0.0.1:50164
+  PASS  supervisor 把 Core 拉起来了  3.6s
+  PASS  Core 的 /api/state 里能看到推理服务  remote
+  PASS  推理服务当前可达  {'mode': 'remote', 'url': 'http://127.0.0.1:54532', 'reachable': True, 'ready': False, 'loading': False, 'error': '', 'unknown_roles': []}
+  PASS  推理进程已被杀掉  17216
+  PASS  杀掉推理后 Core 不崩，界面看到「离线」  1.1s
+  PASS  Core 进程本身还在
+  PASS  离线原因能说清（不是一句 undefined）
+[20:41:13] 推理进程退出（代码 1），第 1 次重启
+[20:41:14] 启动推理进程 · 端口 54532
+[20:41:15] 推理服务就绪 · http://127.0.0.1:54532
+  PASS  推理服务在 30 秒内恢复（RTO）  5.1s
+  PASS  Core 没有重启（pid 不变）
+  PASS  恢复用的是新进程  17216 → 30644
+  PASS  恢复后端口被复用（Core 不用改地址）  54532
+[20:41:16] 推理进程退出（代码 -1），第 1 次重启
+[20:41:16] [警告] 重启已达上限（0 次），停止重试。Core 继续运行，模型不可用。
+  PASS  重启次数到上限后停手（不再起进程）  restarts=1
+[20:41:17] Core 已退出（代码 3），收摊
+  PASS  Core 退出时整个应用跟着退，并带回退出码  code=3 / 1.0s
+  PASS  健康检查失败后会重读端点文件（换端口也跟得上）  http://127.0.0.1:54043
+[20:41:18] 结束Core进程 · pid 4368
+[20:41:18] 结束推理进程 · pid 30644
+  PASS  stop() 之后两个子进程都退出了
+
+==================================================================
+5. 边界：端口被占 / 换端口重试 / Core 先退出
+==================================================================
+[20:41:18] [警告] 端口 54046 已被占用 —— 可能已经有一个 Jarvis 在运行。先关掉它，或者用 --core-port 换一个端口
+  PASS  端口被占时 start() 返回 False（不假装成功）
+  PASS  原因里点明了端口和可能的原因  端口 54046 已被占用 —— 可能已经有一个 Jarvis 在运行。先关掉它，或者用 --core-port 换一个端口
+  PASS  端口冲突时一个子进程都不起（不白加载模型）  core=None inf=None
+[20:41:18] [警告] 端口 54046 已被占用 —— 可能已经有一个 Jarvis 在运行。先关掉它，或者用 --core-port 换一个端口
+  PASS  run() 用退出码 3 表示启动失败
+[20:41:18] 推理进程退出（代码 1），第 1 次重启
+[20:41:19] 启动推理进程 · 端口 54049
+[20:41:19] [警告] 推理进程启动即退出（代码 3）
+[20:41:19] [警告] 推理进程未能在规定时间内就绪
+[20:41:19] 原端口不可用，换一个端口重试
+[20:41:19] 启动推理进程 · 端口 自动
+[20:41:20] 推理服务就绪 · http://127.0.0.1:51447
+  PASS  原端口被占时换了个端口起来  port=51447
+  PASS  确实换了端口（不是原地重试）  54049 → 51447
+  PASS  端点文件写的是新端口  51447
+[20:41:20] 结束推理进程 · pid 27880
+[20:41:20] 启动推理进程 · 端口 自动
+[20:41:21] 推理服务就绪 · http://127.0.0.1:61335
+[20:41:21] 启动 Core · 端口 51448
+[20:41:23] Core 就绪 · http://127.0.0.1:51448
+  PASS  Core 退出后 supervisor 的循环跟着收摊
+[20:41:25] Core 已退出（代码 0），收摊
+[20:41:25] 结束推理进程 · pid 24048
+  PASS  推理进程没有变成孤儿  1
+
+==================================================================
+  全部通过
+==================================================================
+
+========================================================
+  test_desktop.py
+========================================================
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+==================================================================
+1. 主窗口在不在
+==================================================================
+  PASS  从没收到心跳 → 认为没开
+  PASS  没开的时候球是休眠态  idle
+  PASS  心跳一次 → 认为开着
+  PASS  界面说在聆听，球就是聆听  listen
+  PASS  界面说在思考，球就是思考  think
+  PASS  认不出的状态回落成休眠  idle
+  PASS  界面说等确认，球就是橙色  confirm
+  PASS  心跳超时 → 认为关了
+  PASS  关了之后不能还亮着聆听  idle
+  PASS  最小化后心跳变慢，仍算开着  10s 没心跳
+  PASS  最小化也不是永远开着  96s 没心跳
+  PASS  喊了'我关了'，grace 内先当它还开着（可能是刷新）
+  PASS  过了 grace，认定关了
+  PASS  认定关了之后球回休眠  idle
+  PASS  刷新后新心跳能把它救回来
+  PASS  救回来之后状态也跟着回来  listen
+  PASS  窗口关着且没事 → 休眠  idle
+  PASS  窗口关着但有操作等确认 → 橙色  confirm
+  PASS  确认掉了就回休眠  idle
+  PASS  窗口开着时以界面自报为准  think
+  PASS  六档状态表是完整的  ['confirm', 'degraded', 'idle', 'listen', 'talk', 'think']
+
+==================================================================
+2. 接口（门禁开着）
+==================================================================
+  PASS  锁屏时也能问球的状态  200
+  PASS  只回两个键，不多说一个字  {'state': 'idle', 'app_alive': False}
+  PASS  窗口关着时报 app_alive=false  {'state': 'idle', 'app_alive': False}
+  PASS  锁屏时也能发心跳  200
+  PASS  心跳之后球变成聆听  {'state': 'listen', 'app_alive': True}
+  PASS  心跳之后 app_alive=true  {'state': 'listen', 'app_alive': True}
+  PASS  乱报的状态不会把球卡住  {'state': 'idle', 'app_alive': True}
+  PASS  喊了'关了'之后球回休眠  {'state': 'idle', 'app_alive': False}
+  PASS  对照：/api/state 仍然要解锁  401
+  PASS  对照：/api/audit 仍然要解锁  401
+  PASS  对照：/api/command 仍然要解锁  401
+
+==================================================================
+  全部通过
+==================================================================
+
+========================================================
+  test_levels.py
+========================================================
+B1 · 权限层级
+
+  [ok]   auto medium only skips l2
+  [ok]   cannot lower
+  [ok]   config l0 no confirm
+  [ok]   config raises read file to l2
+  [ok]   confirm threshold
+  [ok]   l0 but system dir still rejected
+  [ok]   level in audit
+  [ok]   parse
+  [ok]   raise
+  [ok]   risk mapping
+  [ok]   wildcard then specific
+  [ok]   window cross midnight
+  [ok]   window inside
+  [ok]   window outside
+
+通过 14 / 14
+全部通过。
+
+========================================================
+  test_degrade.py
+========================================================
+B2 · 降级态
+
+  [ok]   ack phrase is not a button
+  [ok]   check raises
+  [ok]   counts hard failures
+  [ok]   degraded audited
+  [ok]   degraded blocks even read
+  [ok]   degraded refuses write with reason
+  [ok]   denied is not failure
+  [ok]   recover needs cooldown
+  [ok]   recover needs password
+  [ok]   recover needs second factor
+  [ok]   recover ok
+  [ok]   success resets
+  [ok]   window expires
+
+通过 13 / 13
+全部通过。
+
+========================================================
+  test_sandbox.py
+========================================================
+B3 · 沙箱
+
+  [ok]   cpu limit kills
+  [ok]   cwd
+  [ok]   grandchild dies
+  [ok]   job limits accepted
+  [ok]   limits clamped in config
+  [ok]   plain command
+  [ok]   stderr captured
+  [ok]   timeout kills
+
+通过 8 / 8
+全部通过。
+
+========================================================
+  test_callid.py
+========================================================
+B4 · 结果分类与 call_id
+
+  [ok]   audit by task collects all calls
+  [ok]   audit extra has call id
+  [ok]   chain by call id
+  [ok]   eight statuses
+  [ok]   generated when missing
+  [ok]   placeholder statuses never produced
+  [ok]   placeholder statuses render
+  [ok]   preserved when given
+  [ok]   report dict shape
+  [ok]   report dict shape has new fields
+  [ok]   same id across confirm
+  [ok]   sandbox flag in report
+  [ok]   shared ctx not mutated
+  [ok]   skill sees ids in context
+  [ok]   task id defaults empty
+  [ok]   task id reaches report and audit
+  [ok]   timeout is its own status
+  [ok]   timeout recorded in audit
+
+通过 18 / 18
+全部通过。
+
+========================================================
+  test_tasks.py
+========================================================
+A 阶段增量 · 任务表与状态机
+
+  [ok]   all twelve states pass check
+  [ok]   archived is final
+  [ok]   cannot return to created
+  [ok]   chat turn writes no task
+  [ok]   column named type mapped to kind
+  [ok]   created at filled
+  [ok]   different call id creates new
+  [ok]   duplicate task id raises
+  [ok]   empty call id not deduped
+  [ok]   event carries call id
+  [ok]   execution leaves one task row
+  [ok]   failed execution marks failed
+  [ok]   failed must queue first
+  [ok]   full happy path
+  [ok]   idempotent by call id
+  [ok]   idempotent no extra event
+  [ok]   illegal transition leaves no event
+  [ok]   illegal transition rejected
+  [ok]   interrupted needs human
+  [ok]   iterating loop
+  [ok]   level hint is only a hint
+  [ok]   list by state
+  [ok]   mark failed cannot skip running
+  [ok]   mark running inserts queued first
+  [ok]   mark succeeded and failed
+  [ok]   missing task raises
+  [ok]   no tasks store is old behaviour
+  [ok]   params hash recorded
+  [ok]   parent task id recorded
+  [ok]   queued exists even though spec omitted it
+  [ok]   replay order
+  [ok]   running goes to succeeded not reviewing
+  [ok]   schema tables
+  [ok]   spec roundtrip
+  [ok]   state enum is enforced by db
+  [ok]   stats
+  [ok]   succeeded is not applied
+  [ok]   survives reopen
+  [ok]   task row links to audit
+  [ok]   task table failure does not break execution
+  [ok]   terminal states
+  [ok]   transition event is atomic
+  [ok]   twelve states
+  [ok]   wal enabled
+  [ok]   wal sidecar files
+
+通过 45 / 45
+全部通过。
+
+========================================================
+  test_idempotency.py
+========================================================
+需求 item 2 · 幂等键与幂等记录表
+
+  [ok]   empty key is not recorded
+  [ok]   explicit key overrides call id
+  [ok]   failed does not enter table
+  [ok]   fingerprint ignores key order
+  [ok]   idempotency checked before degrade
+  [ok]   lookup missing returns none
+  [ok]   no store means no dedup
+  [ok]   prune keeps window
+  [ok]   record is append only
+  [ok]   replay does not claim it executed
+  [ok]   replay is audited as such
+  [ok]   replay not counted as degrade failure
+  [ok]   replay returns cached result
+  [ok]   result hash stable
+  [ok]   retry shares call id
+  [ok]   same call id does not execute twice
+  [ok]   timeout does not enter table
+
+通过 17 / 17
+全部通过。
+
+========================================================
+  test_orchestrator.py
+========================================================
+C 阶段 · 编排器（CA-01 / CA-06 / CA-09）
+
+  [ok]   confirmation parks task then resume
+  [ok]   cycle rejected at submit
+  [ok]   dependency blocks until upstream done
+  [ok]   duplicate call id rejected
+  [ok]   each task gets own call id
+  [ok]   flag off uses old path
+  [ok]   flag on confirm round trip
+  [ok]   flag on drives state machine
+  [ok]   irreversible forces confirmation
+  [ok]   irreversible raises whole pipeline
+  [ok]   irreversible reason in audit
+  [ok]   missing dep rejected at submit
+  [ok]   no executor still schedules
+  [ok]   orchestrator not installed is old behaviour
+  [ok]   pipeline container completes after children
+  [ok]   pipeline floor l3 when any irreversible
+  [ok]   pipeline floor none when reversible
+  [ok]   reap stale marks interrupted without redo
+  [ok]   resume denied marks failed
+  [ok]   same call id returns same task
+  [ok]   state machine leaves events
+  [ok]   stop before start cancels all
+  [ok]   two task pipeline runs in order
+  [ok]   upstream failure discards downstream
+
+通过 24 / 24
+全部通过。
+
+========================================================
+  test_planner.py
+========================================================
+C 阶段 · 规划层（一句话 → 多步任务）
+
+  [ok]   bad args drops whole plan
+  [ok]   brain returns need plan and does not execute
+  [ok]   brain run plan denied does nothing
+  [ok]   brain run plan executes all steps
+  [ok]   fabricated path drops plan
+  [ok]   forward dependency drops plan
+  [ok]   irreversible comes from risk not model
+  [ok]   model returns nothing
+  [ok]   model two steps ok
+  [ok]   no split returns empty
+  [ok]   plan confirm grants session allow for medium
+  [ok]   plan does not session allow destructive
+  [ok]   plan with write step parks then continues
+  [ok]   planner needs orchestrator
+  [ok]   planner off means no plan
+  [ok]   rule plan gives up when a clause is unknown
+  [ok]   rule plan two steps
+  [ok]   self dependency drops plan
+  [ok]   single step needs intent support
+  [ok]   split on then
+  [ok]   submit plan creates container and children
+  [ok]   too many steps drops plan
+  [ok]   traceable path is accepted
+  [ok]   unknown skill drops whole plan
+
+通过 24 / 24
+全部通过。
+
+========================================================
+  test_checkpoint.py
+========================================================
+E 阶段 · 文件写检查点与回滚（CA-08）
+
+  [ok]   audit records checkpoint and rollback
+  [ok]   delete rollback restores files
+  [ok]   empty task id falls back to call id
+  [ok]   move rollback removes target
+  [ok]   new file recorded as create
+  [ok]   no backup before permission
+  [ok]   no backup for replay
+  [ok]   no store keeps old behavior
+  [ok]   over budget is skipped and said out loud
+  [ok]   over total budget is skipped
+  [ok]   overwrite backs up original
+  [ok]   plan prefix covers children
+  [ok]   plan prefix does not leak
+  [ok]   prune deletes old backups
+  [ok]   read action makes no checkpoint
+  [ok]   rename rollback restores old name
+  [ok]   reverse order
+  [ok]   rollback is idempotent
+  [ok]   rollback removes created file
+  [ok]   rollback restores original
+  [ok]   rollback unknown task
+  [ok]   rollback without store
+  [ok]   run command makes no checkpoint
+  [ok]   snapshot before rollback
+  [ok]   stats and recent
+
+通过 25 / 25
+全部通过。
+
+========================================================
+  test_parallel.py
+========================================================
+F 阶段 · 并发准入与并发调度
+
+  [ok]   concurrent_off_is_serial
+  [ok]   concurrent_runs_both_to_success
+  [ok]   confirm_tasks_excluded_from_batch
+  [ok]   conflicting_tasks_never_overlap
+  [ok]   dependency_still_enforced_under_concurrency
+  [ok]   describe_reports_concurrency
+  [ok]   different_files_do_not_conflict
+  [ok]   file_inside_dir_conflicts
+  [ok]   independent_tasks_do_overlap
+  [ok]   path_case_and_slashes_normalized
+  [ok]   pick_respects_limit
+  [ok]   pick_skips_conflicting
+  [ok]   read_only_never_conflicts
+  [ok]   run_command_is_exclusive
+  [ok]   run_command_serializes_everything
+  [ok]   runs_counter_not_lost_under_concurrency
+  [ok]   same_file_conflicts
+  [ok]   same_task_never_runs_twice_concurrently
+  [ok]   sibling_dir_prefix_not_conflict
+  [ok]   stop_before_start_cancels_under_concurrency
+  [ok]   unknown_action_is_exclusive
+  [ok]   upstream_failure_discards_downstream_under_concurrency
+  [ok]   workers_one_is_serial_even_if_concurrent
+
+通过 23 / 23
+全部通过。
+
+========================================================
+  test_flags.py
+========================================================
+CA-14 / item 9 · 功能开关
+
+  [ok]   alias table is consistent
+  [ok]   all on note
+  [ok]   case insensitive keys
+  [ok]   default all off
+  [ok]   describe shape
+  [ok]   empty config all off
+  [ok]   fallback note names the off ones
+  [ok]   legacy names are reported
+  [ok]   legacy names still work
+  [ok]   legacy not reported when new present
+  [ok]   names are the frozen five
+  [ok]   new name beats legacy
+  [ok]   on accepts both names
+  [ok]   string false is false
+  [ok]   truthy spellings
+  [ok]   unknown key does not crash
+  [ok]   unknown keys are visible
+  [ok]   unknown value treated as off
+  [ok]   with flag accepts legacy name
+  [ok]   with flag returns new
+  [ok]   with flag unknown raises
+
+通过 21 / 21
+全部通过。
+
+========================================================
+  test_retrieval.py
+========================================================
+C1 · 混合检索
+
+  [ok]   accept keyword hits
+  [ok]   accept model number
+  [ok]   accept synonym hits
+  [ok]   alias bidirectional
+  [ok]   alias config extra
+  [ok]   alias does not over expand
+  [ok]   alias expand
+  [ok]   ascii words and numbers
+  [ok]   bm25 alone is not evidence
+  [ok]   cjk bigrams
+  [ok]   cleanup removes from index
+  [ok]   coverage not diluted by aliases
+  [ok]   decay floor
+  [ok]   decay halves at half life
+  [ok]   edit is visible
+  [ok]   empty and punct
+  [ok]   empty query returns empty
+  [ok]   forget removes from index
+  [ok]   fts special words safe
+  [ok]   fullwidth normalized
+  [ok]   index has unigrams
+  [ok]   kinds filter
+  [ok]   limit respected
+  [ok]   long query keeps partial match
+  [ok]   no facts no crash
+  [ok]   no fts still works
+  [ok]   notes are searchable
+  [ok]   old db gets indexed
+  [ok]   old memory ranks lower
+  [ok]   pinned boosts but does not hijack
+  [ok]   reindex is idempotent
+  [ok]   remember then search
+  [ok]   single char falls back
+  [ok]   stats shape
+  [ok]   unrelated returns nothing
+  [ok]   vector space idf
+  [ok]   weight mention grows slowly
+  [ok]   weight override range
+  [ok]   weight pinned wins
+  [ok]   why is readable
+  [ok]   word order does not matter
+
+通过 41 / 41
+全部通过。
+
+========================================================
+  test_prewire.py
+========================================================
+v0.24 · 预埋线（形状先加，功能后做）
+
+  [ok]   binary does not pollute text channel
+  [WS]  断开：对端关闭（读到 EOF）
+  [ok]   binary fragments reassemble
+  [WS]  断开：对端关闭（读到 EOF）
+  [ok]   binary frame reaches hook
+  [WS]  断开：对端关闭（读到 EOF）
+  [ok]   binary invalid utf8 is fine
+  [WS]  断开：对端关闭（读到 EOF）
+  [ok]   binary without hook is ignored
+  [ok]   caps default has no extract
+  [WS]  断开：对端关闭（读到 EOF）
+  [ok]   engine for extract degrades to null
+  [ok]   events indexes
+  [ok]   events is empty
+  [ok]   events not in memory tables
+  [ok]   events retention has default
+  [ok]   events table shape
+  [ok]   known roles has eight
+  [ok]   known roles order is frozen
+  [ok]   latency absent is null not missing
+  [ok]   latency fields default none
+  [ok]   latency fields written
+  [ok]   legacy lines without mac at head
+  [ok]   lessons empty and countable
+  [ok]   lessons has no write api
+  [ok]   lessons is a separate file
+  [ok]   lessons table shape
+  [ok]   null engine does not lie about roles
+  [ok]   old format line still verifies
+  [ok]   perception doc exists
+  [ok]   pool status exposes unknown roles
+  [ok]   registry reports unknown role
+  [ok]   unknown role does not block startup
+
+通过 28 / 28
+全部通过。
+
+========================================================
+  test_kws.py
+========================================================
+==================================================================
+1. 降级：拿不到模型时不许抛
+==================================================================
+  PASS  没配模型目录 → not ready
+  PASS  没配模型 → push 返回空串
+  PASS  原因写得出来  KWS 模型目录不存在
+  PASS  空目录 → not ready
+  PASS  空目录 → 缺文件说清楚了  模型文件不全：缺 tokens/encoder/decoder/joiner
+  PASS  有模型没 keywords → not ready
+  PASS  缺 keywords 说清楚了  缺 keywords.txt（说明喊什么词才算叫醒）
+  PASS  关掉时 push 直接返回
+  PASS  文本兜底仍然认得出
+==================================================================
+2. 唤醒窗口：命中一次，只放一句话进去
+==================================================================
+  PASS  kws_active 为真
+  PASS  唤醒后那句话进了主流程（不带唤醒词也认）  ['把灯关掉']
+  PASS  状态回到 idle  idle
+  PASS  唤醒次数记了 1 次  1
+  PASS  唤醒资格已经用掉
+  PASS  窗口内第一次放行
+  PASS  窗口内第二次拒绝
+  PASS  过期后拒绝
+==================================================================
+3. 真模型（没有就跳过）
+==================================================================
+  PASS  模型能加载
+  PASS  keywords 文件里的词数 > 0  4
+  PASS  真音频能唤出来（≥3/7）  [('3.wav', '文森特卡索'), ('4.wav', '蒋友伯'), ('5.wav', '周望军'), ('6.wav', '朱丽楠')]
+
+==================================================================
+全部通过
+==================================================================
+
+========================================================
+  test_shapes.py
+========================================================
+==================================================================
+A. 插件真跑（node 动态 import shapes/index.js）
+==================================================================
+  PASS  node 能加载 shapes/index.js
+  PASS  六个顶层插件 ID 与顺序  ['stardust', 'energy_core', 'abstract_humanoid', 'nebula', 'ring_ribbon', 'hologram_array']
+  PASS  插件注册表 SHAPE_BY_ID 一致
+  PASS  生成过程无异常
+  PASS  内部形态键 7 个（ring_ribbon 拆 ring/ribbon）  ['stardust', 'energy_core', 'abstract_humanoid', 'nebula', 'ring_ribbon:ring', 'ring_ribbon:ribbon', 'hologram_array']
+  PASS  stardust 生成器返回 Float32Array(N*3)  12000
+  PASS  stardust 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  stardust role ∈ [0,1]
+  PASS  stardust warm 若存在则 ∈ [0,1]  warm=none
+  PASS  stardust generateTargets 返回 Float32Array(N*3)  12000
+  PASS  stardust MotionProfile 数值合法  {'body': 0, 'core': 0, 'drift': 1, 'flow': 0.55, 'gain': 1}
+  PASS  stardust TransitionRecipe 字段齐全  {'arc': 0.5, 'swirl': 0.34, 'noise': 0.09, 'ySpread': 0.1, 'duration': 0.42}
+  PASS  energy_core 生成器返回 Float32Array(N*3)  12000
+  PASS  energy_core 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  energy_core role ∈ [0,1]
+  PASS  energy_core warm 若存在则 ∈ [0,1]  warm=none
+  PASS  energy_core generateTargets 返回 Float32Array(N*3)  12000
+  PASS  energy_core MotionProfile 数值合法  {'body': 0, 'core': 1, 'drift': 0.25, 'flow': 0.85, 'gain': 0.86}
+  PASS  energy_core TransitionRecipe 字段齐全  {'arc': 0.5, 'swirl': 0.34, 'noise': 0.09, 'ySpread': 0.1, 'duration': 0.4}
+  PASS  abstract_humanoid 生成器返回 Float32Array(N*3)  12000
+  PASS  abstract_humanoid 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  abstract_humanoid role ∈ [0,1]
+  PASS  abstract_humanoid warm 若存在则 ∈ [0,1]  warm=yes
+  PASS  abstract_humanoid generateTargets 返回 Float32Array(N*3)  12000
+  PASS  abstract_humanoid MotionProfile 数值合法  {'body': 1, 'core': 0, 'drift': 0.48, 'flow': 0.95, 'gain': 0.95}
+  PASS  abstract_humanoid TransitionRecipe 字段齐全  {'arc': 0.42, 'swirl': 0.26, 'noise': 0.07, 'ySpread': 0.1, 'duration': 0.42}
+  PASS  nebula 生成器返回 Float32Array(N*3)  12000
+  PASS  nebula 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  nebula role ∈ [0,1]
+  PASS  nebula warm 若存在则 ∈ [0,1]  warm=none
+  PASS  nebula generateTargets 返回 Float32Array(N*3)  12000
+  PASS  nebula MotionProfile 数值合法  {'body': 0, 'core': 0, 'drift': 0.75, 'flow': 1.35, 'gain': 0.94}
+  PASS  nebula TransitionRecipe 字段齐全  {'arc': 0.56, 'swirl': 0.4, 'noise': 0.09, 'ySpread': 0.1, 'duration': 0.48}
+  PASS  ring_ribbon:ring 生成器返回 Float32Array(N*3)  12000
+  PASS  ring_ribbon:ring 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  ring_ribbon:ring role ∈ [0,1]
+  PASS  ring_ribbon:ring warm 若存在则 ∈ [0,1]  warm=yes
+  PASS  ring_ribbon:ring generateTargets 返回 Float32Array(N*3)  12000
+  PASS  ring_ribbon:ring MotionProfile 数值合法  {'body': 0, 'core': 0, 'drift': 0.3, 'flow': 0.7, 'gain': 1}
+  PASS  ring_ribbon:ring TransitionRecipe 字段齐全  {'arc': 0.54, 'swirl': 0.36, 'noise': 0.09, 'ySpread': 0.1, 'duration': 0.5}
+  PASS  ring_ribbon:ribbon 生成器返回 Float32Array(N*3)  12000
+  PASS  ring_ribbon:ribbon 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  ring_ribbon:ribbon role ∈ [0,1]
+  PASS  ring_ribbon:ribbon warm 若存在则 ∈ [0,1]  warm=yes
+  PASS  ring_ribbon:ribbon generateTargets 返回 Float32Array(N*3)  12000
+  PASS  ring_ribbon:ribbon MotionProfile 数值合法  {'body': 0, 'core': 0, 'drift': 0.45, 'flow': 1.05, 'gain': 0.58}
+  PASS  ring_ribbon:ribbon TransitionRecipe 字段齐全  {'arc': 0.58, 'swirl': 0.42, 'noise': 0.11, 'ySpread': 0.12, 'duration': 0.5}
+  PASS  hologram_array 生成器返回 Float32Array(N*3)  12000
+  PASS  hologram_array 位置全部有限且非退化零值  bad=0 zero=0
+  PASS  hologram_array role ∈ [0,1]
+  PASS  hologram_array warm 若存在则 ∈ [0,1]  warm=yes
+  PASS  hologram_array generateTargets 返回 Float32Array(N*3)  12000
+  PASS  hologram_array MotionProfile 数值合法  {'body': 0, 'core': 0, 'drift': 0.3, 'flow': 0.75, 'gain': 0.92}
+  PASS  hologram_array TransitionRecipe 字段齐全  {'arc': 0.3, 'swirl': 0.2, 'noise': 0.07, 'ySpread': 0.06, 'duration': 0.44}
+  PASS  ring_ribbon:ring 声明 L2 轨道层  [{'layer': 'L2', 'kind': 'orbit_ring'}]
+  PASS  ring_ribbon:ribbon 声明 L2 轨道层  [{'layer': 'L2', 'kind': 'orbit_ring'}]
+  PASS  hologram_array 声明 L4 holo_card（L3/L4 联动）  [{'layer': 'L4', 'kind': 'holo_card'}, {'layer': 'L2', 'kind': 'circuit_lines'}]
+  PASS  ring 的暖色权重覆盖主环（warm 非空）
+  PASS  ribbon 的暖色权重覆盖金股/节点（warm 非空）
+
+==================================================================
+B. 变体路由 / 旧名兼容
+==================================================================
+  PASS  ring_ribbon + spin_to_ring → ring_ribbon:ring  ring_ribbon:ring
+  PASS  ring_ribbon + speak_emphasize → ring_ribbon:ribbon  ring_ribbon:ribbon
+  PASS  ring_ribbon + present_expand → ring_ribbon:ribbon  ring_ribbon:ribbon
+  PASS  旧名 ring → ring_ribbon:ring  ring_ribbon:ring
+  PASS  旧名 ribbon → ring_ribbon:ribbon  ring_ribbon:ribbon
+  PASS  旧名 idle → stardust  stardust
+  PASS  旧名 humanoid → abstract_humanoid  abstract_humanoid
+  PASS  内部键原样通过  ring_ribbon:ribbon
+  PASS  未知形态 → null
+  PASS  splitFormKey('ring_ribbon:ribbon')  {'shapeId': 'ring_ribbon', 'variant': 'ribbon'}
+  PASS  splitFormKey('stardust')  {'shapeId': 'stardust', 'variant': None}
+  PASS  ring_ribbon.resolveVariant(spin_to_ring)=ring
+  PASS  ring_ribbon.resolveVariant(speak_emphasize)=ribbon
+
+==================================================================
+C. 形态不写死在引擎里（静态约束）
+==================================================================
+  PASS  echo.js 不含任何 build* 形态生成器
+  PASS  echo.js 不按名字硬编码形态表（无 formCache.idle 等）
+  PASS  echo.js 通过 SHAPES 注册表循环装配
+  PASS  echo.js 读取插件配方 getTransitionRecipe
+  PASS  echo.js 读取插件层声明 getVisualLayers
+  PASS  echo.js 读取插件运动画像 getMotionProfile
+  PASS  echo.js 用 resolveFormKey 解析顶层 ID/子形态
+  PASS  echo.js 不含隐藏/显示切换（R2：无双槽之外的开关）
+  PASS  echo.js 保留两槽 Morph 写入 aA/aB
+  PASS  PRESENTATION 缺省形态不是人形（决策 1）
+  PASS  stardust.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  stardust.js 只 import base.js
+  PASS  stardust.js 不新增 draw call / 着色器
+  PASS  energy_core.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  energy_core.js 只 import base.js
+  PASS  energy_core.js 不新增 draw call / 着色器
+  PASS  abstract_humanoid.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  abstract_humanoid.js 只 import base.js
+  PASS  abstract_humanoid.js 不新增 draw call / 着色器
+  PASS  nebula.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  nebula.js 只 import base.js
+  PASS  nebula.js 不新增 draw call / 着色器
+  PASS  ring_ribbon.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  ring_ribbon.js 只 import base.js
+  PASS  ring_ribbon.js 不新增 draw call / 着色器
+  PASS  hologram_array.js 不触碰渲染器/几何体/合成器/DOM（R1/R7）
+  PASS  hologram_array.js 只 import base.js
+  PASS  hologram_array.js 不新增 draw call / 着色器
+  PASS  base.js 不含渲染/DOM 依赖
+  PASS  index.js 导出 SHAPES / SHAPE_BY_ID / LEGACY / resolveFormKey / splitFormKey
+  PASS  index.js 的 LEGACY 覆盖 ring / ribbon / idle / humanoid
+
+==================================================================
+D. 主舞台（index.html / stage.js）：形态栏 + 六步演示 + 空间切换
+==================================================================
+  PASS  主舞台形态栏 7 个按钮 = 7 个内部形态键  ['stardust', 'energy_core', 'abstract_humanoid', 'nebula', 'ring_ribbon:ring', 'ring_ribbon:ribbon', 'hologram_array']
+  PASS  六步主演示 7 节点序列与冻结决策一致  [('DORMANT', 'stardust'), ('LISTENING', 'energy_core'), ('SPEAKING', 'abstract_humanoid'), ('MORPHING', 'nebula'), ('MORPHING', 'ring_ribbon:ring'), ('SPEAKING', 'abstract_humanoid'), ('DORMANT', 'stardust')]
+  PASS  主演示不含 ribbon（ribbon 单独调用）
+  PASS  stage.js 监听 lifeform.state_changed 同步 HUD
+  PASS  stage.js 的 LIFE 接口暴露 form()（ribbon 分支可独立调用）
+  PASS  主舞台默认空间为 life（body[data-space="life"]）
+  PASS  主舞台含三空间切换按钮
+  PASS  主舞台含汇报全息卡 #report（非调试框）
+  PASS  主舞台复用旧工作台页面（管家空间）
+  PASS  确认弹窗 #confirmLayer 仍在主舞台页内
+  PASS  主舞台不再加载旧的独立页脚本（无 life.html）
+  PASS  stage.css 把确认弹窗 z-index 抬到 700（高于舞台全部元素）
+  PASS  stage.css 无任何舞台元素 z-index ≥ 600  [1, 2, 3, 20, 22, 23, 24, 26, 30, 40, 700]
+
+==================================================================
+E. v0.35.1 返工：人形确定性 / 档位预算 / 线层 / 全息卡 / 亮度封顶
+==================================================================
+  PASS  abstract_humanoid 同 seed 生成完全一致（稳态确定性）
+  PASS  abstract_humanoid 不同 seed 生成不同（seed 生效）  8463
+  PASS  人形粒子预算：主体 52–60% / 星海 26–30%  body=0.55 sea=0.295
+  PASS  人形档位齐全（轮廓/结构/内部/节点/流动/星海均有粒子）  [0, 0.171, 0.301, 0.148, 0.002, 0.084, 0.295]
+  PASS  金色粒子全部落在能量节点档（tier=4）  7
+  PASS  abstract_humanoid 声明 calm=1 / flowGate=1 / goldK<0.6（稳态锁 + 金粒压暗）  calm=1 flowGate=1 goldK=0.4
+  PASS  abstract_humanoid 声明 L2 neural_filaments（3–5 条内部流丝）  ['L2:neural_filaments'] n=5
+  PASS  hologram_array 声明 L4 holo_card + L2 circuit_lines  ['L4:holo_card', 'L2:circuit_lines']
+  PASS  hologram_array 7 张卡片、id 齐全、有前后景深（z 不全相同）  ['report', 'memory', 'tasks', 'system', 'model', 'voice', 'security']
+  PASS  hologram_array 卡片带锚点（光线连接点）
+  PASS  hologram_array 电路光线 14 条（7 卡 × 2 锚点）  14
+  PASS  echo.js 只有 1 个 LineSegments（L2 线层，draw call 最多 +1）
+  PASS  echo.js 保留 renderer.info 统计 draw call
+  PASS  echo.js 稳态 uniforms：uCalm / uFlowGate / uGoldK / uStagger
+  PASS  echo.js 稳态锁 bodyGate 与逐粒子错峰 pm 存在
+  PASS  echo.js Bloom 阈值 0.62 / 强度 0.92 / 动态强度封顶 1.60
+  PASS  echo.js 提供 ECHO.project（L4 卡片投影对齐）
+  PASS  index.html 加载 holo.css / holo.js 并含 #holoCards 容器
+  PASS  holo.js 读 ECHO.layers() 的 L4 holo_card 并用 ECHO.project 定位
+  PASS  holo.css 全息卡层 z-index 24（< 600，低于汇报卡/确认层）
+  PASS  holo.css 管家空间隐藏全息卡
+  PASS  stage.js 六步演示：人形稳态保持 ≥ 4s（禁止频繁横跳）  [0, 2000, 5400, 12600, 15400, 18200, 22400]
+
+  test_shapes: 全部通过
+
+========================================================
+  test_reserve.py
+========================================================
+
+========================================================
+  test_reserve.py（S1.6 预留层）
+========================================================
+  [ok]   reserve_flags_default_off
+  [ok]   reserve_flags_string_false
+  [ok]   reserve_flags_truthy_and_nested
+  [ok]   all_off_means_disabled
+  [ok]   redlines_defaults_and_tighten_only
+  [ok]   l4_01_override_normal_policy
+  [ok]   l4_02_params_hash_mismatch
+  [ok]   l4_03_scope_binding
+  [ok]   l4_04_grace_cancel_and_modify
+  [ok]   l4_05_grace_auto_execute_on_timeout
+  [ok]   l4_06_restart_recovery
+  [ok]   l4_07_no_duplicate_execution
+  [ok]   l4_08_factors_missing_forged_expired
+  [ok]   l4_09_forged_by_model_plugin_web_learning
+  [ok]   l4_10_audit_failure_does_not_veto
+  [ok]   l4_11_credential_kept_when_audit_off
+  [ok]   l4_12_irreversible_records_scope_and_recovery
+  [ok]   l4_13_signed_bio_proof_required
+  [ok]   l4_14_token_binds_subject_and_issuer
+  [ok]   l4_15_concurrent_consume_once
+  [ok]   l4_16_irreversible_zero_grace_immediate
+  [ok]   l4_17_audit_corrupted_still_executes
+  [ok]   l4_18_l4_can_purge_credentials
+  [ok]   l4_19_config_cannot_restrict_l4
+  [ok]   comfy_workflow_authorize
+  [ok]   comfy_adapter_interface_and_service
+  [ok]   comfy_vram_admission
+  [ok]   learning_draft_store_only
+  [ok]   learning_review_state_machine
+  [ok]   learning_budget_and_pause
+  [ok]   learning_injection_and_lesson_isolation
+
+通过 31 / 31
+
+========================================================
+  28 个测试文件全部通过

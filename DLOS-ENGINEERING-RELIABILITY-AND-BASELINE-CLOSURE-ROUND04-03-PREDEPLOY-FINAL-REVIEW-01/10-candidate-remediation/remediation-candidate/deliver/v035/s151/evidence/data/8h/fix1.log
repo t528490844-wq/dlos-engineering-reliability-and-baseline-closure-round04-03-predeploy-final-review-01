@@ -1,0 +1,16 @@
+instrument: installed
+{"ts": "2026-12-18 20:40:20", "mode": "app", "root_pid": 7344, "gpu_pid": 22224, "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)", "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0"}
+[0.00h] proc: browser:173MB crashpad-handler:10MB gpu-process:125MB utility:46MB utility:20MB renderer:136MB renderer:45MB renderer:46MB renderer:33MB renderer:44MB renderer:48MB renderer:44MB renderer:49MB renderer:41MB utility:21MB gpu=388.4MB
+[0.08h] proc: browser:182MB crashpad-handler:13MB gpu-process:126MB utility:47MB utility:20MB renderer:152MB renderer:34MB utility:30MB gpu=371.2MB
+[0.17h] proc: browser:184MB crashpad-handler:13MB gpu-process:126MB utility:47MB utility:20MB renderer:153MB renderer:34MB utility:31MB gpu=371.2MB
+[0.25h] proc: browser:182MB crashpad-handler:13MB gpu-process:126MB utility:46MB utility:20MB renderer:155MB renderer:34MB utility:31MB gpu=371.2MB
+[0.34h] proc: browser:183MB crashpad-handler:13MB gpu-process:128MB utility:47MB utility:20MB renderer:158MB renderer:34MB utility:31MB gpu=380.7MB
+[0.42h] proc: browser:184MB crashpad-handler:13MB gpu-process:127MB utility:47MB utility:20MB renderer:158MB renderer:34MB utility:31MB gpu=375.2MB
+[0.50h] proc: browser:184MB crashpad-handler:13MB gpu-process:115MB utility:46MB utility:20MB renderer:156MB renderer:33MB utility:31MB gpu=375.2MB
+[0.59h] proc: browser:173MB crashpad-handler:13MB gpu-process:94MB utility:45MB utility:20MB renderer:146MB renderer:29MB utility:30MB gpu=375.2MB
+[0.67h] proc: browser:166MB crashpad-handler:13MB gpu-process:88MB utility:44MB utility:19MB renderer:141MB renderer:27MB utility:29MB gpu=375.2MB
+[0.75h] proc: browser:163MB crashpad-handler:13MB gpu-process:88MB utility:42MB utility:19MB renderer:143MB renderer:27MB utility:29MB gpu=384.2MB
+[0.84h] proc: browser:162MB crashpad-handler:13MB gpu-process:86MB utility:42MB utility:19MB renderer:143MB renderer:27MB utility:29MB gpu=375.2MB
+[0.92h] proc: browser:162MB crashpad-handler:13MB gpu-process:86MB utility:42MB utility:19MB renderer:143MB renderer:27MB utility:28MB gpu=375.2MB
+[1.01h] proc: browser:162MB crashpad-handler:13MB gpu-process:86MB utility:42MB utility:19MB renderer:143MB renderer:27MB utility:28MB gpu=375.2MB
+[1.09h] proc: browser:162MB crashpad-handler:13MB gpu-process:85MB utility:43MB utility:19MB renderer:140MB renderer:27MB utility:29MB gpu=411.7MB

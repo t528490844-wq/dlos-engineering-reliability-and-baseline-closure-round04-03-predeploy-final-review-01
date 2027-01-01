@@ -1,0 +1,57 @@
+# ===== Jarvis S1.5.1 final-commit run =====
+# suite: GATE
+# tag: v0.35.8
+# code_commit: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# head_at_run: 6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+# jarvis_version: 0.35.8
+# working_tree_code_diff_vs_tag: none
+# started_local: 2026-12-19 14:54:36 +0800
+# started_utc: 2026-12-19T06:54:36Z
+# command: python -X utf8 .uishot/gate_on_verify.py
+# ==========================================
+  ===== 运行元数据 =====
+  时间：2026-12-19 14:54:37 +0800（UTC 2026-12-19T06:54:37Z）
+  最终 tag：v0.35.8 → 代码 commit：6be35dc0552ed5daf01a59b7eec2023b00fc3d7f
+  jarvis.__version__：0.35.8
+  工作树与 v0.35.8 的代码差异（jarvis/tests/config.toml）：无
+  ======================
+  隔离配置：C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-gateon-o58nt7cr\config.toml
+  仓库 config.toml 的 require_auth = False（开发期配置，未改动）
+  本次验证配置 require_auth = True
+  [语音] ASR：online
+  [语音] TTS：pywin32 / Microsoft Huihui Desktop - Chinese (Simplified)
+  [语音] 离线唤醒：ok · 4 个词
+  [语音] 采集：remote · 模式：vad · 唤醒词：贾维斯/小贾/回声/艾可/Echo
+  加载真实模型…
+  后端 llamacpp-server ready=True (4.6s)
+
+  [ok]   01 启动后公开 auth 状态：require_auth=true、未解锁、未建档  require_auth=True unlocked=False initialized=False
+  [ok]   02 未带会话访问 /api/state → 401 未解锁  HTTP 401 need_unlock=True
+  [ok]   03 伪造会话令牌访问 /api/state → 401  HTTP 401
+  [ok]   04 未解锁 POST /api/command → 401 且不执行  HTTP 401
+  [ok]   05 未解锁 WebSocket /ws 升级 → 401  HTTP 401
+  [ok]   06 首次建档 /api/auth/setup（仅密码策略）→ 建档并返回会话  factors=['password'] ttl=1800s
+  [ok]   07 带会话访问 /api/state → 200 且 require_auth=true；auth/status unlocked=true  version=0.35.8 actions=19 unlocked=True
+  [ok]   08 带会话 WebSocket /ws?s=<session> 升级 → 101  HTTP 101
+  [ok]   09 解锁后真实链路：列桌面（规则命中，report verified）  56 项，14ms
+  [ok]   10 解锁后记忆写入：/api/facts 可见  已写入
+  [WS] 127.0.0.1:50015 断开：ConnectionResetError: [WinError 10054] 远程主机强迫关闭了一个现有的连接。
+  [ok]   11 解锁后确认路径：移动文件 → need_confirm → 拒绝 → denied + 审计  审计 3 条，状态 ['denied', 'verified']
+  [ok]   12 锁定 /api/auth/lock → 旧会话立即 401  lock ok，旧会话 HTTP 401
+  [ok]   13 错误密码解锁被拒（不返回会话）  reason_code=bad_password
+  [ok]   14 正确密码重新解锁 → 新会话可访问 /api/state  新会话 ok，unlocked=True
+
+通过 14 / 14
+  已清理临时目录：C:\Users\SHAONV~1\AppData\Local\Temp\jarvis-gateon-o58nt7cr（存在=False）
+
+[stderr]
+[ WARN:0@5.922] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@5.957] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+[ WARN:0@5.957] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index
+
+# ===== run footer =====
+# finished_local: 2026-12-19 14:54:45 +0800
+# finished_utc: 2026-12-19T06:54:45Z
+# exit_code: 0
+# duration_s: 8.9
+# ======================

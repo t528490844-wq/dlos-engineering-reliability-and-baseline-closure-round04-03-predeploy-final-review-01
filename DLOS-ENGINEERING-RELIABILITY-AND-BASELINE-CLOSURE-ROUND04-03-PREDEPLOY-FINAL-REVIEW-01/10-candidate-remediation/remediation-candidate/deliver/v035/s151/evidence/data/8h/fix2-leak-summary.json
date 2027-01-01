@@ -1,0 +1,234 @@
+{
+ "tag": "fix2",
+ "mode": "app",
+ "meta": {
+  "ts": "2026-12-18 22:12:41",
+  "url": "http://127.0.0.1:8843/?space=presence&t=1797603158385",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "viewport": [
+   1440,
+   900
+  ],
+  "headless": true,
+  "screen": "{\"sw\":800,\"sh\":600,\"aw\":800,\"ah\":600,\"dpr\":1,\"iw\":1440,\"ih\":900,\"sx\":10,\"sy\":10,\"ow\":1440,\"oh\":900}",
+  "visibility": "{\"vis\":\"visible\",\"hid\":false,\"focus\":false}",
+  "listeners_start": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 2644.8000000000466
+  }
+ },
+ "reattach": [],
+ "proc_rows": 15,
+ "proc_gap_h": [],
+ "gc_heap": [
+  [
+   0.0,
+   19.43
+  ],
+  [
+   0.5,
+   20.42
+  ],
+  [
+   1.0,
+   20.62
+  ]
+ ],
+ "listeners": [
+  {
+   "t": 1800.2,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 1803160.1
+   }
+  },
+  {
+   "t": 3600.6,
+   "listeners": {
+    "window": {
+     "resize": 4,
+     "jarvis:theme": 2,
+     "jarvis:page": 2,
+     "jarvis:state": 2,
+     "hashchange": 1,
+     "blur": 1,
+     "lifeform.state_changed": 1,
+     "jarvis:report": 1,
+     "jarvis:confirm": 1
+    },
+    "document": {
+     "visibilitychange": 3,
+     "DOMContentLoaded": 3,
+     "keydown": 3,
+     "keyup": 1,
+     "click": 1,
+     "mousedown": 1
+    },
+    "body": {},
+    "t": 3603623.1999999997
+   }
+  }
+ ],
+ "end": {
+  "t": 4320.0,
+  "frames": 251864,
+  "sum_ms": 4320395.6,
+  "hitches": 1390,
+  "samples": 2160,
+  "errs": 0,
+  "listeners_end": {
+   "window": {
+    "resize": 4,
+    "jarvis:theme": 2,
+    "jarvis:page": 2,
+    "jarvis:state": 2,
+    "hashchange": 1,
+    "blur": 1,
+    "lifeform.state_changed": 1,
+    "jarvis:report": 1,
+    "jarvis:confirm": 1
+   },
+   "document": {
+    "visibilitychange": 3,
+    "DOMContentLoaded": 3,
+    "keydown": 3,
+    "keyup": 1,
+    "click": 1,
+    "mousedown": 1
+   },
+   "body": {},
+   "t": 4322968
+  }
+ },
+ "proc": {
+  "renderer_max": null,
+  "total_no_crashpad": {
+   "n": 15,
+   "ws_start": 0,
+   "ws_end": 0,
+   "ws_min": 0,
+   "ws_max": 0,
+   "ws_slope_mb_h": 0.0,
+   "ws_delta": 0,
+   "priv_start": 0,
+   "priv_end": 0,
+   "priv_slope_mb_h": 0.0,
+   "priv_delta": 0
+  },
+  "ram_used_pct": {
+   "start": 97.0,
+   "end": 79.0,
+   "min": 77.0,
+   "max": 97.0,
+   "slope_pct_h": -15.04
+  }
+ },
+ "page": {
+  "samples": 2160,
+  "duration_s": 4320.0,
+  "fps_min": 47.4,
+  "fps_p50": 58.7,
+  "fps_p05": 55.9,
+  "fps_mean": 58.298,
+  "fps_below59": 1131,
+  "renderMs_max": 0.56,
+  "frameMaxMs_max": 21.1,
+  "calls": [
+   19
+  ],
+  "lines": [
+   0,
+   98,
+   135
+  ],
+  "mem_geo": [
+   4
+  ],
+  "mem_tex": [
+   15
+  ],
+  "mem_prog": [
+   14
+  ],
+  "mem_passes": [
+   3
+  ],
+  "canvas": [
+   4
+  ],
+  "hc_cards": [
+   0,
+   7
+  ],
+  "hc_lines": [
+   0,
+   7
+  ],
+  "heap_mb": {
+   "min": 19.04,
+   "max": 25.8,
+   "start": 20.15,
+   "end": 22.58
+  },
+  "dom": {
+   "min": 552,
+   "max": 657,
+   "start": 552,
+   "end": 657
+  },
+  "switches": 179,
+  "interrupts": 35
+ },
+ "hitch": {
+  "n": 1390,
+  "per_min": 19.31,
+  "p50_ms": 27.8,
+  "p90_ms": 38.8,
+  "max_ms": 209.9,
+  "gt33": 267,
+  "gt50": 4,
+  "frames": 251864,
+  "frame_avg_ms": 17.15,
+  "frame_fps": 58.3,
+  "hitch_pct": 0.55
+ }
+}
