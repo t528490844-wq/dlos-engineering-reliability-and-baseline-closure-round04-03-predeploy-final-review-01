@@ -1,0 +1,4576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jarvis</title>
+<style>
+  /* ============================================================
+     主题层 · 定稿色板
+
+     主色 蒂芙尼蓝 #0ABAB5 / 浅 #81D8D0 / 深 #0E7C7B
+     辅色 珠光白 #F7F8F6 —— 不是死白，是带极轻暖灰的纸
+     暗色 跟随系统：珠光白下沉 #1C1F1E，蒂芙尼蓝降饱和 #0A8F8B
+
+     所有组件只读变量，不写死颜色。切主题只换变量块，
+     否则迟早出现"深色下忘了改某处"的错色。
+     ============================================================ */
+  :root{
+    color-scheme:light;
+
+    /* 一套比例尺。球和面板由同一个单位推导，屏幕变大它们一起变大 ——
+       之前球是死数 48px、面板是死数 424×672：4K 上球小得像颗痣，
+       笔记本上球又大得像颗纽扣。球:面板宽 ≈ 1:7.2，这个比例是手调出来的：
+       再小球就抓不住，再大面板就像"球上长了个尾巴"。 */
+    --ball: clamp(52px, 6.2vh, 68px);
+    --panel-w: clamp(360px, calc(var(--ball) * 7.2), 452px);
+    /* 高度按 12.4 而不是 11.2：顶栏下面多了一条分区导航，
+       不从别处补回来，对话区就会被挤成一条缝。 */
+    --panel-h: clamp(548px, calc(var(--ball) * 12.4), 760px);
+    --ball-gap: calc(var(--ball) * .46);
+
+    /* 主色比定稿深一档。定稿的 #0ABAB5 在珠光白上只有 2.4:1 对比度 ——
+       当图标色"看得见"，当文字色"读不清"。加深到 #00A8A2 后到 3.1:1，
+       再深一档的 #00706C 到 6.0:1，正文用它。 */
+    --tif:#00A8A2;
+    --tif-l:#4FD8CF;
+    --tif-d:#00706C;
+    --tif-deep:#00504D;
+    --tif-grad:linear-gradient(135deg, #00C6BD 0%, #009690 58%, #00706C 100%);
+
+    /* 背景从"珠光白"改成"青瓷"。原来底和卡片都是白的，差 4/255，
+       视觉上就是一张纸 —— 白卡片浮不起来，蓝也压不住。
+       现在底色明显偏青，卡片是纯白，才有"东西放在桌上"的层次。 */
+    --pearl:#E9F2F0;
+    --pearl-warm:#F0F6F4;
+    --pearl-cool:#DEEBE8;
+
+    --surface:rgba(255,255,255,.90);
+    --surface-2:#FFFFFF;
+    --surface-3:rgba(0,112,108,.055);
+    --solid:#FFFFFF;
+
+    --text:#0C1E1C; --text-2:#28423F; --muted:#57736F; --faint:#84A09C;
+    --line:rgba(0,80,77,.10); --line-2:rgba(0,80,77,.16); --line-3:rgba(0,80,77,.26);
+
+    /* 风险色：橙 L2 / 红 L3 / 灰 L0 / 黄 降级。
+       每一档在界面上都必须同时出现 颜色 + 图标 + 文案 —— 只靠颜色，
+       红绿色弱的人分不出 L2 和 L3，而这两个的后果差着一个数量级。 */
+    --l0:#8B9490; --l0-bg:rgba(139,148,144,.10); --l0-line:rgba(139,148,144,.30);
+    --l2:#D2803A; --l2-bg:rgba(210,128,58,.10);  --l2-line:rgba(210,128,58,.32);
+    --l3:#C13A3C; --l3-bg:rgba(193,58,60,.09);   --l3-line:rgba(193,58,60,.30);
+    --deg:#C89A22; --deg-bg:rgba(200,154,34,.10); --deg-line:rgba(200,154,34,.30);
+
+    --ok:#0B6B52; --ok-bg:rgba(226,245,238,.92); --ok-line:rgba(11,107,82,.24);
+    --bad:#A32626; --bad-bg:rgba(251,234,234,.92); --bad-line:rgba(163,38,38,.24);
+
+    --r:12px;
+    --shadow:0 1px 2px rgba(8,50,48,.05), 0 4px 16px -8px rgba(8,50,48,.14);
+    --shadow-lg:0 2px 4px rgba(8,50,48,.06), 0 28px 64px -28px rgba(8,50,48,.38);
+    --scrim:rgba(6,38,36,.30);
+    --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Cascadia Mono",monospace;
+  }
+
+  /* 深色：不用纯黑。纯黑上画 1px 细线会有次像素闪烁，长时间看刺眼。
+     和浅色同源 —— 同一片水面换了个时辰，不是把浅色压暗。 */
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+
+    --tif:#2FD3C8;          /* 暗色下要提亮，不是降饱和 —— 近黑底上 0A8F8B 会糊成一团 */
+    --tif-l:#6FE8DF;
+    --tif-d:#8FF0E8;        /* 暗色里"深色文字"要用亮的，这是变量名的历史包袱 */
+    --tif-deep:#C8FFF9;
+    --tif-grad:linear-gradient(135deg, #37E0D4 0%, #1FB3AA 58%, #158F89 100%);
+
+    --pearl:#0A1413;
+    --pearl-warm:#0E1A18;
+    --pearl-cool:#08100F;
+
+    --surface:rgba(22,32,30,.92);
+    --surface-2:#16201E;
+    --surface-3:rgba(255,255,255,.06);
+    --solid:#16201E;
+
+    --text:#E8F1EE; --text-2:#B0C2BD; --muted:#829894; --faint:#637874;
+    --line:rgba(255,255,255,.08); --line-2:rgba(255,255,255,.14); --line-3:rgba(255,255,255,.23);
+
+    --l0:#8E9793; --l0-bg:rgba(142,151,147,.12); --l0-line:rgba(142,151,147,.30);
+    --l2:#E09A55; --l2-bg:rgba(224,154,85,.12);  --l2-line:rgba(224,154,85,.32);
+    --l3:#E0656A; --l3-bg:rgba(224,101,106,.12); --l3-line:rgba(224,101,106,.32);
+    --deg:#D8B04A; --deg-bg:rgba(216,176,74,.12); --deg-line:rgba(216,176,74,.30);
+
+    --ok:#45C9B4; --ok-bg:rgba(69,201,180,.12); --ok-line:rgba(69,201,180,.26);
+    --bad:#F0656F; --bad-bg:rgba(240,101,111,.12); --bad-line:rgba(240,101,111,.26);
+
+    /* 暗色下的玻璃底。**不用白色透明度** —— rgba(255,255,255,.06) 叠在
+       深底上是深灰，叠在浅底上就是浅灰，同一块卡片换个背板就换了颜色。
+       深色底叠层是确定的：它自己就是深的，背板只影响那点微光。 */
+    --glass:rgba(19,31,30,.62);
+    --glass-2:rgba(26,41,39,.72);
+    --glass-hi:inset 0 1px 0 rgba(255,255,255,.07);
+
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px -12px rgba(0,0,0,.6);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4), 0 34px 70px -30px rgba(0,0,0,.9);
+    --scrim:rgba(0,0,0,.58);
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    color:var(--text); font-size:14px; line-height:1.6;
+    -webkit-font-smoothing:antialiased; overflow:hidden;
+    /* 两团青色光落在左上和右下。不是均匀渐变 —— 均匀渐变是"底色"，
+       有光斑才是"空间"，卡片才像放在一个房间里而不是贴在纸上。
+       饱和度比上一版提了一档：底色和卡片都是浅色时，界面会糊成一片灰白，
+       蓝就"压不住"。 */
+    background:
+      radial-gradient(1100px 800px at 4% -16%, #C2E5DE 0%, transparent 60%),
+      radial-gradient(940px 740px at 98% 116%, #B2DAD2 0%, transparent 58%),
+      #E3EFEC;
+  }
+  :root[data-theme="dark"] body{
+    background:
+      radial-gradient(1100px 780px at 6% -14%, rgba(22,96,89,.34) 0%, transparent 58%),
+      radial-gradient(920px 720px at 97% 114%, rgba(14,72,68,.30) 0%, transparent 56%),
+      var(--pearl);
+  }
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+  /* 行内小按钮。用在 secrow 的值那一栏里 —— 那里空间只够放两三个字，
+     所以内边距压到最小，但**点击区域留足**：一个 18px 高的按钮
+     在触控板上很不好点，而回滚按钮点不中的代价是"以为点了"。 */
+  button.mini{
+    padding:3px 8px;margin-left:8px;border-radius:6px;font-size:11.5px;
+    border:1px solid var(--line-2);color:var(--muted);
+    min-height:22px;line-height:1;vertical-align:middle;
+  }
+  button.mini:hover{color:var(--text);border-color:var(--line-3);background:var(--surface-3)}
+  input,textarea,select{font-family:inherit}
+  ::-webkit-scrollbar{width:9px;height:9px}
+  ::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:6px;border:3px solid transparent}
+  ::-webkit-scrollbar-thumb:hover{background:var(--line-3)}
+  ::-webkit-scrollbar-track{background:transparent}
+  .spacer{margin-left:auto}
+
+  /* ============================ 水面 ============================
+     静态底 + 极缓慢流动。周期 6 秒，幅度 3px —— 定稿的数字。
+
+     为什么这么克制：这是背景。背景一旦有"看得出来的动"，
+     视线就会被拽过去，而界面的主角是悬浮球和面板。
+     3px/6s 的效果是"余光里水面在动，正视时它是静的"。
+     ============================================================ */
+  #atmos{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+    /* 整块屏幕就是一片水，不是"白底上贴几块蓝"。
+       从上到下是一条明确的色阶：近白的水面 → 浅青 → 蒂芙尼蓝 → 深一档的青。
+       卡片浮在这条色阶上，所以越往下越能看出"它压着水"。
+       四个径向光是水面的高光，不是装饰 —— 均匀渐变会读成"底色"，
+       有高光才有"这里有一层介质"。 */
+    background:
+      radial-gradient(120% 58% at 50% -16%, rgba(10,186,181,.34), rgba(10,186,181,0) 62%),
+      radial-gradient(58% 48% at 102% 6%, rgba(79,216,207,.30), rgba(79,216,207,0) 70%),
+      radial-gradient(64% 52% at -6% 96%, rgba(0,168,162,.26), rgba(0,168,162,0) 72%),
+      linear-gradient(180deg, #E9F8F5 0%, #D6F0EA 24%, #B7E3DC 52%, #95D3CB 78%, #7FC7BF 100%);
+  }
+  :root[data-theme="dark"] #atmos{
+    background:
+      radial-gradient(120% 58% at 50% -16%, rgba(10,143,139,.30), rgba(10,143,139,0) 62%),
+      radial-gradient(58% 48% at 102% 6%, rgba(10,143,139,.26), rgba(10,143,139,0) 70%),
+      radial-gradient(64% 52% at -6% 96%, rgba(10,143,139,.22), rgba(10,143,139,0) 72%),
+      linear-gradient(180deg, #0C1918 0%, #0A1413 44%, #08100F 100%);
+  }
+  /* 极光：三团大而淡的色雾，各自 23/29/34 秒漂一次。
+     用 radial-gradient 而不是"圆 + blur(70px)"—— 渐变本身就是软的，
+     不需要滤镜；滤镜只在首帧算一次，但大面积的每帧重绘是真实开销。
+     动画只改 transform，走合成层，不掉帧。 */
+  .aurora{position:absolute; inset:-12%; will-change:transform}
+  .aurora i{position:absolute; border-radius:50%; display:block}
+  .aurora i:nth-child(1){
+    width:74vw; height:74vw; left:-14vw; top:-26vw;
+    background:radial-gradient(circle, rgba(10,186,181,.26) 0%, rgba(10,186,181,.09) 44%, transparent 68%);
+    animation:aur1 23s ease-in-out infinite;
+  }
+  .aurora i:nth-child(2){
+    width:58vw; height:58vw; right:-12vw; top:4vh;
+    background:radial-gradient(circle, rgba(129,216,208,.30) 0%, rgba(129,216,208,.08) 46%, transparent 70%);
+    animation:aur2 29s ease-in-out infinite;
+  }
+  .aurora i:nth-child(3){
+    width:66vw; height:66vw; left:18vw; bottom:-30vw;
+    background:radial-gradient(circle, rgba(10,186,181,.16) 0%, transparent 66%);
+    animation:aur3 34s ease-in-out infinite;
+  }
+  @keyframes aur1{
+    0%,100%{transform:translate3d(0,0,0) scale(1)}
+    50%{transform:translate3d(5vw,4vh,0) scale(1.13)}
+  }
+  @keyframes aur2{
+    0%,100%{transform:translate3d(0,0,0) scale(1.06)}
+    50%{transform:translate3d(-6vw,5vh,0) scale(.94)}
+  }
+  @keyframes aur3{
+    0%,100%{transform:translate3d(0,0,0) scale(.96)}
+    50%{transform:translate3d(4vw,-5vh,0) scale(1.1)}
+  }
+  :root[data-theme="dark"] .aurora i:nth-child(1){opacity:.85}
+  :root[data-theme="dark"] .aurora i:nth-child(2){opacity:.7}
+
+  /* 极细噪点：珠光和"数码平涂白"的差别就在这里。
+     人眼对大面积平涂会读出"屏幕"，2.6% 的颗粒就读成"纸"。静态，零成本。 */
+  #atmos::before{
+    content:""; position:absolute; inset:0; opacity:.026; mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>");
+  }
+
+  /* 水波带：贴在底部，从屏幕边缘往上漫。
+     之前放在 42% 高度、透明度 .22 —— 结果是"屏幕中间一条看不见的东西"，
+     既不像水面也不像背景。水面应该在**底部**：人看界面时视线落在这里，
+     卡片压在波峰上，"浮"这件事才成立。
+     上下都要蒙掉 —— 只模糊不蒙的话，波带的两条直边会露出来，
+     看上去像贴在背景上的一条半透明胶带，而不是水面。
+     svg 宽度是容器的两倍，位移 25% 正好是一个周期，循环接缝看不出来。 */
+  .atm-waves{
+    position:absolute; left:0; right:0; bottom:-2%; height:46%;
+    filter:blur(6px); opacity:.9;
+    -webkit-mask-image:linear-gradient(180deg, transparent 0%, transparent 22%, #000 64%, #000 100%);
+    mask-image:linear-gradient(180deg, transparent 0%, transparent 22%, #000 64%, #000 100%);
+  }
+  /* 暗色下水波要压下去。同一组 #0ABAB5 的透明度，在浅底上是"水面反光"，
+     在近黑底上就是一条发光的绿带子 —— 明度差方向反了，参数不能共用。 */
+  :root[data-theme="dark"] .atm-waves{opacity:.30; filter:blur(9px)}
+  .atm-waves svg{position:absolute; top:0; left:0; width:200%; height:100%; display:block}
+  .atm-waves .wv-a{animation:drift 6s linear infinite}
+  .atm-waves .wv-b{animation:drift 6s linear infinite; animation-delay:-3s; opacity:.6}
+  @keyframes drift{from{transform:translate3d(0,0,0)} to{transform:translate3d(-25%,0,0)}}
+
+  /* 整体呼吸：4.5 秒一轮，低幅度。用 opacity 而不是改渐变颜色 ——
+     改颜色会每帧重绘整块背景。 */
+  .atm-breathe{
+    position:absolute; inset:0; will-change:opacity;
+    background:linear-gradient(178deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 52%);
+    animation:breathe 4.5s ease-in-out infinite;
+  }
+  :root[data-theme="dark"] .atm-breathe{
+    background:linear-gradient(178deg, rgba(129,216,208,.07) 0%, rgba(129,216,208,0) 52%);
+  }
+  @keyframes breathe{0%,100%{opacity:.35} 50%{opacity:1}}
+
+  /* ============================ 悬浮球 ============================
+     48px，右侧居中。它是主入口，也是唯一常驻的状态显示。
+
+     六态用四个变量表达：颜色 --c、周期 --dur、幅度 --amp、方向 --dir。
+     波纹就是把这三者喂给同一条 @keyframes —— 不需要六套动画。
+     ============================================================ */
+  #ball{
+    /* 位置由 JS 用 left/top 写（可拖动、可记忆），没写过就按窗口算默认值 */
+    position:fixed; left:var(--bx, auto); top:var(--by, 50%);
+    width:var(--ball); height:var(--ball); z-index:60; border-radius:50%;
+    -webkit-tap-highlight-color:transparent;
+    cursor:grab; touch-action:none;
+    transition:transform .28s cubic-bezier(.18,1.06,.3,1), opacity .2s ease;
+    --c:#8B9490; --dur:10s; --amp:2px; --dir:normal; --core:1;
+    /* 窗口里不摆球。球是"窗口关掉之后"出现在桌面上的东西，那是另一个进程
+       （jarvis/desktop/ball.py）。窗口开着还摆一颗，入口和内容就重复了，
+       而且整块界面看起来只剩一个小东西。 */
+    display:none;
+  }
+  #ball.dragging{cursor:grabbing; transition:none}
+  #ball:active{transform:scale(.94)}
+  /* 六态。数值直接来自定稿表：休眠 2px/0.1Hz、聆听 4px/0.25Hz、
+     对话 8px/0.6Hz、思考 6px/0.4Hz、确认 10px/0.8Hz、降级 3px/0.2Hz。
+     0.1Hz = 10s 一轮，0.8Hz = 1.25s 一轮。 */
+  #ball[data-state="idle"]    {--c:var(--l0);  --dur:10s;    --amp:2px;  --core:.78}
+  #ball[data-state="listen"]  {--c:var(--tif); --dur:4s;     --amp:4px}
+  #ball[data-state="talk"]    {--c:#0FB9A0;    --dur:1.667s; --amp:8px}
+  #ball[data-state="think"]   {--c:var(--tif-d); --dur:2.5s; --amp:6px; --dir:reverse}
+  #ball[data-state="confirm"] {--c:var(--l2);  --dur:1.25s;  --amp:10px}
+  #ball[data-theme-l3="1"]    {--c:var(--l3)}
+  #ball[data-state="degraded"]{--c:var(--deg); --dur:5s;     --amp:3px}
+
+  .b-ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:1.4px solid var(--c); opacity:0;
+    animation:ripple var(--dur) cubic-bezier(.22,.62,.35,1) infinite;
+    animation-direction:var(--dir);
+    /* 三圈错开 1/3 周期。用负延迟，页面一加载就已经在节拍上，
+       不用等第一个周期走完才看得出是"连续的水波"。 */
+    animation-delay:calc(var(--dur) / -3 * var(--i));
+    will-change:transform,opacity;
+  }
+  @keyframes ripple{
+    0%  {transform:scale(1); opacity:.5}
+    70% {opacity:.05}
+    100%{transform:scale(calc(1 + var(--amp) * 2 / 52)); opacity:0}
+  }
+
+  .b-core{
+    position:absolute; inset:0; border-radius:50%; display:grid; place-items:center;
+    background:
+      radial-gradient(120% 120% at 32% 26%, #FFFFFF 0%, var(--tif-l) 38%, var(--tif) 76%, var(--tif-d) 100%);
+    box-shadow:0 6px 20px -7px rgba(10,110,106,.55), inset 0 1px 2px rgba(255,255,255,.85);
+    opacity:var(--core); transition:opacity .3s ease, box-shadow .3s ease;
+    color:#FFFFFF;
+    animation:coreBreath 5.2s ease-in-out infinite;
+  }
+  /* 球面高光。极慢地漂一点点 —— 完全不动的水珠看着像贴图。 */
+  .b-core::after{
+    content:""; position:absolute; left:16%; top:11%; width:46%; height:36%;
+    border-radius:50%; pointer-events:none;
+    background:radial-gradient(circle, rgba(255,255,255,.92) 0%, rgba(255,255,255,0) 68%);
+    animation:specular 6.8s ease-in-out infinite;
+  }
+  @keyframes coreBreath{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+  @keyframes specular{
+    0%,100%{transform:translate3d(0,0,0) scale(1); opacity:.85}
+    50%{transform:translate3d(6%,7%,0) scale(1.08); opacity:1}
+  }
+  /* 休眠时球体退成灰、60% 透明 —— "在，但没在做事" */
+  #ball[data-state="idle"] .b-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFFFFF 0%, #BFC7C3 38%, #98A29E 76%, #78827E 100%);
+    box-shadow:0 5px 16px -7px rgba(52,62,58,.55), inset 0 1px 2px rgba(255,255,255,.85);
+    color:#5E6864;
+  }
+  #ball[data-state="degraded"] .b-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFF9E8 0%, #E8C86A 42%, var(--deg) 80%, #A87E14 100%);
+    color:#5A4206;
+  }
+  #ball[data-state="confirm"] .b-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFF4E8 0%, #EFA85F 40%, var(--l2) 80%, #A55F20 100%);
+    color:#5C3208;
+  }
+  #ball[data-theme-l3="1"] .b-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFEDED 0%, #E87A7C 40%, var(--l3) 80%, #8E2225 100%);
+    color:#5A1416;
+  }
+  .b-core svg{width:20px; height:20px; opacity:.92}
+
+  /* 待确认：一圈细橙环，不弹窗。点开才看到内容。 */
+  #ball[data-pending="1"]::after{
+    content:""; position:absolute; inset:-6px; border-radius:50%;
+    border:1.5px solid var(--l2); pointer-events:none;
+    animation:badge 2.6s ease-in-out infinite;
+  }
+  #ball[data-pending="1"][data-theme-l3="1"]::after{border-color:var(--l3)}
+  @keyframes badge{0%,100%{opacity:.35; transform:scale(.97)} 50%{opacity:.95; transform:scale(1.02)}}
+
+  /* 悬停提示：说明隐私边界。背景聆听时这是唯一能说明"它在听什么"的地方。 */
+  .b-tip{
+    position:absolute; right:calc(100% + 12px); top:50%; transform:translateY(-50%) translateX(6px);
+    white-space:nowrap; font-size:11.5px; line-height:1.5; padding:7px 11px; border-radius:9px;
+    background:var(--surface-2); color:var(--text-2); border:1px solid var(--line-2);
+    box-shadow:var(--shadow); opacity:0; pointer-events:none; transition:.18s ease;
+  }
+  .b-tip b{font-weight:500; color:var(--text)}
+  .b-tip span{display:block; color:var(--faint); font-size:10.5px; margin-top:1px}
+  #ball:hover .b-tip, #ball:focus-visible .b-tip{opacity:1; transform:translateY(-50%) translateX(0)}
+  #ball:focus-visible{outline:2px solid var(--tif); outline-offset:4px}
+
+  /* ============================ 主界面 ============================
+     一整块水面，东西浮在上面。
+
+     没有侧边栏。侧边栏是"后台管理系统"的形状 —— 左边一条竖着的目录，
+     右边一块内容。私人管家不长这样。五个区在顶部平级排开，谁也不是
+     谁的上级；窗口本身没有边框，顶栏只是一层毛玻璃，内容直接落在水波上。
+     ============================================================ */
+  #panel{
+    position:fixed; inset:0; display:flex; flex-direction:column;
+    opacity:0; pointer-events:none; z-index:50;
+    /* 展开的原点：窗口自己已经做过"从球长出来"的动画（见 placePanel
+       的注释），所以这里只需要一个短的放大，让内容"落定"。
+       再叠一层位移动画会和窗口动画打架 —— 两层同时跑，看起来是抖的。 */
+    transform-origin: 50% 50%;
+  }
+  body.panel-open #panel{
+    opacity:1; pointer-events:auto;
+    animation:panelIn .34s cubic-bezier(.22,1.24,.36,1) both;
+  }
+  @keyframes panelIn{
+    from{opacity:0; transform:scale(.90)}
+    to{opacity:1; transform:none}
+  }
+  /* 收起：**没有对称的反向动画**。关掉就是关掉 ——
+     反向播一遍会让"关"多花 340ms，而用户点关闭就是想它立刻消失。 */
+  /* 进场：顶栏从上落下，内容从下浮起，错开 70ms ——
+     同时出现是"一起亮了"，错开才是"依次就位"。 */
+  body.panel-open .topbar{animation:tbIn .7s cubic-bezier(.22,1.32,.36,1) both}
+  body.panel-open .main{animation:mainIn .8s cubic-bezier(.22,1.32,.36,1) .07s both}
+  @keyframes tbIn{from{opacity:0; transform:translate3d(0,-16px,0)} to{opacity:1; transform:none}}
+  @keyframes mainIn{from{opacity:0; transform:translate3d(0,18px,0) scale(.994)} to{opacity:1; transform:none}}
+
+  /* ---------------- 顶栏 ----------------
+     64px 毛玻璃，没有底边线。玻璃和水波自己会咬合；
+     再压一条 1px 灰线，它就从"浮着的一层"变成"钉死的一块板"。
+     那道白高光是玻璃的边缘，不是边框。 */
+  .topbar{
+    flex:none; height:64px; display:flex; align-items:center; gap:20px;
+    padding:0 24px; position:relative; z-index:20;
+    background:linear-gradient(180deg, rgba(255,255,255,.50), rgba(255,255,255,.18));
+    -webkit-backdrop-filter:blur(18px) saturate(160%);
+    backdrop-filter:blur(18px) saturate(160%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.62), 0 14px 36px -28px rgba(0,70,66,.60);
+  }
+  :root[data-theme="dark"] .topbar{
+    background:linear-gradient(180deg, rgba(30,44,42,.62), rgba(18,28,27,.28));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.08), 0 14px 36px -26px rgba(0,0,0,.85);
+  }
+  .tb-brand{display:flex; align-items:center; gap:9px; flex:none}
+  .tb-logo{
+    width:29px; height:29px; border-radius:9px; flex:none; display:grid; place-items:center;
+    background:var(--tif-grad); color:#FFFFFF;
+    box-shadow:0 8px 20px -9px rgba(0,112,108,.75), inset 0 1px 0 rgba(255,255,255,.42);
+    animation:logoBreath 5.6s ease-in-out infinite;
+  }
+  @keyframes logoBreath{0%,100%{transform:scale(1)} 50%{transform:scale(1.055)}}
+  .tb-logo svg{width:15px; height:15px}
+  .tb-brand b{font-size:12px; letter-spacing:.2em; font-weight:500; color:var(--text-2)}
+
+  /* ---------------- 五个区 ----------------
+     平级。指示器仍是一个滑过去的胶囊，但不再是实心主色块 ——
+     实心块是"当前选中项"的仪表盘语汇。这里用一块更亮的玻璃，
+     抬起来一点点，就够了。 */
+  .tb-nav{display:flex; align-items:stretch; gap:2px; position:relative; height:100%}
+  .tb-pill{
+    position:absolute; left:0; top:12px; bottom:12px; width:0; border-radius:12px;
+    background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(233,246,244,.68));
+    box-shadow:0 10px 22px -14px rgba(0,80,77,.55), inset 0 1px 0 rgba(255,255,255,.95);
+    transition:transform .46s cubic-bezier(.22,1.36,.36,1), width .46s cubic-bezier(.22,1.36,.36,1);
+    pointer-events:none; will-change:transform, width;
+  }
+  /* 影子胶囊：同一位置，走得慢一点、糊一点。
+     两块错开 0.2s 的位移叠在一起，眼睛看到的是"拖尾"而不是"跳过去"。
+     液体感的秘密不是更快的动画，是同一件事有两个速度。 */
+  .tb-pill.ghost{
+    background:rgba(0,168,162,.28); opacity:.5; filter:blur(9px); box-shadow:none;
+    transition:transform .72s cubic-bezier(.18,1.12,.3,1), width .72s cubic-bezier(.18,1.12,.3,1);
+  }
+  :root[data-theme="dark"] .tb-pill{
+    background:linear-gradient(180deg, rgba(255,255,255,.13), rgba(255,255,255,.04));
+    box-shadow:0 10px 22px -14px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.10);
+  }
+  .tb-nav button{
+    position:relative; height:100%; display:flex; align-items:center; gap:7px;
+    padding:0 14px; border-radius:12px; font-size:13px; font-weight:300;
+    letter-spacing:.02em; color:var(--muted);
+    transition:color .22s ease, transform .14s ease;
+  }
+  .tb-nav button svg{width:17px; height:17px; flex:none; transition:transform .32s cubic-bezier(.22,1.4,.36,1)}
+  .tb-nav button:hover{color:var(--text)}
+  .tb-nav button:active{transform:scale(.97)}
+  .tb-nav button.on{color:var(--tif-d); font-weight:500}
+  .tb-nav button.on svg{transform:scale(1.08)}
+
+  .tb-right{margin-left:auto; display:flex; align-items:center; gap:6px; flex:none}
+  .tb-status{
+    display:flex; align-items:center; gap:7px; padding:6px 13px; border-radius:999px;
+    background:rgba(255,255,255,.40); font-size:11px; font-weight:300; color:var(--text-2);
+    -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); max-width:200px;
+  }
+  :root[data-theme="dark"] .tb-status{background:rgba(255,255,255,.07)}
+  .tb-status .dot{width:6px; height:6px; border-radius:50%; background:var(--ok); flex:none; transition:.2s}
+  .tb-status .dot[data-tone="busy"]{background:var(--tif); animation:pulse 1.1s ease-in-out infinite}
+  .tb-status .dot[data-tone="warn"]{background:var(--l2)}
+  .tb-status .dot[data-tone="bad"]{background:var(--l3)}
+  .tb-status .dot[data-tone="deg"]{background:var(--deg)}
+  .tb-status span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+
+  .warn-chip{
+    font-size:10px; font-weight:300; padding:4px 10px; border-radius:999px;
+    letter-spacing:.02em; text-align:center;
+    color:var(--l2); background:var(--l2-bg); border:1px solid var(--l2-line);
+  }
+  .warn-chip[hidden]{display:none}
+  /* 降级用红，门禁用橙。两者同时挂着时，红色那个才是"现在真的不能干活"。 */
+  .warn-chip.bad{color:var(--l3); background:var(--l3-bg); border-color:var(--l3-line)}
+  .warn-chip.bad{animation:degPulse 2.4s ease-in-out infinite}
+  @keyframes degPulse{0%,100%{opacity:1} 50%{opacity:.62}}
+
+  /* ---------------- 任务条（CA-15 预留） ----------------
+     编排器要到 C 阶段才有，所以这块现在**永远是隐藏的**。
+     提前写它的理由：任务卡片的三种"卡住了"的状态（复核中 / 改版中 / 中断）
+     必须有一个既定的说法。等编排器上线再临时想文案，用户看到的就是
+     "reviewing" 这种内部词。
+     刻意不做的事：不在顶栏挂"后台还有 N 个任务"的计数。计数会让人以为
+     自己该去管它，而这些任务是自己在跑的 —— 只有需要人决定的才浮上来。 */
+  .taskstrip{
+    display:flex; gap:8px; padding:0 0 10px; overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .taskstrip[hidden]{display:none}
+  .taskstrip::-webkit-scrollbar{display:none}
+  .taskcard{
+    flex:0 0 auto; max-width:260px; display:flex; align-items:center; gap:8px;
+    padding:8px 12px; border-radius:12px; font-size:11.5px; font-weight:300;
+    color:var(--text-2); background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+    box-shadow:0 8px 32px rgba(0,0,0,.05); cursor:pointer;
+  }
+  .taskcard:hover{background:rgba(255,255,255,.62)}
+  .taskcard .tk{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  /* 四种态用色阶区分，而不是四种颜色：
+       执行中   实心青底 —— 它正在动
+       排队/复核/改版  描边青字 —— 在推进，但还没轮到结果
+       中断/失败      红 —— 需要人看一眼
+       其余（已采纳/已放弃/已归档） 灰 —— 历史
+     全部用现有色板变量（--tif-d / --l3 / --faint），不新造颜色 ——
+     新造的颜色在深色主题下必然要再调一遍，而调的那次总会漏。 */
+  .tstate{
+    flex:0 0 auto; font-size:10px; padding:2px 8px; border-radius:999px;
+    border:1px solid transparent; letter-spacing:.02em; white-space:nowrap;
+  }
+  .tstate.run{color:var(--tif-d); background:var(--surface-3); border-color:var(--line-2)}
+  .tstate.wait{color:var(--tif-d); background:transparent; border-color:var(--line-2)}
+  .tstate.bad{color:var(--l3); background:var(--l3-bg); border-color:var(--l3-line)}
+  .tstate.gray{color:var(--faint); background:transparent; border-color:var(--line)}
+
+  /* ---------------- 内容区 ----------------
+     一块透明的容器。内容不装在"面板"里 —— 面板是有边的，
+     水是没有边的。 */
+  .main{
+    flex:1; min-width:0; min-height:0; display:flex; flex-direction:column;
+    position:relative; overflow:hidden;
+  }
+  .m-head{
+    flex:none; display:flex; align-items:center; gap:11px;
+    padding:20px 30px 4px; position:relative; z-index:2;
+  }
+  .m-title{font-size:19px; font-weight:500; letter-spacing:.005em; color:var(--text)}
+  .m-sub{font-size:11.5px; font-weight:300; color:var(--faint); padding-top:5px}
+
+  .ic{
+    width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:50%;
+    color:var(--muted); transition:.16s; border:1px solid transparent;
+  }
+  .ic:hover{background:rgba(255,255,255,.55); color:var(--text)}
+  :root[data-theme="dark"] .ic:hover{background:rgba(255,255,255,.09)}
+  .ic svg{width:15px; height:15px}
+  .ic.text{width:auto; padding:0 10px; border-radius:999px; font-size:11.5px; font-weight:300}
+
+  /* ---------------- 常驻球 ----------------
+     窗口里也要有它。它不是入口（入口就是整块窗口），是"我在"这件事
+     的持续可见性 —— 一个私人管家不该在你不说话的时候彻底消失。
+     位置在右边，避开了 760px 的正文栏，永远不会压住内容。
+     波纹的幅度和频率就是状态本身，和桌面上那颗球用同一套语言。 */
+  .presence{
+    position:fixed; right:20px; top:50%; transform:translateY(-50%);
+    width:46px; height:46px; z-index:40; border-radius:50%;
+    display:grid; place-items:center; cursor:pointer;
+    --c:var(--tif); --dur:4.2s; --amp:6px;
+    transition:transform .3s cubic-bezier(.18,1.06,.3,1), opacity .3s ease;
+  }
+  .presence:hover{transform:translateY(-50%) scale(1.06)}
+  .presence:active{transform:translateY(-50%) scale(.95)}
+  .presence:focus-visible{outline:2px solid var(--tif); outline-offset:6px}
+  .p-ring{
+    position:absolute; inset:0; border-radius:50%;
+    border:1.2px solid var(--c); opacity:0;
+    animation:ripple var(--dur) cubic-bezier(.22,.62,.35,1) infinite;
+    animation-delay:calc(var(--dur) / -2 * var(--i));
+    will-change:transform, opacity;
+  }
+  .p-core{
+    position:absolute; inset:5px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(120% 120% at 32% 26%, #FFFFFF 0%, var(--tif-l) 40%, var(--tif) 78%, var(--tif-d) 100%);
+    box-shadow:0 10px 26px -10px rgba(0,112,108,.85), inset 0 1px 2px rgba(255,255,255,.9);
+    color:#FFFFFF;
+    animation:coreBreath 5.2s ease-in-out infinite;
+  }
+  .p-core svg{width:16px; height:16px; opacity:.92}
+  /* 四种语气，颜色只换 --c 和球体渐变，动画不动 —— 状态变了不该让它"抖一下" */
+  .presence[data-tone="busy"]{--c:var(--tif); --dur:2.4s}
+  .presence[data-tone="warn"]{--c:var(--l2); --dur:1.8s}
+  .presence[data-tone="bad"]{--c:var(--l3); --dur:1.4s}
+  .presence[data-tone="deg"]{--c:var(--deg); --dur:3.2s}
+  .presence[data-tone="warn"] .p-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFF4E8 0%, #EFA85F 40%, var(--l2) 80%, #A55F20 100%);
+    color:#5C3208;
+  }
+  .presence[data-tone="bad"] .p-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFEDED 0%, #E87A7C 40%, var(--l3) 80%, #8E2225 100%);
+    color:#5A1416;
+  }
+  .presence[data-tone="deg"] .p-core{
+    background:radial-gradient(120% 120% at 32% 26%, #FFF9E8 0%, #E8C86A 42%, var(--deg) 80%, #A87E14 100%);
+    color:#5A4206;
+  }
+  /* 闲置不换成灰色 —— 换色会让"它还在"这件事变成"它不在了"。
+     闲置靠最慢的波纹表达，颜色始终是它自己的颜色。 */
+  .presence[data-tone=""] .p-core{
+    box-shadow:0 10px 30px -8px rgba(0,112,108,.75), 0 0 24px rgba(0,186,181,.35),
+               inset 0 1px 2px rgba(255,255,255,.9);
+  }
+  .presence .b-tip{right:auto; left:calc(100% + 12px); transform:translateY(-50%) translateX(-6px)}
+  .presence:hover .b-tip, .presence:focus-visible .b-tip{opacity:1; transform:translateY(-50%) translateX(0)}
+  body:not(.panel-open) .presence{opacity:0; pointer-events:none}
+
+  .views{flex:1; min-height:0; position:relative}
+  .view{
+    position:absolute; inset:0; display:flex; flex-direction:column;
+  }
+  .view[hidden]{display:none}
+  /* 切换方向：往后的区从右边进，往前的从左边进。方向感是"灵动"的一半 ——
+     所有方向都从下往上，看三次就腻了。 */
+  .view.in{animation:viewIn .44s cubic-bezier(.22,1.3,.36,1) both}
+  @keyframes viewIn{
+    from{opacity:0; transform:translate3d(calc(var(--dir,1) * 22px),0,0) scale(.995)}
+    to{opacity:1; transform:none}
+  }
+  /* 正文限宽 760。窗口 1080 时内容区还有 1000 多 —— 一行排到 900px 宽，
+     眼睛从行尾回行首会串行。这是排版里最老的一条规矩，和屏幕多大无关。 */
+  .view-scroll{
+    flex:1; min-height:0; overflow-y:auto;
+    padding:8px max(30px, calc((100% - 760px) / 2)) 30px;
+  }
+  .view-foot{
+    flex:none; padding:14px max(30px, calc((100% - 760px) / 2)) 16px;
+  }
+
+  .p-body{flex:1; min-height:0; display:flex; flex-direction:column; position:relative}
+  #messages{
+    flex:1; overflow-y:auto; scroll-behavior:smooth;
+    padding:20px max(24px, calc((100% - 760px) / 2)) 8px;
+    display:flex; flex-direction:column;
+    /* 顶部渐隐：滚到一半时，第一条卡片正好被顶栏"切一刀"。
+       硬切看起来像渲染坏了，淡出才是"还有更多，往上滚"。 */
+    -webkit-mask-image:linear-gradient(180deg, transparent 0, #000 18px);
+    mask-image:linear-gradient(180deg, transparent 0, #000 18px);
+  }
+
+  /* ---- 消息 ---- */
+  .msg{width:100%; margin:0 auto 13px; animation:msgIn .42s cubic-bezier(.18,1.03,.3,1)}
+  @keyframes msgIn{
+    from{opacity:0; transform:translate3d(0,9px,0) scale(.988)}
+    to{opacity:1; transform:none}
+  }
+  .msg.user{display:flex; justify-content:flex-end}
+  /* 你说的话从右边来，它说的话从左边来 —— 气泡本来就分列左右，
+     进场方向跟着位置走，眼睛不用重新判断"这条是谁的"。 */
+  .msg.user{animation-name:msgInR}
+  .msg.bot{animation-name:msgInL}
+  @keyframes msgInR{
+    from{opacity:0; transform:translate3d(16px,6px,0) scale(.99)}
+    to{opacity:1; transform:none}
+  }
+  @keyframes msgInL{
+    from{opacity:0; transform:translate3d(-16px,6px,0) scale(.99)}
+    to{opacity:1; transform:none}
+  }
+  /* 毛玻璃是这里唯一的材质。没有纯白底、没有灰描边 ——
+     一块白底加一条 1px 灰线，读起来就是"网页表单"。
+     半透明 + 模糊 + 一层极淡的投影，读起来才是"浮在水上的一片玻璃"。 */
+  .bubble{
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border:0; border-radius:18px 18px 6px 18px;
+    padding:10px 15px; max-width:80%; white-space:pre-wrap; word-break:break-word;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.7);
+    font-weight:300; line-height:1.6;
+  }
+  :root[data-theme="dark"] .bubble{
+    background:var(--glass-2);
+    box-shadow:0 8px 32px rgba(0,0,0,.35), var(--glass-hi);
+  }
+  .who{font-size:9.5px; letter-spacing:.16em; color:var(--faint); margin-bottom:6px; font-weight:300}
+  /* 它说的话也装在一片玻璃里。纯文字直接躺在背景上，
+     和旁边的执行卡片是两种材质 —— 同一个说话人，两种介质，读起来会分裂。 */
+  .bot-text{
+    white-space:pre-wrap; word-break:break-word; font-size:13.5px; font-weight:300; line-height:1.65;
+    display:inline-block; max-width:86%;
+    background:rgba(255,255,255,.48);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border-radius:18px 18px 18px 6px;
+    padding:11px 16px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  :root[data-theme="dark"] .bot-text{
+    background:var(--glass);
+    box-shadow:0 8px 32px rgba(0,0,0,.32), var(--glass-hi);
+  }
+  /* 执行卡片和报告卡片自己就是玻璃，外面再包一层就成了"玻璃里的玻璃" ——
+     两层半透明叠在一起，边界会糊成一片，看起来像渲染错了。
+     所以只要里面有块级卡片，外层就退回透明。 */
+  .bot-text:has(.card), .bot-text:has(.rep){
+    background:none; -webkit-backdrop-filter:none; backdrop-filter:none;
+    padding:0; box-shadow:none; max-width:100%; display:block;
+  }
+
+  .card{
+    border:0;
+    background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border-radius:16px; padding:13px 15px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.65);
+    white-space:normal; font-weight:300;
+    transition:transform .24s cubic-bezier(.22,1.2,.36,1), background .24s ease, box-shadow .24s ease;
+  }
+  :root[data-theme="dark"] .card{
+    background:var(--glass);
+    box-shadow:0 8px 32px rgba(0,0,0,.32), var(--glass-hi);
+  }
+  /* 卡片抬起来 1px。桌面上鼠标是唯一的"触觉"，没有这点位移，
+     一排卡片看起来像一张贴图。1px 就够，多了会晃。 */
+  .card:hover{
+    transform:translateY(-1px);
+    background:rgba(255,255,255,.60);
+    box-shadow:0 12px 40px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  :root[data-theme="dark"] .card:hover{background:var(--glass-2)}
+  /* 状态不再画在左边那条 3px 色带上 —— 色带是表格的语汇。
+     危险级只留一层极淡的红雾，其余全靠头部的那个小圆点。 */
+  .card.bad{background:rgba(255,235,235,.52)}
+  :root[data-theme="dark"] .card.bad{background:rgba(240,101,111,.08)}
+  .card-head{display:flex; align-items:center; gap:9px; flex-wrap:wrap; margin-bottom:7px}
+  /* 状态 = 一个圆点 + 灰色小字。
+     "已执行 · 已验证" 压在淡绿底上像一枚徽章，徽章是给"成就"用的；
+     一次磁盘查询成功不是成就，是常态。常态就该安静。 */
+  .tag{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:10.5px; font-weight:300; letter-spacing:.03em;
+    padding:0; border-radius:0; background:none; color:var(--muted);
+  }
+  .tag::before{
+    content:""; width:6px; height:6px; border-radius:50%; flex:none;
+    background:var(--dot, var(--muted));
+    box-shadow:0 0 0 3px var(--dot-halo, transparent);
+  }
+  .tag.ok{--dot:var(--ok); --dot-halo:rgba(11,107,82,.12)}
+  .tag.warn{--dot:var(--l2); --dot-halo:rgba(210,128,58,.14)}
+  .tag.bad{--dot:var(--bad); --dot-halo:rgba(163,38,38,.14)}
+  .tag.gray{--dot:var(--l0); --dot-halo:rgba(139,148,144,.14)}
+  .card-head .act{font-family:var(--mono); font-size:11px; color:var(--faint); font-weight:300}
+  .card-head .ms{margin-left:auto; font-size:10.5px; color:var(--faint); font-family:var(--mono); font-weight:300}
+  .kv{display:flex; gap:9px; font-size:12.5px; margin-top:4px; font-weight:300; line-height:1.6}
+  .kv .k{color:var(--faint); flex:none; width:30px}
+  .kv .v{color:var(--text-2); word-break:break-word; min-width:0}
+  .kv .v.dim{color:var(--muted)}
+
+  /* 风险徽标：颜色 + 图标 + 文案，三样缺一不可 */
+  .risk{
+    display:inline-flex; align-items:center; gap:4px; font-size:9.5px; font-weight:400;
+    padding:1px 8px 1px 6px; border-radius:999px; border:1px solid transparent;
+    letter-spacing:.03em;
+  }
+  .risk svg{width:11px; height:11px; flex:none}
+  .risk.l0{color:var(--l0); background:var(--l0-bg); border-color:var(--l0-line)}
+  .risk.l2{color:var(--l2); background:var(--l2-bg); border-color:var(--l2-line)}
+  .risk.l3{color:var(--l3); background:var(--l3-bg); border-color:var(--l3-line)}
+  .risk.deg{color:var(--deg); background:var(--deg-bg); border-color:var(--deg-line)}
+
+  .empty-hint{color:var(--faint); font-size:12.5px; font-weight:300; padding:26px 4px; text-align:center}
+
+  .welcome{padding:16px 2px; text-align:center}
+  .welcome h2{font-size:16px; font-weight:500; margin-bottom:9px; letter-spacing:.01em}
+  .welcome p{font-size:12px; font-weight:300; color:var(--muted); line-height:1.8}
+  .welcome .flow{
+    display:inline-flex; align-items:center; gap:7px; margin-top:15px;
+    font-family:var(--mono); font-size:10px; color:var(--muted);
+    background:rgba(255,255,255,.42); border-radius:999px; padding:5px 13px;
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  }
+  .welcome .flow i{font-style:normal; color:var(--faint)}
+  .w-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:20px; text-align:left}
+  .w-card{
+    border:0; background:rgba(255,255,255,.45); border-radius:16px;
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    padding:12px 14px; text-align:left; transition:.2s; display:block; width:100%;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  .w-card:hover{background:rgba(255,255,255,.66); transform:translateY(-2px);
+    box-shadow:0 16px 44px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8)}
+  .w-card b{display:block; font-size:12.5px; font-weight:500; color:var(--text); margin-bottom:2px}
+  .w-card span{font-size:10.5px; font-weight:300; color:var(--muted); line-height:1.55}
+
+  /* ---- 输入区 ----
+     一整块悬浮的玻璃。之前是白底 + 1px 灰框，像一张贴在底部的表单。
+     现在没有框，只有材质和一层极淡的投影 —— 它"放"在水上。 */
+  .p-composer{flex:none; padding:8px max(30px, calc((100% - 760px) / 2)) 12px}
+  .chips{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:9px}
+  .chip{
+    border:0; background:rgba(255,255,255,.42); color:var(--text-2);
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+    border-radius:999px; padding:5px 12px; font-size:11.5px; font-weight:300;
+    transition:.18s; box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .chip:hover{background:rgba(255,255,255,.72); color:var(--text); transform:translateY(-1px)}
+  :root[data-theme="dark"] .chip{background:rgba(255,255,255,.07); box-shadow:none}
+  :root[data-theme="dark"] .chip:hover{background:rgba(255,255,255,.12)}
+  .box{
+    display:flex; gap:7px; align-items:flex-end;
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border:0; border-radius:20px;
+    padding:7px 7px 7px 16px; transition:.2s;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.75);
+  }
+  :root[data-theme="dark"] .box{
+    background:rgba(255,255,255,.07);
+    box-shadow:0 8px 32px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  /* 聚焦时不画框，画一圈光。框是"输入框"，光是"它在听"。 */
+  .box:focus-within{
+    background:rgba(255,255,255,.68);
+    box-shadow:0 10px 40px rgba(0,0,0,.06), 0 0 0 3px rgba(10,186,181,.16), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  :root[data-theme="dark"] .box:focus-within{background:rgba(255,255,255,.10)}
+  .box textarea{
+    flex:1; border:0; outline:0; resize:none; font-size:13.5px; line-height:1.6;
+    font-weight:300; background:transparent; color:var(--text); max-height:120px; padding:6px 0;
+  }
+  .box textarea::placeholder{color:var(--faint)}
+  .send{
+    border:0; background:var(--tif-grad); color:#FFFFFF; height:34px; padding:0 17px;
+    border-radius:15px; font-size:12.5px; font-weight:400; flex:none; transition:.18s;
+    box-shadow:0 8px 20px -10px rgba(0,112,108,.8), inset 0 1px 0 rgba(255,255,255,.32);
+  }
+
+  /* 麦克风。**按住说话**，所以按下时要立刻有反馈 ——
+     没有反馈的话，用户会以为没按到，然后松手重按，第一句就丢了。 */
+  .mic{
+    border:0; background:transparent; color:var(--muted);
+    width:34px; height:34px; border-radius:12px; display:grid; place-items:center;
+    flex:none; transition:background .16s, color .16s, box-shadow .16s;
+    cursor:pointer; touch-action:none; -webkit-user-select:none; user-select:none;
+  }
+  .mic svg{width:17px; height:17px}
+  .mic:hover:not(:disabled){background:rgba(255,255,255,.6); color:var(--tif-d)}
+  .mic:disabled{opacity:.28; cursor:default}
+  .mic[data-state="listen"]{
+    background:var(--tif-grad); color:#FFF;
+    box-shadow:0 0 0 3px rgba(10,186,181,.16), 0 8px 20px -12px rgba(0,112,108,.9);
+    animation:micPulse 1.4s ease-in-out infinite;
+  }
+  .mic[data-state="think"]{color:var(--tif-d); background:rgba(10,186,181,.12)}
+  .mic[data-state="talk"]{color:var(--ok)}
+  @keyframes micPulse{
+    0%,100%{box-shadow:0 0 0 3px rgba(10,186,181,.16), 0 8px 20px -12px rgba(0,112,108,.9)}
+    50%{box-shadow:0 0 0 7px rgba(10,186,181,.08), 0 8px 22px -10px rgba(0,112,108,.95)}
+  }
+  .mic-hint{font-size:10.5px; font-weight:300; color:var(--faint); padding:4px 2px 0}
+  .mic-hint[hidden]{display:none}
+  :root[data-theme="dark"] .send{color:#04201F}
+  .send:hover:not(:disabled){transform:translateY(-1px); box-shadow:0 12px 26px -12px rgba(0,112,108,.9)}
+  .send:disabled{opacity:.35; cursor:default}
+
+  .p-foot{
+    flex:none; height:30px; display:flex; align-items:center; gap:7px;
+    padding:0 max(30px, calc((100% - 760px) / 2));
+    border-top:0; font-family:var(--mono); font-size:9.5px; font-weight:300;
+    letter-spacing:.04em; color:var(--faint); overflow:hidden; white-space:nowrap;
+    opacity:.85;
+  }
+  .p-foot .dot{width:5px; height:5px; border-radius:50%; background:var(--faint); flex:none; transition:.2s}
+  .p-foot.busy .dot{background:var(--tif); animation:pulse 1.1s ease-in-out infinite}
+  .p-foot.ok .dot{background:var(--ok)}
+  .p-foot.bad .dot{background:var(--bad)}
+  .p-foot .s-txt{overflow:hidden; text-overflow:ellipsis; color:var(--text-2)}
+  .p-foot.busy .s-txt{color:var(--tif-d)}
+  .p-foot .s-r{margin-left:auto; flex:none; padding-left:10px}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+  /* ============================ 确认卡片 ============================
+     L2 橙边 / L3 红边，顶部一条倒计时进度条。
+     它不是屏幕中央的 modal —— 从球上展开，位置就在球旁边，
+     眼睛不需要重新定位"确认框跑到哪去了"。
+     ============================================================ */
+  #confirmCard{
+    flex:none; margin:12px max(30px, calc((100% - 760px) / 2)) 0;
+    border-radius:18px; overflow:hidden;
+    background:rgba(255,255,255,.62);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    box-shadow:0 12px 44px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8);
+    position:relative;
+  }
+  :root[data-theme="dark"] #confirmCard{
+    background:var(--glass-2);
+    box-shadow:0 12px 44px rgba(0,0,0,.4), var(--glass-hi);
+  }
+  #confirmCard[hidden]{display:none}
+  /* 等级不再用整圈描边表达 —— 描边是"错误提示框"的语汇。
+     一条顶部进度条 + 标题旁的风险徽标已经够了。 */
+  #confirmCard[data-level="2"]{box-shadow:0 12px 44px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(210,128,58,.18)}
+  #confirmCard[data-level="3"]{box-shadow:0 12px 44px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 1px rgba(193,58,60,.20)}
+  .cf-bar{height:3px; background:var(--surface-3); position:relative; overflow:hidden}
+  .cf-bar i{
+    position:absolute; inset:0; transform-origin:left center; display:block;
+    background:var(--l2); transition:transform .9s linear;
+  }
+  #confirmCard[data-level="3"] .cf-bar i{background:var(--l3)}
+  .cf-body{padding:11px 13px 12px}
+  .cf-head{display:flex; align-items:center; gap:7px; margin-bottom:6px; flex-wrap:wrap}
+  .cf-sum{font-size:13px; color:var(--text); line-height:1.55; word-break:break-word}
+  .cf-args{
+    font-family:var(--mono); font-size:11px; background:var(--surface-3);
+    border-radius:7px; padding:7px 9px; color:var(--text-2); margin-top:8px;
+    white-space:pre-wrap; word-break:break-all; max-height:104px; overflow:auto;
+  }
+  .cf-time{margin-left:auto; font-family:var(--mono); font-size:10px; color:var(--faint)}
+  /* 多步计划：一行一步，序号 + 动作 + 一句话说明。
+     不复用 .cf-args 是因为那个是等宽 JSON —— 计划要给人读，
+     不是给机器读；一行 JSON 挤成三行没人会看第二步。 */
+  .cf-plan{margin-top:9px; border-top:1px dashed var(--line); padding-top:7px}
+  .cf-pstep{
+    display:grid; grid-template-columns:18px 1fr; gap:2px 7px;
+    padding:5px 0; font-size:12px; align-items:baseline;
+  }
+  .cf-pstep i{
+    font-style:normal; font-family:var(--mono); font-size:10px; color:var(--faint);
+    text-align:right;
+  }
+  .cf-pstep b{font-weight:600; font-size:12px; color:var(--text)}
+  .cf-pstep span{
+    grid-column:2; color:var(--text-2); font-size:11.5px; line-height:1.5;
+    word-break:break-word;
+  }
+  .cf-pstep em{
+    font-style:normal; font-size:10px; color:var(--l3); border:1px solid currentColor;
+    border-radius:4px; padding:0 4px; margin-left:5px; vertical-align:1px;
+  }
+  .cf-btns{display:flex; gap:7px; justify-content:flex-end; margin-top:11px; flex-wrap:wrap}
+
+  /* 按钮：默认是玻璃，主操作是实心蒂芙尼。
+     不再给每个按钮描一圈灰边 —— 一圈灰边会把按钮变成"表单控件"，
+     而玻璃 + 一层内高光才是"可以按的一片东西"。 */
+  .btn{
+    height:32px; padding:0 14px; border-radius:11px; border:0;
+    background:rgba(255,255,255,.52); color:var(--text); font-size:12.5px; font-weight:300;
+    transition:.18s; box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+    display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  }
+  .btn:hover:not(:disabled){background:rgba(255,255,255,.78); transform:translateY(-1px)}
+  :root[data-theme="dark"] .btn{background:rgba(255,255,255,.08); box-shadow:none}
+  :root[data-theme="dark"] .btn:hover:not(:disabled){background:rgba(255,255,255,.14)}
+  .btn:disabled{opacity:.4; cursor:not-allowed}
+  .btn.primary{
+    background:var(--tif-grad); color:#FFFFFF;
+    box-shadow:0 8px 20px -10px rgba(0,112,108,.8), inset 0 1px 0 rgba(255,255,255,.3);
+  }
+  :root[data-theme="dark"] .btn.primary{color:#04201F}
+  .btn.primary:hover:not(:disabled){opacity:.92; background:var(--tif-grad)}
+  .btn.orange{background:var(--l2); color:#FFFFFF}
+  .btn.danger{background:var(--l3); color:#FFFFFF}
+  .btn.ghost{background:transparent; box-shadow:none}
+  .btn.block{width:100%}
+  .btn.sm{height:28px; padding:0 12px; font-size:11.5px; border-radius:999px}
+
+  /* L3 三步：节点用波纹表示 —— 当前那一步的节点向外荡开一圈 */
+  .cf-steps{display:flex; align-items:center; gap:0; margin:11px 0 2px; flex-wrap:wrap}
+  .cf-step{
+    display:flex; align-items:center; gap:4px; font-size:10px; color:var(--faint);
+    padding:2px 0; transition:.2s; flex:none; white-space:nowrap;
+  }
+  .cf-step i{
+    width:16px; height:16px; border-radius:50%; display:grid; place-items:center; flex:none;
+    border:1px solid var(--line-2); font-style:normal; font-size:9px; font-family:var(--mono);
+    position:relative; transition:.2s;
+  }
+  /* 连接线放在两个节点之间，用 margin 让开圆圈 —— 否则它会压住下一个节点 */
+  .cf-step + .cf-step::before{
+    content:""; width:9px; height:1px; background:var(--line-2);
+    margin:0 5px 0 7px; flex:none;
+  }
+  .cf-step.on{color:var(--l3)}
+  .cf-step.on i{border-color:var(--l3); color:var(--l3)}
+  .cf-step.on i::after{
+    content:""; position:absolute; inset:-4px; border-radius:50%; border:1px solid var(--l3);
+    animation:nodeRipple 1.5s ease-out infinite;
+  }
+  .cf-step.done i{background:var(--l3); border-color:var(--l3); color:#FFF}
+  .cf-step.done i::after{display:none}
+  .cf-step.lock{color:var(--l0)}
+  .cf-step.lock i{border-color:var(--l0); color:var(--l0)}
+  @keyframes nodeRipple{
+    0%{transform:scale(.8); opacity:.9} 100%{transform:scale(1.75); opacity:0}
+  }
+  .cf-pane{display:none; margin-top:9px}
+  .cf-pane.on{display:block}
+  .cf-field{
+    display:flex; gap:7px; margin-top:8px;
+  }
+  .cf-field input{
+    flex:1; min-width:0; height:34px; border-radius:8px; border:1px solid var(--line-2);
+    background:var(--surface); color:var(--text); padding:0 11px; font-size:13px; outline:0;
+  }
+  .cf-field input:focus{border-color:var(--l3); box-shadow:0 0 0 3px rgba(193,58,60,.12)}
+  .cf-err{font-size:11.5px; color:var(--l3); margin-top:7px; line-height:1.6}
+  .cf-err[hidden]{display:none}
+  .cf-note{font-size:11px; color:var(--faint); line-height:1.65; margin-top:7px}
+
+  /* ============================ 通知卡片 ============================
+     从右上角滑进来。原来是"从球上方浮出"，球没了，位置也就没了依据。
+     资源紧张时静默入列 —— 不浮出，只让角标加一。
+     ============================================================ */
+  #notifs{
+    position:fixed; right:26px; top:80px; width:302px; z-index:58;
+    display:flex; flex-direction:column; gap:8px; pointer-events:none;
+  }
+  .notif{
+    pointer-events:auto;
+    background:rgba(255,255,255,.66);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border:0; border-radius:16px; padding:12px 14px;
+    box-shadow:0 16px 44px -18px rgba(0,50,48,.35), inset 0 1px 0 rgba(255,255,255,.8);
+    font-size:12px; font-weight:300; color:var(--text-2); line-height:1.6;
+    animation:notifIn .28s cubic-bezier(.2,.86,.24,1);
+    display:flex; gap:9px; align-items:flex-start;
+  }
+  :root[data-theme="dark"] .notif{
+    background:rgba(30,42,40,.78);
+    box-shadow:0 16px 44px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.07);
+  }
+  .notif.out{animation:notifOut .22s ease forwards}
+  .notif b{font-weight:500; color:var(--text)}
+  .notif .n-ic{flex:none; margin-top:1px}
+  @keyframes notifIn{from{opacity:0; transform:translateY(10px) scale(.94)} to{opacity:1; transform:none}}
+  @keyframes notifOut{to{opacity:0; transform:translateY(6px) scale(.96)}}
+
+  /* ============================ 记录 / 记忆 / 安全 / 设置 ============================ */
+  /* ---------------- 记录：时间轴 ----------------
+     不是表格。表格"左中右三栏对齐"是查询系统的形状 ——
+     它的潜台词是"这些是可以排序、筛选、导出的数据行"。
+     但一个人回头看"它今天做了什么"，想读的是一段时间的流动：
+     一条竖线往下走，每件事一张卡片，时间贴着事件本身。
+     三栏对齐会把时间戳推到最右边，眼睛要在同一行里横跨整个屏幕 ——
+     那是列表页的读法，不是时间线的读法。 */
+  .feed{display:flex; flex-direction:column; position:relative; padding:6px 0 4px 4px}
+  /* 那条竖线：上端实、下端淡。不是装饰，是"时间在往下走"。 */
+  .feed::before{
+    content:""; position:absolute; left:9px; top:12px; bottom:14px; width:1.5px;
+    background:linear-gradient(180deg, rgba(0,168,162,.62), rgba(0,168,162,.18) 76%, rgba(0,168,162,0));
+    border-radius:2px; pointer-events:none;
+  }
+  .tl{position:relative; padding-left:30px; margin-bottom:10px}
+  .tl:last-child{margin-bottom:0}
+  .tl-dot{
+    position:absolute; left:4px; top:17px; width:11px; height:11px; border-radius:50%;
+    background:var(--faint); z-index:1;
+    box-shadow:0 0 0 3px rgba(233,248,245,.95), 0 0 0 5.5px var(--halo, transparent);
+    transition:.2s;
+  }
+  :root[data-theme="dark"] .tl-dot{box-shadow:0 0 0 3px rgba(10,20,19,.95), 0 0 0 5.5px var(--halo, transparent)}
+  .tl-dot.ok{background:var(--ok); --halo:rgba(11,107,82,.10)}
+  .tl-dot.bad{background:var(--bad); --halo:rgba(163,38,38,.12)}
+  .tl-dot.warn{background:var(--l2); --halo:rgba(210,128,58,.12)}
+  .tl-dot.info{background:var(--tif); --halo:rgba(0,168,162,.12)}
+
+  .tl-card{
+    background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border-radius:16px; padding:12px 15px 13px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .22s cubic-bezier(.22,1.2,.36,1), background .22s ease, box-shadow .22s ease;
+  }
+  :root[data-theme="dark"] .tl-card{
+    background:var(--glass);
+    box-shadow:0 8px 32px rgba(0,0,0,.32), var(--glass-hi);
+  }
+  .tl[data-call]:not([data-call=""]){cursor:pointer}
+  .tl[data-call]:not([data-call=""]):hover .tl-card{
+    transform:translateY(-1px); background:rgba(255,255,255,.62);
+    box-shadow:0 14px 42px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  .tl-top{display:flex; align-items:center; gap:7px; flex-wrap:wrap}
+  .tl-act{font-family:var(--mono); font-size:12px; font-weight:400; color:var(--text); letter-spacing:.01em}
+  .tl-time{font-size:9.5px; font-family:var(--mono); color:var(--faint); margin-top:3px; letter-spacing:.05em}
+  .tl-detail{font-size:11.5px; font-weight:300; color:var(--muted); margin-top:7px; line-height:1.6; word-break:break-word}
+
+  /* 生效档位的小徽标。和 riskBadge 分开：那个说"这动作本来多危险"，
+     这个说"这一次按哪一档放行" —— 配置抬档之后两者会不一样。 */
+  .lv{
+    font-size:9px; font-weight:400; padding:1px 7px; border-radius:999px;
+    letter-spacing:.04em; flex:none;
+  }
+  .lv.l0{color:var(--muted); background:var(--l0-bg)}
+  .lv.l1{color:var(--tif-d); background:var(--surface-3)}
+  .lv.l2{color:var(--l2); background:var(--l2-bg)}
+  .lv.l3{color:var(--l3); background:var(--l3-bg)}
+
+  /* 链路展开：同一次调用的所有记录。左边一条竖线，读起来是"一条时间线"。 */
+  .chain{
+    margin:-4px 0 12px 30px; padding:7px 0 7px 13px;
+    border-left:1.5px solid rgba(0,168,162,.22); font-size:11px; font-weight:300;
+  }
+  .chain .chd{font-family:var(--mono); font-size:9.5px; color:var(--faint); margin-bottom:4px}
+  .chain .ci{display:flex; gap:7px; align-items:baseline; padding:2px 0}
+  .chain .ct{font-family:var(--mono); font-size:9.5px; color:var(--faint); flex:none}
+  .chain .cs{font-size:10px; flex:none}
+  .chain .cs.ok{color:var(--ok)} .chain .cs.bad{color:var(--bad)}
+  .chain .cs.warn{color:var(--l2)} .chain .cs.gray{color:var(--muted)}
+  .chain .cd{color:var(--muted); min-width:0; word-break:break-word}
+
+  /* ---------------- 记忆：卡片 ----------------
+     之前是一行一行带虚线分隔的"键 / 值 / 计数 / 三个字"，
+     那是 Navicat 的形状 —— 它假设你在管理一张表。
+     但记忆不是表，是一条一条的"它记得的事"，每条都该有自己的边界。
+     卡片 + 12px 间距，就是在说"这是三条，不是一张表的三行"。 */
+  #facts{display:flex; flex-direction:column}
+  .fact{
+    background:rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border-radius:16px; padding:12px 14px; margin-bottom:12px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.65);
+    transition:transform .22s cubic-bezier(.22,1.2,.36,1), background .22s ease, box-shadow .22s ease;
+  }
+  .fact:last-child{margin-bottom:0}
+  .fact:hover{
+    transform:translateY(-1px); background:rgba(255,255,255,.62);
+    box-shadow:0 14px 42px rgba(0,0,0,.07), inset 0 1px 0 rgba(255,255,255,.8);
+  }
+  :root[data-theme="dark"] .fact{
+    background:var(--glass);
+    box-shadow:0 8px 32px rgba(0,0,0,.32), var(--glass-hi);
+  }
+  :root[data-theme="dark"] .fact:hover{background:var(--glass-2)}
+  .fc-top{display:flex; align-items:center; gap:9px; min-width:0}
+  .fc-key{
+    font-size:12px; font-weight:500; color:var(--text); min-width:0;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .fact.pinned .fc-key{color:var(--tif-d)}
+  .fc-cnt{flex:none; font-family:var(--mono); font-size:9.5px; color:var(--faint)}
+  .fc-val{margin-top:6px; font-size:12.5px; font-weight:300; color:var(--text-2); word-break:break-word; line-height:1.6}
+  /* 三个动作：钉、降、删。常驻半透明而不是 hover 才出现 ——
+     藏起来的按钮等于不存在，而"删掉一条记忆"是这里唯一不可撤销的操作，
+     它更不该需要先猜一下鼠标放上去会怎样。 */
+  .fc-acts{margin-left:auto; display:flex; gap:3px; flex:none; opacity:.62; transition:opacity .16s}
+  .fact:hover .fc-acts{opacity:1}
+  .fa{
+    width:26px; height:26px; border-radius:9px; display:grid; place-items:center;
+    font-size:13px; line-height:1; color:var(--faint); cursor:pointer;
+    transition:.15s; user-select:none;
+  }
+  .fa:hover{background:rgba(255,255,255,.75); color:var(--text)}
+  .fa.on{color:var(--tif-d)}
+  .fact .dim.on{color:var(--l2)}
+  .fa.x:hover{color:var(--bad); background:var(--bad-bg)}
+  /* 底部悬浮输入框：没有框，只有一块玻璃。
+     之前的"键""值"两个带灰边的方框读起来像数据库的插入表单 ——
+     而这件事本质上是"跟它说一句你希望它记住的话"。 */
+  .factform{
+    display:flex; gap:8px; align-items:center; margin-top:4px;
+    background:rgba(255,255,255,.55);
+    -webkit-backdrop-filter:blur(20px) saturate(160%);
+    backdrop-filter:blur(20px) saturate(160%);
+    border-radius:20px; padding:6px 6px 6px 18px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.75);
+    transition:.2s;
+  }
+  :root[data-theme="dark"] .factform{
+    background:var(--glass-2);
+    box-shadow:0 8px 32px rgba(0,0,0,.35), var(--glass-hi);
+  }
+  .factform:focus-within{
+    background:rgba(255,255,255,.70);
+    box-shadow:0 10px 40px rgba(0,0,0,.06), 0 0 0 3px rgba(10,186,181,.16), inset 0 1px 0 rgba(255,255,255,.85);
+  }
+  .factform input{
+    border:0; border-radius:0; padding:8px 0; font-size:12.5px; font-weight:300;
+    background:transparent; color:var(--text); min-width:0; flex:1; outline:0;
+  }
+  .factform input:focus{border:0}
+  /* 没有分隔线。一条竖线就把"一句话"切成了"两个字段"，
+     那是表单的读法；这里要的是"你随口说一句，它自己拆"。
+     宽度靠 flex 定，边界靠留白暗示，就够了。 */
+  .factform #fk{flex:0 0 116px}
+  .factform input::placeholder{color:var(--faint)}
+
+  /* ---------------- 记忆检索（C1） ----------------
+     结果行的"为什么"不能省：关键词检索的价值一半在于**能解释**
+     （"它记得这件事，因为你说过'显卡'")。只给一个分数，
+     用户没法判断该不该信它。 */
+  .findbox{display:flex; gap:8px; align-items:center; margin-bottom:16px;
+    background:rgba(255,255,255,.42);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+    border-radius:999px; padding:5px 5px 5px 18px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65);
+  }
+  :root[data-theme="dark"] .findbox{background:var(--glass)}
+  .findbox input{
+    border:0; border-radius:0; padding:7px 0; font-size:12.5px; font-weight:300;
+    background:transparent; color:var(--text); min-width:0; flex:1; outline:0;
+  }
+  .findbox input:focus{border:0}
+  .findbox input::placeholder{color:var(--faint)}
+  .hit{padding:10px 14px; border-bottom:0; font-size:12px; margin-bottom:10px;
+    background:rgba(255,255,255,.45); border-radius:16px;
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+    box-shadow:0 8px 32px rgba(0,0,0,.05);
+  }
+  .hit .ht{color:var(--text-2); word-break:break-all; font-weight:300}
+  .hit .hw{margin-top:4px; font-size:10.5px; color:var(--muted); font-weight:300}
+  .hit .hs{
+    float:right; font-family:var(--mono); font-size:10px; color:var(--faint);
+    margin-left:8px;
+  }
+
+  .secrow{display:flex; align-items:center; gap:10px; padding:7px 0; font-size:11.5px; border-bottom:0}
+  .secrow + .secrow{box-shadow:inset 0 1px 0 rgba(0,80,77,.045)}
+  :root[data-theme="dark"] .secrow + .secrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .secrow .k{color:var(--faint); flex:none; width:44px; font-size:10.5px; font-weight:300}
+  .secrow .v{color:var(--text-2); flex:1; min-width:0; word-break:break-word; font-weight:300}
+  .secrow .v.mono{font-family:var(--mono); font-size:10.5px}
+  /* 能力开关的三列：名字 / 状态 / 说明。
+     不复用 .secrow 是因为它的键列只有 52px，而开关名有 20 个字符
+     （orchestrator_enabled）—— 挤不下就会顶到值上，读起来像
+     "orchestrator_enabled关"。 */
+  .flagrow{
+    display:grid; grid-template-columns:150px 26px 1fr; gap:9px; align-items:baseline;
+    padding:8px 0; font-size:11px; border-bottom:0;
+  }
+  .flagrow + .flagrow{box-shadow:inset 0 1px 0 rgba(0,80,77,.045)}
+  :root[data-theme="dark"] .flagrow + .flagrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+  .flagrow .fk{font-family:var(--mono); font-size:10.5px; color:var(--text-2); font-weight:300}
+  .flagrow .fv{font-size:10.5px; font-weight:400}
+  .flagrow .fv.on{color:var(--tif-d)}
+  .flagrow .fv.off{color:var(--faint)}
+  .flagrow .fd{color:var(--muted); min-width:0; word-break:break-word; font-weight:300; font-size:10.5px}
+  .fchips{display:flex; flex-wrap:wrap; gap:5px; margin-top:4px}
+  .fchip{
+    display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:300;
+    padding:2px 9px; border-radius:999px; border:0;
+    background:var(--ok-bg); color:var(--ok);
+  }
+  .fchip.empty{background:rgba(255,255,255,.45); color:var(--muted)}
+  .fchip i{font-style:normal; cursor:pointer; opacity:.55; font-size:12px; line-height:1}
+  .fchip i:hover{opacity:1; color:var(--bad)}
+
+  /* 降级块。红框 + 红标题，因为它是"现在真的不能干活"，不是提示。 */
+  .degbox{
+    margin-top:12px; padding:14px 16px; border-radius:16px;
+    border:0; background:rgba(255,235,235,.55);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+    box-shadow:0 8px 32px rgba(0,0,0,.05);
+  }
+  .deghd{font-size:12.5px; font-weight:600; color:var(--l3); margin-bottom:3px}
+  .degwhy{font-size:11.5px; color:var(--text-2); line-height:1.5}
+  .degform{display:flex; gap:6px; margin-top:9px}
+  .degform input{
+    flex:1; min-width:0; height:32px; padding:0 12px; font-size:11.5px;
+    border-radius:10px; border:0; background:rgba(255,255,255,.62);
+    color:var(--text); outline:0;
+  }
+  .degform input:focus{outline:none; box-shadow:0 0 0 3px rgba(10,186,181,.16)}
+  .degnote{font-size:10.5px; color:var(--faint); margin-top:7px}
+  .secnote{
+    margin:14px 4px 0; font-size:11px; font-weight:300; line-height:1.8;
+    color:var(--muted); max-width:62ch;
+  }
+  .secform{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 0}
+  /* 这两个是"去做一件事"，下拉是"选一个值"。同一个高度、同一个底色，
+     眼睛分不出哪个能点。按钮给一层更实的白 + 内高光，下拉留透明，
+     层级差一点点就够分辨了。 */
+  .secform .btn{
+    width:100%; height:36px; border-radius:12px; border:0;
+    background:rgba(255,255,255,.72); font-weight:400;
+    box-shadow:0 4px 14px -8px rgba(0,60,58,.4), inset 0 1px 0 rgba(255,255,255,.9);
+    transition:.18s;
+  }
+  .secform .btn:hover:not(:disabled){
+    background:rgba(255,255,255,.92); transform:translateY(-1px);
+    box-shadow:0 10px 24px -12px rgba(0,60,58,.5), inset 0 1px 0 rgba(255,255,255,1);
+  }
+  .secform .btn:active:not(:disabled){transform:translateY(0)}
+  :root[data-theme="dark"] .secform .btn{background:rgba(255,255,255,.11); box-shadow:0 4px 14px -8px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.1)}
+  .secform select{
+    grid-column:1 / -1; width:100%; height:36px; padding:0 14px; border-radius:12px;
+    border:0; background:rgba(255,255,255,.55); color:var(--text-2);
+    -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7);
+    font-size:11.5px; font-weight:300; outline:0; cursor:pointer;
+  }
+  :root[data-theme="dark"] .secform select{background:rgba(255,255,255,.08); color:var(--text-2)}
+
+  .sect{
+    font-size:11px; letter-spacing:.1em; color:var(--text-2); font-weight:500;
+    margin:24px 0 10px; padding-left:3px;
+  }
+  .sect:first-child{margin-top:0}
+
+  /* 分组卡片：一块玻璃包住一组设置。
+     之前每行下面一条虚线、整体铺在背景上，读起来像一张无限长的表单 ——
+     "运行状态"和"外观"之间没有任何视觉边界，滚动时不知道自己在哪一组。
+     一张卡就是一组，卡与卡之间的空白就是分组。 */
+  .scard{
+    background:rgba(255,255,255,.42);
+    -webkit-backdrop-filter:blur(16px) saturate(150%);
+    backdrop-filter:blur(16px) saturate(150%);
+    border-radius:16px; padding:2px 16px;
+    box-shadow:0 8px 32px rgba(0,0,0,.05), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  :root[data-theme="dark"] .scard{
+    background:var(--glass);
+    box-shadow:0 8px 32px rgba(0,0,0,.32), var(--glass-hi);
+  }
+  .setrow{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:0}
+  .setrow + .setrow{box-shadow:inset 0 1px 0 rgba(0,80,77,.05)}
+  :root[data-theme="dark"] .setrow + .setrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+  .setrow .lbl{font-size:12.5px; font-weight:400; color:var(--text)}
+  .setrow .sub{font-size:10.5px; font-weight:300; color:var(--faint); margin-top:2px; line-height:1.5}
+  .setrow .ctl{margin-left:auto; flex:none}
+
+  /* 退出：一行灰字。它不是"删除账号"那种需要挡住手指的操作，
+     它是"我走了" —— 红色长条会让每次退出都像在犯一个错。 */
+  .quitlink{
+    border:0; background:none; box-shadow:none; padding:2px 0;
+    font-size:12px; font-weight:300; color:var(--muted);
+    transition:.16s; border-bottom:1px solid transparent;
+  }
+  .quitlink:hover{color:var(--bad); border-bottom-color:rgba(163,38,38,.35)}
+
+  /* 能力开关：默认折叠。summary 自己就是那一行的标题。 */
+  .adv{margin-top:22px}
+  .adv > summary{
+    display:flex; align-items:center; gap:9px; cursor:pointer; list-style:none;
+    padding:2px 0 9px 3px; font-size:10px; letter-spacing:.14em;
+    color:var(--text-2); font-weight:500; user-select:none;
+  }
+  .adv > summary::-webkit-details-marker{display:none}
+  .adv-t{flex:none}
+  .adv-h{font-size:10px; letter-spacing:0; font-weight:300; color:var(--faint); opacity:.75}
+  .adv-arrow{width:13px; height:13px; margin-left:auto; flex:none; transition:transform .24s ease; opacity:.6}
+  .adv[open] .adv-arrow{transform:rotate(90deg)}
+
+  .seg{display:inline-flex; background:rgba(0,80,77,.06); border-radius:999px; padding:2px}
+  .seg button{padding:4px 11px; font-size:11px; font-weight:300; color:var(--muted);
+    border-radius:999px; transition:.18s}
+  .seg button.on{background:#FFFFFF; color:var(--tif-d); font-weight:500;
+    box-shadow:0 2px 8px -3px rgba(0,80,77,.35)}
+  :root[data-theme="dark"] .seg{background:rgba(255,255,255,.08)}
+  :root[data-theme="dark"] .seg button.on{background:rgba(255,255,255,.16); color:var(--tif)}
+
+  .sw{
+    width:38px; height:22px; border-radius:999px; background:rgba(0,80,77,.16); position:relative;
+    transition:.22s; flex:none;
+  }
+  .sw::after{
+    content:""; position:absolute; top:2px; left:2px; width:18px; height:18px; border-radius:50%;
+    background:#FFF; box-shadow:0 1px 3px rgba(0,0,0,.22); transition:.22s cubic-bezier(.22,1.3,.36,1);
+  }
+  .sw.on{background:var(--tif)}
+  .sw.on::after{transform:translateX(16px)}
+  .sw:disabled{opacity:.4; cursor:not-allowed}
+
+  .legend{display:flex; flex-direction:column; gap:9px; padding:12px 0}
+  .legend .li{display:flex; align-items:center; gap:10px; font-size:11px; font-weight:300; color:var(--muted)}
+  .legend .li .risk{flex:none; min-width:74px}
+
+  /* ============================ 启动 · 全息汇聚 ============================
+     不是进度条，是"有东西从四面流过来、在球的位置聚成一颗球"。
+
+     要点只有一个：**只有引头那一段亮**。丝线本体几乎看不见，亮的是
+     沿路径移动的一小段，走过的地方立刻暗回去 —— 常亮就成了发光的纹身，
+     不是流动的光。实现上就是三条同路径、不同长度的 dash 错位叠着走：
+     亮头在最前，中段稍暗，长拖尾最淡，三者一起往前推。
+
+     汇聚点不是屏幕中心，是**球最终的坐标**。在中心聚完再让球"跳"到右边，
+     空间上就断了 —— 眼睛得重新找它去哪了。
+     ====================================================================== */
+  #boot{
+    position:fixed; inset:0; z-index:130; overflow:hidden;
+    background:#04100F; opacity:1; display:none;
+    --bx:50%; --by:50%; --seed:64px;
+  }
+  #boot.live{display:block}
+  #boot::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    /* 内层一小团强光 + 外层一大片柔光。只有外层的话，丝线飞过去
+       像扎进黑暗里 —— 眼睛需要一个"它们正往那儿去"的落点。 */
+    background:
+      radial-gradient(140px 140px at var(--bx) var(--by), rgba(10,186,181,.28), transparent 72%),
+      radial-gradient(46% 46% at var(--bx) var(--by), rgba(10,186,181,.10), transparent 72%),
+      radial-gradient(90% 70% at 50% 106%, rgba(10,186,181,.05), transparent 70%);
+  }
+  #boot::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0;
+    background-image:
+      linear-gradient(rgba(129,216,208,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(129,216,208,.055) 1px, transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(circle at var(--bx) var(--by), #000 0%, transparent 46%);
+    mask-image:radial-gradient(circle at var(--bx) var(--by), #000 0%, transparent 46%);
+    animation:bootGrid .9s ease .12s forwards;
+  }
+  @keyframes bootGrid{to{opacity:1}}
+  /* 淡出期间必须放开点击 —— 否则那半秒里整块屏幕是一层看不见的挡板，
+     面板已经展开了却点不动，看起来像"卡住了"。 */
+  #boot.gone{opacity:0; pointer-events:none; transition:opacity .52s ease}
+  #boot.done{display:none}
+
+  .boot-sigil{
+    position:absolute; inset:0; width:100%; height:100%; overflow:visible;
+    pointer-events:none;
+  }
+  .sig-rings{opacity:0; animation:sigRings .9s ease .16s forwards}
+  @keyframes sigRings{to{opacity:1}}
+  .sig-rings circle{
+    fill:none; stroke:rgba(129,216,208,.15); stroke-width:1;
+    /* 圆心在 (0,0)，用 fill-box 让旋转绕自身中心 —— 写死坐标的话
+       球一换位置，环就绕着屏幕左上角转。 */
+    transform-box:fill-box; transform-origin:center;
+  }
+  .sig-rings .r1{stroke-dasharray:2 11; animation:spin 90s linear infinite}
+  .sig-rings .r2{stroke-dasharray:1 27; stroke:rgba(129,216,208,.22); animation:spin 64s linear infinite reverse}
+  .sig-rings .r3{stroke-dasharray:58 14; stroke:rgba(10,186,181,.16); stroke-width:1.4; animation:spin 44s linear infinite}
+
+  /* 丝线不再是一根硬线。三件事一起做才成立：
+     模糊（线本身是光，不是铁丝）、发光（近处一圈锐的、远处一圈散的）、
+     圆头光斑（一个圆，不是一个尖头）。单做模糊会糊成一片，
+     单做发光还是一根亮线。 */
+  .th path{fill:none; stroke-linecap:round}
+  .th-rail{stroke:rgba(129,216,208,.07); stroke-width:1}
+
+  /* 光带和光斑的位置每帧由 JS 算，不用 stroke-dashoffset 的动画。
+     原因：dashoffset 是"图案沿路径平移"，落到哪里取决于 dash 的周期和符号，
+     而周期一不小心就落在路径长度附近 —— 图案会在路径上重复一次，
+     同一根线上凭空多出第二段，于是"光点"和"拖尾"分居两处各飞各的。
+     这个坑踩过两次。位置本来就是几何量，交给 getPointAtLength() 算，
+     一是一二是二，不留隐含约定。 */
+  .th-glow{
+    stroke:rgba(10,186,181,.42); stroke-width:17;
+    filter:blur(9px); opacity:0;
+  }
+  .th-core{
+    stroke:rgba(198,251,247,.92); stroke-width:2.6;
+    filter:blur(1.2px) drop-shadow(0 0 7px rgba(10,186,181,.95)); opacity:0;
+  }
+  .th-head{
+    fill:#FFFFFF; opacity:0;
+    filter:blur(.9px) drop-shadow(0 0 8px #A8F0EA) drop-shadow(0 0 24px rgba(10,186,181,.95));
+  }
+
+  .boot-seed{
+    position:absolute; left:var(--bx); top:var(--by);
+    width:var(--seed); height:var(--seed);
+    margin:calc(var(--seed) / -2) 0 0 calc(var(--seed) / -2);
+    border-radius:50%; opacity:0; transform:scale(.18);
+    background:radial-gradient(circle at 33% 27%, #FFFFFF 0%, #D6FBF8 20%, #35CFC8 58%, #0E7C7B 100%);
+    box-shadow:
+      0 0 16px rgba(10,186,181,.9), 0 0 48px rgba(10,186,181,.55),
+      0 0 110px rgba(10,186,181,.3), inset 0 1px 2px rgba(255,255,255,.9);
+  }
+  #boot.bloom .boot-seed{animation:seedIn .64s cubic-bezier(.16,1.06,.3,1) forwards}
+  @keyframes seedIn{
+    0%{opacity:0; transform:scale(.18)}
+    58%{opacity:1; transform:scale(1.14)}
+    100%{opacity:1; transform:scale(1)}
+  }
+  .boot-burst{
+    position:absolute; left:var(--bx); top:var(--by);
+    width:var(--seed); height:var(--seed);
+    margin:calc(var(--seed) / -2) 0 0 calc(var(--seed) / -2);
+    border-radius:50%; border:1px solid rgba(129,216,208,.85); opacity:0;
+  }
+  /* 汇聚点不是"一个点变大"，是一圈水波往外荡开。
+     三条环错开 140ms / 300ms 出发，越外面的越淡 —— 同一滴水，
+     近的那圈还实，远的那圈已经快没了。 */
+  #boot.bloom .boot-burst{animation:burst .9s cubic-bezier(.2,.72,.3,1) forwards}
+  #boot.bloom .boot-burst.b2{animation-duration:1.3s; animation-delay:.14s; border-color:rgba(129,216,208,.5)}
+  #boot.bloom .boot-burst.b3{animation-duration:1.75s; animation-delay:.3s; border-color:rgba(10,186,181,.32)}
+  @keyframes burst{0%{opacity:.85; transform:scale(.55)} 100%{opacity:0; transform:scale(5.4)}}
+
+  /* 涟漪本体：一团淡蓝的雾，不是一条线。线的扩散读起来是"冲击波"，
+     雾的扩散才是"水面被点了一下"。 */
+  .boot-ripple{
+    position:absolute; left:var(--bx); top:var(--by);
+    width:calc(var(--seed) * 3.4); height:calc(var(--seed) * 3.4);
+    margin:calc(var(--seed) * -1.7) 0 0 calc(var(--seed) * -1.7);
+    border-radius:50%; opacity:0; pointer-events:none;
+    background:radial-gradient(circle,
+      rgba(10,186,181,.24) 0%, rgba(10,186,181,.11) 38%,
+      rgba(129,216,208,.05) 58%, rgba(10,186,181,0) 72%);
+  }
+  #boot.bloom .boot-ripple{animation:rippleOut 1.6s cubic-bezier(.16,.72,.3,1) forwards}
+  @keyframes rippleOut{
+    0%{opacity:0; transform:scale(.18)}
+    18%{opacity:1}
+    100%{opacity:0; transform:scale(1.85)}
+  }
+  .boot-skip{
+    position:absolute; left:50%; bottom:32px; transform:translateX(-50%);
+    font-size:10px; letter-spacing:.34em; color:rgba(237,242,247,.26);
+    opacity:0; animation:skipIn .6s ease 1s forwards; text-indent:.34em;
+  }
+  @keyframes skipIn{to{opacity:1}}
+  body.booting #ball{opacity:0 !important; pointer-events:none}
+
+  /* ============================ 解锁层 · 全息 ============================
+     这一层刻意不跟随主题。它是"进门"的仪式空间，暗底才成立；
+     主界面是工作台，可以浅可以深，但门禁永远是暗的。
+     ==================================================================== */
+  #gate{
+    position:fixed; inset:0; z-index:100; overflow:hidden;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding:28px 24px; opacity:0; pointer-events:none; transition:opacity .26s ease;
+    --h-accent:#81D8D0;
+    --h-text:#EDF2F7;
+    --h-dim:rgba(237,242,247,.66);
+    --h-faint:rgba(237,242,247,.40);
+    --h-line:rgba(255,255,255,.15);
+    background:
+      radial-gradient(680px 460px at 50% 34%, rgba(10,186,181,.10), transparent 72%),
+      radial-gradient(1100px 720px at 50% 118%, rgba(10,186,181,.05), transparent 70%),
+      #05201E;
+  }
+  #gate.show-gate{opacity:1; pointer-events:auto}
+  #gate.hide{display:none}
+  #gate::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.028) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.028) 1px, transparent 1px);
+    background-size:54px 54px;
+    -webkit-mask-image:radial-gradient(circle at 50% 42%, #000 0%, transparent 66%);
+    mask-image:radial-gradient(circle at 50% 42%, #000 0%, transparent 66%);
+  }
+  #gate::after{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(circle at 50% 46%, transparent 36%, rgba(0,0,0,.6) 100%);
+  }
+  .holo-stage{position:relative; width:258px; height:258px; flex:none; z-index:1}
+  .holo-stage svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+  .ring-a{animation:spin 78s linear infinite; transform-origin:200px 200px}
+  .ring-b{animation:spin 46s linear infinite reverse; transform-origin:200px 200px}
+  .ring-radar{animation:spin 9s linear infinite; transform-origin:200px 200px; filter:drop-shadow(0 0 6px rgba(129,216,208,.6))}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .holo-halo{
+    position:absolute; inset:0; border-radius:50%; z-index:0;
+    background:radial-gradient(circle, rgba(129,216,208,.13) 0%, rgba(129,216,208,.035) 34%, transparent 55%);
+    animation:halo 5.2s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{opacity:.8}50%{opacity:1}}
+  .holo-core{position:absolute; inset:0; display:grid; place-items:center; z-index:2}
+  .holo-mark{
+    width:58px; height:58px; display:grid; place-items:center; color:var(--h-accent);
+    filter:drop-shadow(0 0 20px rgba(129,216,208,.55));
+    animation:halo 4.4s ease-in-out infinite;
+  }
+  .holo-sweep{
+    position:absolute; left:50%; top:0; width:258px; height:1px; z-index:1;
+    transform:translateX(-50%); pointer-events:none;
+    background:linear-gradient(90deg, transparent, rgba(129,216,208,.55), transparent);
+    animation:sweep 4.8s cubic-bezier(.45,0,.55,1) infinite;
+  }
+  @keyframes sweep{0%{top:2px; opacity:0}14%{opacity:1}86%{opacity:1}100%{top:256px; opacity:0}}
+
+  .holo-panel{position:relative; z-index:2; width:100%; max-width:360px; margin-top:20px; text-align:center}
+  .holo-brand{font-size:16px; font-weight:500; letter-spacing:.46em; color:var(--h-text); text-indent:.46em}
+  .holo-sub{font-size:10px; letter-spacing:.18em; color:var(--h-faint); margin-top:9px}
+  .holo-state{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.2em;
+    color:var(--h-dim); margin-top:17px; min-height:15px; transition:color .2s;
+  }
+  .holo-state.busy,.holo-state.ok{color:var(--h-accent)}
+  .holo-state.bad{color:#F0656F}
+
+  .holo-form{margin-top:24px; text-align:left}
+  .holo-field{position:relative; margin-bottom:15px}
+  .holo-field label{display:block; font-size:9px; letter-spacing:.22em; color:var(--h-faint); margin-bottom:1px}
+  .holo-field input{
+    width:100%; height:38px; background:transparent; border:0;
+    border-bottom:1px solid var(--h-line); color:var(--h-text);
+    font-size:15px; letter-spacing:.05em; outline:0; transition:border-color .2s;
+  }
+  .holo-field input::placeholder{color:rgba(237,242,247,.26); letter-spacing:.02em}
+  .holo-field input:focus{border-bottom-color:transparent}
+  .holo-field::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:var(--h-accent); transform:scaleX(0); transform-origin:left;
+    transition:transform .34s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 0 10px 1px rgba(129,216,208,.55);
+  }
+  .holo-field:focus-within::after{transform:scaleX(1)}
+
+  .holo-btn{
+    width:100%; height:42px; margin-top:4px;
+    background:transparent; color:var(--h-accent);
+    border:1px solid rgba(129,216,208,.52); border-radius:2px;
+    font-size:11px; letter-spacing:.36em; text-indent:.36em; transition:.22s;
+  }
+  .holo-btn:hover:not(:disabled){background:rgba(129,216,208,.10); border-color:rgba(129,216,208,.72)}
+  .holo-btn:active:not(:disabled){background:rgba(129,216,208,.17)}
+  .holo-btn:disabled{opacity:.3; cursor:not-allowed}
+
+  .holo-factor{
+    display:flex; align-items:center; gap:10px; padding:8px 10px; margin-bottom:7px;
+    border:1px solid var(--h-line); border-radius:2px; transition:.2s;
+  }
+  .holo-factor .ico{width:16px; height:16px; flex:none; color:var(--h-faint)}
+  .holo-factor .nm{font-size:12px; color:var(--h-text)}
+  .holo-factor .st{font-size:9.5px; color:var(--h-faint); margin-top:1px; font-family:var(--mono)}
+  .holo-factor .go{
+    margin-left:auto; height:26px; padding:0 10px; font-size:10px; letter-spacing:.1em;
+    background:transparent; color:var(--h-dim); border:1px solid var(--h-line); border-radius:2px;
+  }
+  .holo-factor .go:hover:not(:disabled){color:var(--h-accent); border-color:rgba(129,216,208,.5)}
+  .holo-factor.off{opacity:.38}
+  .holo-factor.busy{border-color:rgba(129,216,208,.45); background:rgba(129,216,208,.06)}
+
+  .holo-err{
+    margin-top:13px; padding-left:10px; border-left:2px solid #F0656F;
+    font-size:11.5px; line-height:1.65; color:#F0656F; display:none; text-align:left;
+  }
+  .holo-err.show{display:block}
+  .holo-err.warn{color:#EFA94A; border-left-color:#EFA94A}
+  .holo-hint{margin-top:14px; font-size:10.5px; line-height:1.85; color:var(--h-faint); text-align:left}
+  .holo-hint b{color:rgba(240,101,111,.82); font-weight:400}
+  .holo-policy{margin-top:16px; font-family:var(--mono); font-size:10px; letter-spacing:.07em; color:var(--h-faint); text-align:center}
+  .holo-policy b{color:var(--h-dim); font-weight:400}
+  .holo-foot{
+    position:absolute; bottom:20px; left:0; right:0; z-index:2;
+    display:flex; align-items:center; justify-content:center; gap:11px;
+    font-family:var(--mono); font-size:9px; letter-spacing:.14em; color:rgba(237,242,247,.32);
+  }
+  .holo-foot i{width:1px; height:9px; background:rgba(255,255,255,.16)}
+  @media (max-height:740px){
+    .holo-stage{width:184px; height:184px}
+    .holo-sweep{width:184px; animation-name:sweep-sm}
+    @keyframes sweep-sm{0%{top:0;opacity:0}14%{opacity:1}86%{opacity:1}100%{top:182px;opacity:0}}
+    .holo-brand{font-size:12px}
+    .holo-form{margin-top:14px}
+    .holo-foot{bottom:12px}
+  }
+
+  /* ============================ 杂项 ============================ */
+  .overlay{
+    position:fixed; inset:0; background:var(--scrim); display:none;
+    align-items:center; justify-content:center; padding:20px; z-index:90;
+    -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  }
+  .overlay.show{display:flex}
+  .modal{
+    background:var(--solid); border-radius:15px; width:100%; max-width:432px;
+    padding:20px; border:1px solid var(--line-2); box-shadow:var(--shadow-lg);
+    max-height:84vh; overflow-y:auto;
+  }
+  .modal h3{font-size:14.5px; font-weight:600; margin-bottom:5px}
+  .modal p{font-size:12.5px; color:var(--muted); margin-bottom:13px; line-height:1.65}
+  .modal .btns{display:flex; gap:8px; justify-content:flex-end; margin-top:4px}
+  .factor{
+    display:flex; align-items:center; gap:10px; padding:9px 11px; margin-bottom:6px;
+    border:1px solid var(--line); border-radius:10px; background:var(--surface); transition:.15s;
+  }
+  .factor .nm{font-size:12.5px; font-family:var(--mono)}
+  .factor .st{font-size:10.5px; color:var(--faint); margin-top:1px}
+
+  .ripple{
+    position:fixed; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%;
+    border:1.5px solid currentColor; pointer-events:none; z-index:70;
+    animation:rippleOut .72s cubic-bezier(.2,.72,.3,1) forwards;
+  }
+  @keyframes rippleOut{
+    from{transform:scale(.4); opacity:.6}
+    to{transform:scale(9); opacity:0}
+  }
+
+  .toast{
+    position:fixed; bottom:32px; left:50%; transform:translateX(-50%) translateY(8px);
+    background:var(--text); color:var(--pearl); padding:9px 15px; border-radius:9px;
+    font-size:12.5px; opacity:0; transition:.22s; pointer-events:none; z-index:120;
+    max-width:76vw; box-shadow:0 6px 24px -8px rgba(0,0,0,.45);
+  }
+  .toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+
+  /* ============================ 减少动效 ============================
+     V-5：开关在设置里。同时尊重系统偏好（首次进入时以系统值为初值）。
+     波纹不是消失，是变成静态渐变 —— 状态仍然看得出来，只是不动了。
+     ============================================================ */
+  :root[data-motion="reduce"] .b-ring,
+  :root[data-motion="reduce"] .atm-waves svg,
+  :root[data-motion="reduce"] .atm-breathe,
+  :root[data-motion="reduce"] #ball[data-pending="1"]::after,
+  :root[data-motion="reduce"] .cf-step.on i::after,
+  :root[data-motion="reduce"] .p-foot.busy .dot,
+  :root[data-motion="reduce"] .ring-a,
+  :root[data-motion="reduce"] .ring-b,
+  :root[data-motion="reduce"] .ring-radar,
+  :root[data-motion="reduce"] .holo-halo,
+  :root[data-motion="reduce"] .holo-mark,
+  :root[data-motion="reduce"] .holo-sweep{
+    animation:none !important;
+  }
+  /* 静态时至少留一圈常驻的淡环，否则"不动"会被读成"坏了" */
+  :root[data-motion="reduce"] .b-ring[style*="--i:0"]{opacity:.34; transform:scale(calc(1 + var(--amp) * 1.1 / 48))}
+  :root[data-motion="reduce"] #panel,
+  :root[data-motion="reduce"] #ball{transition-duration:.01s !important}
+  :root[data-motion="reduce"] .notif{animation:none}
+  :root[data-motion="reduce"] .aurora i,
+  :root[data-motion="reduce"] .b-core,
+  :root[data-motion="reduce"] .b-core::after,
+  :root[data-motion="reduce"] #panel::after,
+  :root[data-motion="reduce"] .msg{animation:none !important}
+  /* 停了也要留一点层次：极光定在各自的一个相位上，不是直接消失 */
+  :root[data-motion="reduce"] .aurora i:nth-child(1){transform:translate3d(3vw,2vh,0) scale(1.06)}
+  :root[data-motion="reduce"] .aurora i:nth-child(2){transform:translate3d(-3vw,3vh,0) scale(1)}
+  :root[data-motion="reduce"] .aurora i:nth-child(3){transform:translate3d(2vw,-3vh,0) scale(1.04)}
+  :root[data-motion="reduce"] .cf-bar i{transition:none}
+
+  /* 窄屏（手机浏览器）：顶栏收窄，文字省掉只留图标。
+     桌面窗口是 1080×720，走不到这里；这条是给"同一个前端在手机上看"留的。 */
+  @media (max-width:720px){
+    .topbar{height:56px; padding:0 14px; gap:10px}
+    .tb-brand b{display:none}
+    .tb-nav{flex:1; justify-content:center}
+    .tb-nav button{padding:0 10px}
+    .tb-nav button span{display:none}
+    .tb-pill{display:none}
+    .tb-status{display:none}
+    .m-head{padding:14px 18px 2px}
+    .m-title{font-size:16px}
+    .m-sub{display:none}
+    .view-scroll{padding:8px 18px 20px}
+    #notifs{right:12px; top:auto; bottom:12px; width:calc(100vw - 24px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================ 启动 · 全息汇聚 ============================
+     丝线从四面流向球的位置，只有引头那一段亮，走过的地方立刻暗回去；
+     聚成球之后整层淡出，球接手。汇聚点是球的实际坐标，由 BOOT.play() 写。
+     不放在屏幕中心 —— 在中心聚完再让球"跳"到右边，空间上就断了。 -->
+<div id="boot" aria-hidden="true">
+  <svg class="boot-sigil" viewBox="0 0 1200 1200">
+    <g class="sig-rings" id="sigRings"></g>
+    <g id="sigThreads"></g>
+  </svg>
+  <div class="boot-ripple"></div>
+  <div class="boot-seed"></div>
+  <div class="boot-burst"></div>
+  <div class="boot-burst b2"></div>
+  <div class="boot-burst b3"></div>
+  <div class="boot-skip">轻点跳过</div>
+</div>
+
+
+<!-- ============================ 水面 ============================ -->
+<div id="atmos" aria-hidden="true">
+  <div class="aurora"><i></i><i></i><i></i></div>
+  <div class="atm-waves">
+    <svg class="wv-a" viewBox="0 0 1200 160" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wgA" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0ABAB5" stop-opacity="0"/>
+          <stop offset=".22" stop-color="#0ABAB5" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#0ABAB5" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#wgA)"
+        d="M0,78 Q75,75 150,78 T300,78 T450,78 T600,78 T750,78 T900,78 T1050,78 T1200,78 L1200,160 L0,160 Z"/>
+    </svg>
+    <svg class="wv-b" viewBox="0 0 1200 160" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="wgB" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#81D8D0" stop-opacity="0"/>
+          <stop offset=".24" stop-color="#81D8D0" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#81D8D0" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path fill="url(#wgB)"
+        d="M0,96 Q100,99 200,96 T400,96 T600,96 T800,96 T1000,96 T1200,96 L1200,160 L0,160 Z"/>
+    </svg>
+  </div>
+  <div class="atm-breathe"></div>
+</div>
+
+<!-- ============================ 悬浮球 ============================
+     主入口。也是唯一常驻的状态显示：波纹的幅度、频率、颜色就是状态本身。
+     背景聆听时不显示转写、不显示计数 —— 悬停提示说明边界。 -->
+<button id="ball" data-state="idle" data-pending="0" data-theme-l3="0"
+        aria-label="打开 Jarvis" aria-expanded="false">
+  <span class="b-ring" style="--i:0"></span>
+  <span class="b-ring" style="--i:1"></span>
+  <span class="b-ring" style="--i:2"></span>
+  <span class="b-core">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+      <path d="M3 9.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0 3.2 1.6 3.6 1.2"/>
+      <path d="M3 14.5c1.6-1.6 3.2-1.6 4.8 0s3.2 1.6 4.8 0 3.2-1.6 4.8 0 3.2 1.6 3.6 1.2"/>
+    </svg>
+  </span>
+  <span class="b-tip" id="ballTip"><b>就绪</b><span>点击展开</span></span>
+</button>
+
+<!-- 通知：从球上方浮出 -->
+<div id="notifs" aria-live="polite"></div>
+
+<!-- ============================ 主界面 ============================ -->
+<!-- 顶部一条毛玻璃，五个区平级排开。窗口没有边框，内容直接落在水波上。
+     右侧那颗球是"它在"的常驻证据 —— 不是悬浮窗的入口，
+     这个窗口本身就是全部界面，球只是回到输入框的捷径。 -->
+<div id="panel" role="application" aria-label="Jarvis">
+  <header class="topbar" id="topbar">
+    <div class="tb-brand">
+      <span class="tb-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.4 5 6.5v5.2c0 4.1 2.9 7.2 7 8.5 4.1-1.3 7-4.4 7-8.5V6.5z"/>
+          <path d="M9.6 12.2l1.8 1.8 3.2-3.7"/>
+        </svg>
+      </span>
+      <b>JARVIS</b>
+    </div>
+
+    <nav class="tb-nav" id="pNav" aria-label="功能分区">
+      <span class="tb-pill ghost" id="sbPillG"></span>
+      <span class="tb-pill" id="sbPill"></span>
+      <button data-view="chat" class="on" title="对话">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.5 12.2c0 3.7-3.8 6.7-8.5 6.7-1 0-2-.14-2.9-.4L4 20l1.3-3.4c-1.1-1.3-1.8-2.8-1.8-4.4 0-3.7 3.8-6.7 8.5-6.7s8.5 3 8.5 6.7z"/>
+        </svg>
+        <span>对话</span>
+      </button>
+      <button data-view="audit" title="执行记录">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 6.5h11M8 12h11M8 17.5h7"/>
+          <circle cx="4.6" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="4.6" cy="12" r="1.1" fill="currentColor" stroke="none"/>
+          <circle cx="4.6" cy="17.5" r="1.1" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>记录</span>
+      </button>
+      <button data-view="facts" title="记住的事">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6.5 4.5h11a1 1 0 0 1 1 1v14l-6.5-4.2-6.5 4.2v-14a1 1 0 0 1 1-1z"/>
+        </svg>
+        <span>记忆</span>
+      </button>
+      <button data-view="sec" title="安全与门禁">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3.2 4.8 6.4v5.3c0 4.2 3 7.3 7.2 8.6 4.2-1.3 7.2-4.4 7.2-8.6V6.4z"/>
+          <path d="M9.4 12.1l1.9 1.9 3.4-3.9"/>
+        </svg>
+        <span>安全</span>
+      </button>
+      <button data-view="set" title="设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.1"/>
+          <path d="M12 3.2v2.3M12 18.5v2.3M3.2 12h2.3M18.5 12h2.3M5.8 5.8l1.6 1.6M16.6 16.6l1.6 1.6M18.2 5.8l-1.6 1.6M7.4 16.6l-1.6 1.6"/>
+        </svg>
+        <span>设置</span>
+      </button>
+    </nav>
+
+    <div class="tb-right">
+      <div class="tb-status">
+        <span class="dot" id="sbDot"></span>
+        <span id="pState">就绪</span>
+      </div>
+      <button class="ic" id="btnMin" title="最小化" aria-label="最小化">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M6.5 12.5h11"/>
+        </svg>
+      </button>
+      <button class="ic" id="btnLock" title="锁定" aria-label="锁定">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/>
+          <path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/>
+        </svg>
+      </button>
+      <button class="ic" id="btnQuitTop" title="退出 Jarvis" aria-label="退出">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4.5h3.5a1.5 1.5 0 0 1 1.5 1.5v12a1.5 1.5 0 0 1-1.5 1.5H15"/>
+          <path d="M10 8.5 6 12l4 3.5M6 12h9"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 常驻球：窗口里唯一"它在这儿"的证据。点一下回到输入框，
+       不是开关面板 —— 面板本来就是整个窗口。 -->
+  <button class="presence" id="presence" data-tone="" aria-label="Jarvis 状态">
+    <span class="p-ring" style="--i:0"></span>
+    <span class="p-ring" style="--i:1"></span>
+    <span class="p-core">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3.4 5 6.5v5.2c0 4.1 2.9 7.2 7 8.5 4.1-1.3 7-4.4 7-8.5V6.5z"/>
+      </svg>
+    </span>
+    <span class="b-tip" id="presenceTip"><b>就绪</b><span>点一下回到输入框</span></span>
+  </button>
+
+  <div class="main">
+    <header class="m-head">
+      <h1 class="m-title" id="mTitle">对话</h1>
+      <span class="m-sub" id="mSub">说点什么，或者直接下指令</span>
+      <span class="spacer"></span>
+      <span class="warn-chip" id="degWarn" hidden title="连续执行失败达阈值，已收回到仅对话。去「安全」页恢复">权限降级</span>
+      <span class="warn-chip" id="authWarn" hidden title="config.toml 里 security.require_auth = false">门禁关闭</span>
+    </header>
+
+    <div class="views" id="views">
+      <!-- 对话 -->
+      <section class="view" data-view="chat">
+        <div id="confirmCard" hidden></div>
+        <!-- CA-15：任务条。编排器没开时 tasks.stats().tasks == 0，
+             这里一次都不渲染，也不发请求 —— 空表不该有存在感。 -->
+        <div class="taskstrip" id="taskStrip" hidden></div>
+        <div id="messages"></div>
+        <div class="p-composer">
+          <div class="chips">
+            <button class="chip" data-cmd="截个图">截图</button>
+            <button class="chip" data-cmd="查一下磁盘空间">磁盘</button>
+            <button class="chip" data-cmd="系统信息">系统</button>
+            <button class="chip" data-cmd="列出 chrome 进程">进程</button>
+            <button class="chip" data-cmd="列出桌面上有哪些文件">桌面</button>
+          </div>
+          <div class="box">
+            <textarea id="input" rows="1" placeholder="说点什么，或者直接下指令…"></textarea>
+            <!-- 麦克风。**按住说话，松开就转写。**
+                 不用"点一下开始、再点一下结束"：那样用户会忘了自己开着，
+                 而麦克风开着的时候界面上没有任何东西提醒他。 -->
+            <button class="mic" id="btnMic" title="语音" aria-label="语音" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/>
+                <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0"/>
+                <path d="M12 18v3"/>
+              </svg>
+            </button>
+            <button class="send" id="send">发送</button>
+          </div>
+          <div class="mic-hint" id="micHint" hidden></div>
+        </div>
+        <div class="p-foot" id="pFoot">
+          <span class="dot"></span>
+          <span class="s-txt" id="streamTxt">Enter 发送 · Shift+Enter 换行</span>
+          <span class="s-r" id="streamRight"></span>
+        </div>
+      </section>
+
+      <!-- 记录 -->
+      <section class="view" data-view="audit" hidden>
+        <div class="view-scroll">
+          <div class="feed" id="feed"><div class="empty-hint">还没有执行记录</div></div>
+        </div>
+      </section>
+
+      <!-- 记忆 -->
+      <section class="view" data-view="facts" hidden>
+        <div class="view-scroll">
+          <!-- C1：混合检索的入口。放在列表上方而不是藏进搜索图标 ——
+               "我记得你说过…"这类问题的第一步就是搜，
+              藏起来等于让用户以为它只能按 key 精确查。 -->
+          <div class="findbox">
+            <input id="fq" placeholder="找一条记忆：说个大概就行（显卡 / GPU / D盘）">
+            <button class="btn sm" id="fqBtn">找</button>
+          </div>
+          <div id="facts"><div class="empty-hint">还没有记住任何事</div></div>
+        </div>
+        <div class="view-foot">
+          <div class="factform">
+            <input id="fk" placeholder="键">
+            <input id="fv" placeholder="值">
+            <button class="btn sm" id="fadd">记住</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 安全 -->
+      <section class="view" data-view="sec" hidden>
+        <div class="view-scroll">
+          <div class="scard" id="secList"></div>
+          <!-- 门禁这张卡只有五行，下面空着大半屏。空着不是问题，
+               问题是空着的时候人不知道该看什么 —— 给一句话说明这一页在管什么，
+               比留一大片水波有用。 -->
+          <p class="secnote">门禁管的是"谁可以开这个门"。它关闭时，任何能碰到这台电脑的人
+            都可以直接下指令 —— 只适合在本机调试。策略决定用哪几样东西验明身份，
+            密钥是本机绑定的一次性凭据，免检列表里的动作则永远不问。</p>
+
+          <!-- 表单原来是钉在窗口最底部的动作条。那是聊天输入框的位置逻辑 ——
+               输入框得永远在手边，配置不用。配置就该待在这张卡下面，
+               读完了顺手改，改完就往下走。钉在底部只会让中间空出一大片水。 -->
+          <div class="secform">
+            <button class="btn sm" id="btnEnrollFace">录人脸</button>
+            <button class="btn sm" id="btnEnrollVoice">录声纹</button>
+            <select id="policySel" title="解锁策略">
+              <option value="password">仅密码</option>
+              <option value="password+biometric">密码+生物</option>
+              <option value="biometric">仅生物</option>
+              <option value="any">任意一项</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- 设置 -->
+      <section class="view" data-view="set" hidden>
+        <div class="view-scroll">
+          <div class="sect">运行状态</div>
+          <div class="scard" id="runState"></div>
+
+          <!-- CA-14：能力开关。**只读，不给拨动按钮** ——
+               改完要重启才生效，界面上拨一下却没反应，比没有按钮更糟。
+               这里的作用是回答"我现在到底开没开编排器"。
+               默认折叠：orchestrator_enabled 这种键是给开发人员看的，
+               普通用户打开设置页不该先看到二十个下划线变量名。 -->
+          <details class="adv" id="advBox">
+            <summary>
+              <span class="adv-t">能力开关</span>
+              <span class="adv-h">开发用 · 改 config.toml 后需重启</span>
+              <svg class="adv-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+            </summary>
+            <div class="scard" id="featList"></div>
+          </details>
+
+          <div class="sect">外观</div>
+          <div class="scard">
+            <div class="setrow">
+              <div>
+                <div class="lbl">主题</div>
+                <div class="sub">跟随系统时，系统换深浅它也换</div>
+              </div>
+              <div class="ctl">
+                <div class="seg" id="segTheme">
+                  <button data-v="auto">跟随系统</button>
+                  <button data-v="light">浅色</button>
+                  <button data-v="dark">深色</button>
+                </div>
+              </div>
+            </div>
+            <div class="setrow">
+              <div>
+                <div class="lbl">减少动效</div>
+                <div class="sub">波纹改为静态渐变，呼吸与水波停止</div>
+              </div>
+              <div class="ctl"><button class="sw" id="swMotion" role="switch" aria-checked="false"></button></div>
+            </div>
+            <div class="setrow">
+              <div>
+                <div class="lbl">语音朗读</div>
+                <div class="sub" id="ttsSub">回复读出来，开口即打断</div>
+              </div>
+              <div class="ctl"><button class="sw" id="swTts" role="switch" aria-checked="true"></button></div>
+            </div>
+          </div>
+
+          <div class="sect">推理</div>
+          <div class="scard">
+            <div class="setrow">
+              <div>
+                <div class="lbl">模型</div>
+                <div class="sub">本地加载，不走外部服务</div>
+              </div>
+              <div class="ctl"><button class="btn sm" id="btnModels">查看</button></div>
+            </div>
+          </div>
+
+          <div class="sect">风险等级</div>
+          <div class="scard"><div class="legend" id="riskLegend"></div></div>
+
+          <div class="sect">危险操作</div>
+          <div class="scard">
+            <div class="setrow">
+              <div>
+                <div class="lbl">锁定</div>
+                <div class="sub">清空会话，回到解锁页</div>
+              </div>
+              <div class="ctl"><button class="btn sm" id="btnLock2">锁定</button></div>
+            </div>
+            <div class="setrow">
+              <div>
+                <div class="lbl">退出 Jarvis</div>
+                <div class="sub">关掉服务进程</div>
+              </div>
+              <div class="ctl"><button class="quitlink" id="btnQuit">退出 Jarvis</button></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 模型 ============================ -->
+<div class="overlay" id="modelOverlay">
+  <div class="modal">
+    <h3>推理模型</h3>
+    <p>模型由应用自己加载，不经过 LM Studio 或任何外部服务。</p>
+    <div id="modelList"></div>
+    <div class="btns"><button class="btn" id="modelClose">关闭</button></div>
+  </div>
+</div>
+
+<!-- ============================ 解锁 / 初始化 ============================ -->
+<div id="gate">
+  <div class="holo-stage">
+    <div class="holo-halo"></div>
+    <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
+      <circle class="ring-a" cx="200" cy="200" r="186"
+              stroke="rgba(129,216,208,.45)" stroke-width="1.2" stroke-dasharray="2 9"/>
+      <circle cx="200" cy="200" r="181" stroke="rgba(255,255,255,.42)" stroke-width="1.4" stroke-dasharray="1 93.7"/>
+      <circle cx="200" cy="200" r="152" stroke="rgba(255,255,255,.19)" stroke-width="1"/>
+      <circle cx="200" cy="200" r="152" stroke="rgba(129,216,208,.62)" stroke-width="1.5"
+              stroke-dasharray="118 838" stroke-linecap="round" transform="rotate(-90 200 200)"/>
+      <circle class="ring-radar" cx="200" cy="200" r="186" stroke="rgba(129,216,208,.85)"
+              stroke-width="1.5" stroke-dasharray="130 1039" stroke-linecap="round"/>
+      <circle class="ring-b" cx="200" cy="200" r="116" stroke="rgba(255,255,255,.26)"
+              stroke-width="1" stroke-dasharray="1 7"/>
+    </svg>
+    <div class="holo-core">
+      <div class="holo-mark">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.6 4.4 6.2v5.5c0 4.7 3.2 8.1 7.6 9.7 4.4-1.6 7.6-5 7.6-9.7V6.2z"/>
+          <path d="M9.2 12.1l2 2 3.7-4" stroke-width="1.7"/>
+        </svg>
+      </div>
+    </div>
+    <div class="holo-sweep"></div>
+  </div>
+
+  <div class="holo-panel">
+    <div class="holo-brand">JARVIS</div>
+    <div class="holo-sub">本地管家</div>
+    <div class="holo-state" id="holoState">已锁定</div>
+
+    <div id="gateSetup" style="display:none">
+      <div class="holo-form">
+        <div class="holo-field">
+          <label>主密码 · 至少 8 位</label>
+          <input type="password" id="pw1" autocomplete="new-password" placeholder="设置主密码">
+        </div>
+        <div class="holo-field">
+          <label>再输一次</label>
+          <input type="password" id="pw2" autocomplete="new-password" placeholder="确认主密码">
+        </div>
+        <button class="holo-btn" id="btnSetup">建立身份</button>
+        <div class="holo-err" id="setupErr"></div>
+        <div class="holo-hint">
+          密码只保存哈希，不存明文。<b>忘记就无法恢复</b>，请记牢或写下来。
+        </div>
+      </div>
+    </div>
+
+    <div id="gateUnlock" style="display:none">
+      <div class="holo-form">
+        <div id="factorPw">
+          <div class="holo-field">
+            <label>主密码</label>
+            <input type="password" id="pw" autocomplete="current-password" placeholder="输入主密码">
+          </div>
+        </div>
+
+        <div class="holo-factor" id="factorFace" style="display:none">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none"/>
+            <path d="M8.5 15c1 1.2 2.2 1.8 3.5 1.8s2.5-.6 3.5-1.8" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <div class="nm">人脸</div>
+            <div class="st" id="faceSt">检测中…</div>
+          </div>
+          <button class="go" id="btnFace">扫描</button>
+        </div>
+
+        <div class="holo-factor" id="factorVoice" style="display:none">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"/>
+            <path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+          </svg>
+          <div>
+            <div class="nm">声纹</div>
+            <div class="st" id="voiceSt">检测中…</div>
+          </div>
+          <button class="go" id="btnVoice">说话</button>
+        </div>
+
+        <button class="holo-btn" id="btnUnlock">解锁</button>
+        <div class="holo-err" id="unlockErr"></div>
+      </div>
+      <div class="holo-policy" id="policyNote"></div>
+    </div>
+  </div>
+
+  <div class="holo-foot">
+    <span>127.0.0.1</span><i></i><span>无外部请求</span><i></i><span>特征加密存储</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = h => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+const STATUS = {
+  verified:   { label:"已执行 · 已验证", cls:"ok"   },
+  unverified: { label:"执行了 · 验证未过", cls:"warn" },
+  failed:     { label:"执行失败",        cls:"bad"  },
+  // 超时单独一档，不并进"失败"。失败值得原样重试，超时值得改参数 ——
+  // 文案上就必须分开，否则用户会一直重试一条永远超时的命令。
+  timeout:    { label:"超时终止",        cls:"bad"  },
+  denied:     { label:"已拒绝",          cls:"gray" },
+  rejected:   { label:"未执行",          cls:"gray" },
+  // 下面两类前期不会出现（需求 item 7 的占位）。映射先写好，
+  // 理由和任务状态那张表一样：状态枚举是全的，界面映射就得是全的。
+  // 少一条的表现是"界面上出现一个英文单词"，而且只在出事的那个版本出现。
+  interrupted:{ label:"已中断 · 状态未知", cls:"warn" },
+  rolled_back:{ label:"已回滚",          cls:"warn" },
+};
+const FACTOR_NAME = { password:"密码", face:"人脸", voice:"声纹" };
+
+/* ---------------- 任务状态（CA-15）----------------
+   契约 D 的 12 个状态，每个都配一句人话。
+   这里不做"只显示几个常用的"的取舍：状态机是全的，界面映射也必须是全的，
+   否则某个状态一旦出现，界面就会显示原始英文（或者更糟，显示空白）。
+   哪些真的会显示，取决于编排器开到哪一步 —— 那是运行期的事。 */
+const TASK_STATE = {
+  created:     { label:"已建",     cls:"gray" },
+  queued:      { label:"排队中",   cls:"wait" },
+  running:     { label:"执行中",   cls:"run"  },
+  // succeeded 是"执行完了、验证过了"，还不是"人采纳了" ——
+  // 两者之间隔着 reviewing。合并的话，"采纳"这个动作就没地方放了。
+  succeeded:   { label:"已完成",   cls:"run"  },
+  reviewing:   { label:"复核中",   cls:"wait" },   // 跑完了，等独立复核
+  iterating:   { label:"改版中",   cls:"wait" },   // 复核没过，改一版重来
+  applied:     { label:"已采纳",   cls:"run"  },
+  discarded:   { label:"已放弃",   cls:"gray" },   // 人不要了，不是失败
+  failed:      { label:"失败",     cls:"bad"  },
+  interrupted: { label:"中断",     cls:"bad"  },   // 不知道做到哪了，要人看一眼
+  stopped:     { label:"已叫停",   cls:"gray" },
+  archived:    { label:"已归档",   cls:"gray" },
+};
+/* 前期只浮这三种（需求 item 10）。
+   **不是"先做三种，以后再补"** —— 是刻意的：前期没有调度器，
+   任务表里只会出现 running / succeeded / failed（外加一闪而过的 created/queued）。
+   把 reviewing / iterating / interrupted 也摆上来，界面就会出现一批
+   "永远不会有任务进来"的空格子，让人以为功能坏了。
+
+   TASK_STATE 里那 12 条映射仍然全留着 —— 显示规则和文案映射是两件事：
+   前者随阶段变，后者跟协议走。等 C 阶段编排器真跑起来，改这一行就行。 */
+const TASK_ACTIVE = new Set(["running", "succeeded", "failed"]);
+
+function taskStateChip(state) {
+  const m = TASK_STATE[state] || { label: state || "—", cls: "gray" };
+  return `<span class="tstate ${m.cls}">${esc(m.label)}</span>`;
+}
+
+/* 一句话概括一个任务：优先用调用方的原话，退而求其次用技能名。
+   **不显示 task_id** —— 那是一串内部编号，对人没有任何信息量。 */
+function taskTitle(t) {
+  const args = t.args || {};
+  const said = args.request || args.text || args.prompt || "";
+  if (said) return String(said);
+  const s = t.skill || t.submodel || "";
+  return s ? `${s}` : "（未命名任务）";
+}
+
+function renderTasks(tasks) {
+  const box = $("#taskStrip");
+  if (!box) return;
+  const shown = (tasks || []).filter(t => TASK_ACTIVE.has(t.state));
+  // 没有需要看的任务时整条隐藏。**留一条空横条比不显示更糟** ——
+  // 它会让人以为界面坏了。
+  box.hidden = shown.length === 0;
+  if (!shown.length) { box.innerHTML = ""; return; }
+  box.innerHTML = shown.map(t => `
+    <div class="taskcard" data-call="${esc(t.call_id || "")}" title="${esc(taskTitle(t))}">
+      ${taskStateChip(t.state)}
+      <span class="tk">${esc(taskTitle(t))}</span>
+    </div>`).join("");
+  // 点一下 → 记录页按 call_id 把这条任务的所有记录串起来
+  box.querySelectorAll(".taskcard").forEach(c => {
+    const cid = c.dataset.call;
+    if (!cid) return;
+    c.onclick = () => openCallInAudit(cid);
+  });
+}
+
+/* 从任务卡片跳到记录页，并把那条调用展开。
+   **不是新开一个任务详情页** —— CA-15 明确要求不新增第二套 UI。
+   任务和调用本来就是一件事的两个视角，同一个 call_id 就能对上。 */
+async function openCallInAudit(cid) {
+  switchView("audit");
+  await refreshAudit();
+  const rows = Array.from(document.querySelectorAll("#feed .tl[data-call]"));
+  const row = rows.find(r => r.dataset.call === cid);
+  if (!row) { toast("记录页里没有这条调用的记录", 3600); return; }
+  row.scrollIntoView({ block: "center", behavior: "smooth" });
+  row.click();
+}
+
+/* ---------------- 风险等级：颜色 + 图标 + 文案 ----------------
+   三重表达不是设计洁癖。只靠颜色的话，红绿色弱的人分不出 L2 和 L3，
+   而这两个的后果差着一个数量级 —— 一个能撤销，一个不能。 */
+const RISK = {
+  safe:        { lv:0, cls:"l0", name:"L0 · 只读",   note:"读数据，不改任何东西" },
+  medium:      { lv:2, cls:"l2", name:"L2 · 有副作用", note:"会改动，但可以撤销" },
+  destructive: { lv:3, cls:"l3", name:"L3 · 不可逆",  note:"做了就回不去" },
+  degraded:    { lv:-1, cls:"deg", name:"降级",       note:"能力受限，结论可能不完整" },
+};
+const RISK_ICON = {
+  l0:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/></svg>',
+  l2:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5 21 19.5H3z"/><path d="M12 9.5v4.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r=".9" fill="currentColor" stroke="none"/></svg>',
+  l3:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8.6 2.6h6.8l5.9 5.9v6.8l-5.9 5.9H8.6l-5.9-5.9V8.5z"/><path d="M12 7.6v5.2" stroke-linecap="round"/><circle cx="12" cy="16.2" r=".9" fill="currentColor" stroke="none"/></svg>',
+  deg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v9"/><circle cx="12" cy="18.4" r="1" fill="currentColor" stroke="none"/></svg>',
+};
+function riskBadge(key) {
+  const r = RISK[key] || RISK.safe;
+  return `<span class="risk ${r.cls}" title="${esc(r.note)}">${RISK_ICON[r.cls]}${esc(r.name)}</span>`;
+}
+
+/* ---------------- 主题：跟随系统 / 浅 / 深 ---------------- */
+const THEME_KEY = "jarvis.theme";
+const mqDark = window.matchMedia("(prefers-color-scheme: dark)");
+const mqMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+function themePref() {
+  try { return localStorage.getItem(THEME_KEY) || "auto"; } catch (e) { return "auto"; }
+}
+function resolveTheme() {
+  const pref = themePref();
+  const t = pref === "auto" ? (mqDark.matches ? "dark" : "light") : pref;
+  document.documentElement.dataset.theme = t;
+  paintSegTheme();
+  return t;
+}
+function paintSegTheme() {
+  const pref = themePref();
+  document.querySelectorAll("#segTheme button").forEach(b => {
+    b.classList.toggle("on", b.dataset.v === pref);
+  });
+}
+resolveTheme();
+mqDark.addEventListener("change", () => { if (themePref() === "auto") resolveTheme(); });
+
+/* ---------------- 减少动效 ----------------
+   首次进入以系统偏好为初值；用户显式拨过之后就以用户的为准。
+   存 "full" 也是显式选择 —— 不能用 null 表示"跟随"，否则拨回去就没法表达。 */
+const MOTION_KEY = "jarvis.motion";
+function motionReduced() {
+  let v = null;
+  try { v = localStorage.getItem(MOTION_KEY); } catch (e) {}
+  if (v === "reduce") return true;
+  if (v === "full") return false;
+  return mqMotion.matches;
+}
+function applyMotion() {
+  const reduce = motionReduced();
+  document.documentElement.dataset.motion = reduce ? "reduce" : "full";
+  const sw = $("#swMotion");
+  if (sw) { sw.classList.toggle("on", reduce); sw.setAttribute("aria-checked", String(reduce)); }
+  return reduce;
+}
+applyMotion();
+mqMotion.addEventListener("change", () => {
+  let v = null; try { v = localStorage.getItem(MOTION_KEY); } catch (e) {}
+  if (v === null) applyMotion();
+});
+
+/* ---------------- 语音朗读（TTS） ----------------
+   默认开（UI-4）。只用**本机语音**：这个产品对外的承诺是"数据不出这台机器"，
+   随手挑一个云端音色就会把回复发出去，那承诺就成了假的。
+   本机没有可用音色时静默降级，并在设置里说明 —— 不装作在读。 */
+const TTS_KEY = "jarvis.tts";
+const TTS = {
+  on: true,
+  voice: null,
+  init() {
+    try { this.on = localStorage.getItem(TTS_KEY) !== "0"; } catch (e) {}
+    const pick = () => {
+      if (!("speechSynthesis" in window)) { this.voice = null; return; }
+      const vs = (speechSynthesis.getVoices() || []).filter(v => v.localService);
+      this.voice = vs.find(v => /^zh/i.test(v.lang)) || vs[0] || null;
+      paintTts();
+    };
+    pick();
+    if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = pick;
+  },
+  get available() { return "speechSynthesis" in window && !!this.voice; },
+  speak(text) {
+    if (!this.on || !this.available || !text) return;
+    /* 去掉方括号里的系统标记（[已执行 · 已验证]），读出来像念错稿 */
+    const s = String(text).replace(/\[[^\]]*\]/g, "").replace(/\s+/g, " ").trim();
+    if (!s) return;
+    this.stop();
+    const u = new SpeechSynthesisUtterance(s.slice(0, 320));
+    u.voice = this.voice; u.lang = this.voice.lang; u.rate = 1.03; u.pitch = 1.0;
+    u.onstart = () => { BALL.speaking = true; paintBall(); };
+    u.onend = u.onerror = () => { BALL.speaking = false; paintBall(); };
+    try { speechSynthesis.speak(u); } catch (e) {}
+  },
+  stop() {
+    BALL.speaking = false;
+    try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
+  },
+};
+TTS.init();
+
+function paintTts() {
+  const sw = $("#swTts"), sub = $("#ttsSub");
+  if (sw) {
+    sw.classList.toggle("on", TTS.on && TTS.available);
+    sw.setAttribute("aria-checked", String(TTS.on && TTS.available));
+    sw.disabled = !TTS.available;
+  }
+  if (sub) {
+    sub.textContent = !TTS.available ? "本机没有可用的本地语音，已停用"
+      : TTS.on ? "回复读出来，开口即打断" : "已关闭";
+  }
+}
+
+/* ---------------- 悬浮球状态机 ----------------
+   六个状态不是六个开关，是从几件事实推导出来的。
+   优先级固定：待确认 > 思考 > 说话 > 聆听 > 降级 > 休眠。
+   待确认排最高 —— 那是唯一"卡住等用户"的状态，被别的盖住就等于没提示。 */
+const BALL = { busy: 0, speaking: false, pending: 0, l3: false, listening: false, degraded: false };
+
+function ballState() {
+  if (BALL.pending > 0) return "confirm";
+  if (BALL.busy > 0) return "think";
+  if (BALL.speaking) return "talk";
+  if (BALL.listening) return "listen";
+  if (BALL.degraded) return "degraded";
+  return "idle";
+}
+const STATE_TEXT = {
+  idle:     ["就绪", "", "点击展开"],
+  listen:   ["背景聆听中", "busy", "不录音 · 不转写 · 不计数"],
+  talk:     ["对话中", "busy", "点一下可打断"],
+  think:    ["思考中", "busy", "正在处理，稍等"],
+  confirm:  ["待确认", "warn", "有操作等你点头"],
+  degraded: ["降级", "deg", "部分能力不可用"],
+};
+function paintBall() {
+  const s = ballState();
+  const ball = $("#ball");
+  if (!ball) return;
+  ball.dataset.state = s;
+  ball.dataset.pending = BALL.pending > 0 ? "1" : "0";
+  ball.dataset.themeL3 = BALL.l3 ? "1" : "0";
+  ball.setAttribute("aria-expanded", document.body.classList.contains("panel-open") ? "true" : "false");
+
+  const [txt, tone, hint] = STATE_TEXT[s];
+  const tip = $("#ballTip");
+  if (tip) tip.innerHTML = `<b>${esc(txt)}</b><span>${esc(hint)}</span>`;
+
+  /* 侧栏底部的状态：文字 + 一个点。
+     点用颜色表达语气（忙=青、等确认=橙、失败=红），文字表达"在做什么"。
+     只看文字的话，"就绪"和"已降级"读起来一样；只看点的话，色弱分不出。 */
+  const ps = $("#pState");
+  if (ps) ps.textContent = txt;
+  const dot = $("#sbDot");
+  if (dot) dot.dataset.tone = tone || "";
+
+  /* 窗口里那颗常驻球跟着一起变。两处必须同源 ——
+     顶栏说"思考中"、球还是青色慢波，等于界面在自相矛盾。 */
+  const pr = $("#presence");
+  if (pr) {
+    pr.dataset.tone = tone || "";
+    pr.setAttribute("aria-label", `Jarvis：${txt}`);
+    const pt = $("#presenceTip");
+    if (pt) pt.innerHTML = `<b>${esc(txt)}</b><span>${esc(hint || "点一下回到输入框")}</span>`;
+  }
+}
+
+/* ---------------- 布局：球与面板的坐标 ----------------
+   两者都用 left/top 定位并记在 localStorage。为什么不用 transform：
+   展开动画已经占了 transform（scale），拖动再改 transform 就会把它覆盖掉 ——
+   一拖面板就"啪"地变成满尺寸。所以拖动改坐标，展开改形变，两件事分开。 */
+const NARROW = () => window.matchMedia("(max-width:520px)").matches;
+
+const LAYOUT = {
+  ball: null,
+  panel: null,
+  load() {
+    try {
+      this.ball = JSON.parse(localStorage.getItem("jarvis.ball.pos") || "null");
+      this.panel = JSON.parse(localStorage.getItem("jarvis.panel.pos") || "null");
+    } catch (e) { this.ball = this.panel = null; }
+  },
+  save() {
+    try {
+      if (this.ball) localStorage.setItem("jarvis.ball.pos", JSON.stringify(this.ball));
+      if (this.panel) localStorage.setItem("jarvis.panel.pos", JSON.stringify(this.panel));
+    } catch (e) {}
+  },
+};
+
+function clampPos(x, y, w, h) {
+  const m = 6;
+  return {
+    x: Math.min(Math.max(m, x), Math.max(m, window.innerWidth - w - m)),
+    y: Math.min(Math.max(m, y), Math.max(m, window.innerHeight - h - m)),
+  };
+}
+
+function placeBall() {
+  const b = $("#ball");
+  if (!b) return;
+  if (NARROW()) { b.style.left = b.style.top = ""; return; }
+  const s = b.offsetWidth || 56;
+  if (!LAYOUT.ball) {
+    LAYOUT.ball = { x: window.innerWidth - 24 - s, y: (window.innerHeight - s) / 2 };
+  }
+  LAYOUT.ball = clampPos(LAYOUT.ball.x, LAYOUT.ball.y, s, s);
+  b.style.left = LAYOUT.ball.x + "px";
+  b.style.top = LAYOUT.ball.y + "px";
+}
+
+function placePanel() {
+  /* 主界面铺满整个窗口，没有位置可算。
+
+     **"从悬浮球展开"这件事不在这个文件里做。** 球是桌面壳子
+     （`jarvis/desktop/ball.py`，一个独立的 PyQt 进程）画的，网页里
+     `#ball` 是 `display:none` —— 窗口开着的时候桌面上不摆球，
+     否则入口和内容重复。所以"从球长出来"是窗口级的动画：
+     点在球上 → `open_main(port, 球心)` → `entry.open_window(origin=...)`
+     → `frame.expand_from_ball()` 用 Win32 逐帧改窗口矩形。
+
+     这里保留这个空函数是因为 `openPanel` / `resize` 还在调它 ——
+     真要做成"网页内可拖动的浮动小窗"时，这里是唯一要改的地方。 */
+}
+
+/* 通用拖动。用 pointer 事件而不是 mouse：触摸屏和笔走同一条路。
+
+   **起点必须取布局坐标（left/top），不能取 getBoundingClientRect** ——
+   展开动画还在跑的时候 rect 带着 scale，算出来的起点是偏的，
+   表现就是"按下去面板跳一下再跟着走"。布局坐标不受 transform 影响。 */
+function dragify(el, opts = {}) {
+  let id = null, sx = 0, sy = 0, ox = 0, oy = 0, moved = false;
+  el.addEventListener("pointerdown", e => {
+    if (e.button !== 0 || id !== null) return;
+    if (opts.ignore && e.target.closest(opts.ignore)) return;
+    id = e.pointerId;
+    sx = e.clientX; sy = e.clientY; moved = false;
+    const o = opts.origin ? opts.origin() : null;
+    ox = o ? o.x : el.offsetLeft;
+    oy = o ? o.y : el.offsetTop;
+    try { el.setPointerCapture(id); } catch (_) {}
+    el.classList.add("dragging");
+    if (opts.onStart) opts.onStart();
+  });
+  el.addEventListener("pointermove", e => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    /* 3px 门槛：手指/触控板按下去总会抖一下，不设门槛等于点一下就拖动 */
+    if (!moved && Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    if (moved && opts.onMove) opts.onMove(ox + dx, oy + dy);
+  });
+  const done = e => {
+    if (e.pointerId !== id) return;
+    try { el.releasePointerCapture(id); } catch (_) {}
+    el.classList.remove("dragging");
+    id = null;
+    if (opts.onEnd) opts.onEnd(moved);
+  };
+  el.addEventListener("pointerup", done);
+  el.addEventListener("pointercancel", done);
+}
+
+/* ---------------- 面板 / 分区 ---------------- */
+function openPanel() {
+  placePanel();
+  document.body.classList.add("panel-open");
+  paintBall();
+  if (PENDING) renderConfirm();
+  /* 指示器要等布局落地才知道 offsetLeft/offsetWidth。刚 addClass 的那一帧
+     topbar 还是 translate 进场状态，宽度是准的、位置是准的，可以立即量；
+     但如果字体还没换完，中文按钮会宽几个像素 —— 所以再补一次下一帧的修正。 */
+  const navOn = document.querySelector("#pNav button.on");
+  if (navOn) { movePill(navOn); requestAnimationFrame(() => movePill(navOn)); }
+  setTimeout(() => { const i = $("#input"); if (i && !PENDING) i.focus(); }, 240);
+}
+function closePanel() {
+  document.body.classList.remove("panel-open");
+  paintBall();
+}
+function togglePanel() {
+  if (document.body.classList.contains("panel-open")) closePanel();
+  else openPanel();
+}
+
+/* 五个区平级切换。不做"打开新窗口"——窗口一多，
+   用户就得记住自己是从哪进来的、怎么回去。 */
+const VIEW_TITLE = { chat:"对话", audit:"记录", facts:"记忆", sec:"安全", set:"设置" };
+const VIEW_SUB = {
+  chat:  "说点什么，或者直接下指令",
+  audit: "每一次执行都留痕，可按时间回看",
+  facts: "它记住的事，随时可以改或忘掉",
+  sec:   "门禁、因子与风险等级",
+  set:   "运行状态、外观与推理",
+};
+const VIEW_ORDER = ["chat", "audit", "facts", "sec", "set"];
+let CUR_VIEW = "chat";
+
+/* 把胶囊挪到某个按钮上。实心块和影子块各走各的曲线（.46s / .72s），
+   所以这里只负责"目标在哪、多宽"，速度是 CSS 的事。
+   横向导航下要同时改 translateX 和 width —— 五个按钮文字长短不一
+   （"记录"两个字、"设置"两个字，中间还夹着图标），宽度写死就会露馅。 */
+function movePill(btn) {
+  const x = `translateX(${btn.offsetLeft}px)`;
+  const w = `${btn.offsetWidth}px`;
+  const a = $("#sbPill"), b = $("#sbPillG");
+  if (a) { a.style.transform = x; a.style.width = w; }
+  if (b) { b.style.transform = x; b.style.width = w; }
+}
+
+function switchView(name) {
+  if (!VIEW_TITLE[name]) name = "chat";
+  const from = VIEW_ORDER.indexOf(CUR_VIEW);
+  const to = VIEW_ORDER.indexOf(name);
+  /* 往后的区从右边进，往前的从左边进。方向感是"灵动"的一半 ——
+     所有切换都从下往上，看三次就腻了。 */
+  const dir = to >= from ? 1 : -1;
+  CUR_VIEW = name;
+
+  document.querySelectorAll("#pNav button").forEach(b =>
+    b.classList.toggle("on", b.dataset.view === name));
+
+  /* 指示器滑过去，不是消失再出现。translateY 走合成层，不触发重排。 */
+  const btn = document.querySelector(`#pNav button[data-view="${name}"]`);
+  if (btn) movePill(btn);
+
+  document.querySelectorAll("#views .view").forEach(v => {
+    const on = v.dataset.view === name;
+    if (!on) { v.hidden = true; v.classList.remove("in"); return; }
+    v.hidden = false;
+    v.style.setProperty("--dir", dir);
+    v.classList.remove("in");
+    void v.offsetWidth;          /* 强制重排，让动画能重新挂上 */
+    v.classList.add("in");
+  });
+
+  const t = $("#mTitle"), s = $("#mSub");
+  if (t) t.textContent = VIEW_TITLE[name];
+  if (s) s.textContent = VIEW_SUB[name] || "";
+
+  /* 顶栏的阴影是"这个区滚到哪了"的反映。换区时按新区的实际滚动量重算 ——
+     不重算的话，从滚到一半的「记录」切回「对话」，阴影会留在那里，
+     看起来像对话页也滚了，实际它在最顶上。 */
+  const mainEl = document.querySelector(".main");
+  const sc = document.querySelector(`#views .view[data-view="${name}"] .view-scroll`)
+          || document.querySelector(`#views .view[data-view="${name}"] #messages`);
+  if (mainEl) mainEl.classList.toggle("scrolled", !!sc && sc.scrollTop > 6);
+
+  if (name === "audit") refreshAudit();
+  if (name === "facts") {
+    // 进记忆页时清掉上一次的搜索词：输入框里有字、列表却是全量，
+    // 看起来像"搜索没生效"，而这种"看起来像 bug"的状态本身就是 bug。
+    const fq = $("#fq");
+    if (fq) fq.value = "";
+    renderFacts();
+  }
+  if (name === "sec") refreshState();
+  if (name === "set") refreshState();
+}
+$("#pNav").onclick = e => {
+  const b = e.target.closest("button[data-view]");
+  if (b) switchView(b.dataset.view);
+};
+
+/* 无边框窗口没有标题栏，拖动要自己接。
+   不能在 CSS 里写 -webkit-app-region:drag —— 那是 Chromium 自己的
+   窗口协议，Edge 的 --app 模式不认。所以按下时给本地服务发一个请求，
+   由它把这次按下"借"给 Windows，之后就是系统的拖动循环在跟鼠标。
+   只认左键，且避开所有可点的东西 —— 否则点导航按钮会变成拖窗口。 */
+(function bindDrag() {
+  const tb = $("#topbar");
+  if (!tb) return;
+  tb.addEventListener("mousedown", e => {
+    if (e.button !== 0) return;
+    if (e.target.closest("button, a, input, textarea, select, summary, label")) return;
+    fetch("/api/window/drag", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: "{}",
+    }).catch(() => {});
+  });
+})();
+
+/* ---------------- 视差与涟漪 ----------------
+   视差只给背景，且幅度极小（9px / 7px）。它的作用是让"前景浮在背景上"
+   这件事被眼睛确认一次；幅度一大就成了晕船。 */
+let parX = 0, parY = 0, parRaf = 0;
+function applyParallax() {
+  parRaf = 0;
+  const a = document.querySelector(".aurora");
+  if (a) a.style.transform =
+    `translate3d(${(-parX * 9).toFixed(2)}px, ${(-parY * 7).toFixed(2)}px, 0)`;
+  const w = document.querySelector(".atm-waves");
+  if (w) w.style.transform =
+    `translate3d(${(parX * 5).toFixed(2)}px, ${(parY * 4).toFixed(2)}px, 0)`;
+}
+window.addEventListener("pointermove", e => {
+  if (motionReduced()) return;
+  parX = e.clientX / window.innerWidth - .5;
+  parY = e.clientY / window.innerHeight - .5;
+  if (!parRaf) parRaf = requestAnimationFrame(applyParallax);
+}, { passive: true });
+
+/* 点下去的涟漪。它回答的是"我这一下点到了没有" ——
+   球本身没有按下位移，没有这一圈反馈，点击会显得没反应。 */
+function rippleAt(x, y, color) {
+  if (motionReduced()) return;
+  const r = el(`<span class="ripple" style="left:${x}px;top:${y}px;color:${color}"></span>`);
+  document.body.appendChild(r);
+  setTimeout(() => r.remove(), 780);
+}
+
+/* ---------------- 通知 ----------------
+   从球上方浮出。资源紧张时**不浮出**，只累加到球上的角标 ——
+   紧张的时候最不该做的就是再往屏幕上堆东西。 */
+const NOTIF = { quiet: false, queue: 0 };
+
+function notify(title, body, tone) {
+  if (NOTIF.quiet) { NOTIF.queue++; paintBall(); return; }
+  const box = $("#notifs");
+  if (!box) return;
+  const icon = tone === "warn" ? RISK_ICON.l2 : tone === "bad" ? RISK_ICON.l3 : RISK_ICON.l0;
+  const n = el(`<div class="notif">
+    <span class="n-ic risk ${tone === "warn" ? "l2" : tone === "bad" ? "l3" : "l0"}"
+          style="padding:1px;border:0;background:none">${icon}</span>
+    <div style="min-width:0"><b>${esc(title)}</b>${body ? `<div>${esc(body)}</div>` : ""}</div>
+  </div>`);
+  n.onclick = () => { dismiss(n); openPanel(); };
+  box.appendChild(n);
+  setTimeout(() => dismiss(n), 6200);
+  while (box.children.length > 3) box.firstChild.remove();
+}
+function dismiss(n) {
+  if (!n || n.classList.contains("out")) return;
+  n.classList.add("out");
+  setTimeout(() => n.remove(), 240);
+}
+
+/* ---------------- 通用 ---------------- */
+let SESSION = sessionStorage.getItem("jarvis.session") || "";
+let gateBusy = false;
+let AUTH_ON = true;
+// 权限降级（B2）。和推理离线分开记：一个是"不会说话"，一个是"不许动手"。
+let DEGRADED = false;
+let POLICY = "password";
+
+function toast(msg, ms = 2600) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), ms);
+}
+
+async function api(path, { method = "GET", body = null } = {}) {
+  const h = {};
+  if (body !== null) h["Content-Type"] = "application/json";
+  if (SESSION) h["X-Jarvis-Session"] = SESSION;
+  const res = await fetch(path, { method, headers: h, body: body === null ? undefined : JSON.stringify(body) });
+  let data = {};
+  try { data = await res.json(); } catch (e) {}
+  if (res.status === 401) { showGate(); throw new Error(data.error || "未解锁"); }
+  if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+  return data;
+}
+
+/* ---------------- 状态流 ---------------- */
+function streamSet(cls, txt, right) {
+  const f = $("#pFoot");
+  if (!f) return;
+  f.className = "p-foot" + (cls ? " " + cls : "");
+  $("#streamTxt").textContent = txt;
+  if (right !== undefined) $("#streamRight").textContent = right;
+}
+
+/* ---------------- 实时通道（WebSocket） ----------------
+   三条设计约束（改之前先读）：
+   1. 断线自动重连，重连带 since=最后收到的 seq，服务端补发漏掉的。
+      不补发的话，界面上会出现"进度条停在一半"这种查不出来的假死。
+   2. 连不上不影响用：send() 退回 HTTP，只是看不到过程事件。
+   3. **发出去没回音时绝不自动改走 HTTP** —— 那会把同一条指令执行两次。
+      宁可报"结果没收到，可能已执行"，让人去看执行记录。 */
+const WS = {
+  sock: null,
+  ready: false,
+  since: 0,
+  tries: 0,
+  timer: null,
+  waiting: {},
+
+  url() {
+    const proto = location.protocol === "https:" ? "wss:" : "ws:";
+    return `${proto}//${location.host}/ws?since=${this.since}`;
+  },
+
+  connect() {
+    if (this.sock && (this.sock.readyState === 0 || this.sock.readyState === 1)) return;
+    const gate = $("#gate");
+    if (gate && !gate.classList.contains("hide")) return;
+    let s;
+    try { s = new WebSocket(this.url()); }
+    catch (e) { return; }
+    this.sock = s;
+
+    s.onopen = () => { this.ready = true; this.tries = 0; };
+    s.onmessage = e => {
+      let m; try { m = JSON.parse(e.data); } catch (_) { return; }
+      this.dispatch(m);
+    };
+    s.onclose = () => {
+      const wasReady = this.ready;
+      this.ready = false; this.sock = null;
+      this.failAll("通道断开，这条指令的结果没收到（可能已执行，请查看执行记录）");
+      /* 通知采集层关麦。用事件而不是直接调 MIC —— WS 定义在 MIC 之前，
+         直接引用会把两个模块的顺序绑死，以后拆文件就拆不动了。 */
+      try { window.dispatchEvent(new Event("jarvis:ws-closed")); } catch (_) {}
+      this.retry(wasReady);
+    };
+  },
+
+  retry(wasReady) {
+    clearTimeout(this.timer);
+    this.tries = Math.min(this.tries + 1, 6);
+    const wait = Math.min(500 * 2 ** (this.tries - 1), 8000);
+    this.timer = setTimeout(() => this.connect(), wait);
+  },
+
+  disconnect() {
+    clearTimeout(this.timer);
+    this.ready = false;
+    const s = this.sock;
+    this.sock = null;
+    if (s) { try { s.close(1000, "锁定"); } catch (e) {} }
+  },
+
+  send(obj) {
+    if (!this.ready || !this.sock || this.sock.readyState !== 1) return false;
+    try { this.sock.send(JSON.stringify(obj)); return true; } catch (e) { return false; }
+  },
+
+  /* 二进制帧。**只给音频用** —— 服务端收到二进制就当 PCM，
+     所以这里绝不能塞别的（图片、压缩包）进去，否则会被当成噪音
+     喂进 ASR，表现是"识别出一串乱码"而不是报错。 */
+  sendBytes(buf) {
+    if (!this.ready || !this.sock || this.sock.readyState !== 1) return false;
+    try { this.sock.send(buf); return true; } catch (e) { return false; }
+  },
+
+  dispatch(m) {
+    if (m.kind) { this.onEvent(m); return; }
+    if (m.type === "hello") {
+      this.since = Math.max(this.since, m.seq || 0);
+    } else if (m.type === "state") {
+      /* 服务端推的完整快照。**这是界面的主数据源** ——
+         事件流只负责"又发生了什么"，状态由这一帧说了算。
+         这样刷新、丢帧、断线重连之后，界面都能回到真值上。 */
+      applyState(m.data || {});
+    } else if (m.type === "result") {
+      this.settle(m.id, m.turn);
+    } else if (m.type === "error") {
+      this.settleErr(m.id, m.message);
+    } else if (m.type === "voice_ack") {
+      /* 语音动作的回执。**不驱动界面状态** —— 状态由 voice 事件和快照
+         说了算，这里只用来记"我按下的那一下服务端收到了"。
+         拿它去改界面会让状态有两个来源，迟早分叉。 */
+      if (m.action === "ptt_down" && m.ok === false) {
+        streamSet("", "麦克风打不开：" + (m.error || "原因未知"), "");
+      }
+    } else if (m.type === "resync") {
+      console.warn("事件缺口，已由服务端补发可见部分", m);
+    }
+  },
+
+  onEvent(ev) {
+    if (typeof ev.seq === "number") this.since = Math.max(this.since, ev.seq);
+    const d = ev.data || {};
+    if (ev.kind === "turn.start") streamSet("busy", "收到指令…", "");
+    else if (ev.kind === "stage" && d.stage === "plan") streamSet("busy", "正在规划…", "");
+    else if (ev.kind === "action.start") streamSet("busy", "执行 " + (d.action || "") + "…", "");
+    else if (ev.kind === "action.end") {
+      streamSet("", (d.action || "") + " 已执行", d.ms ? d.ms + " ms" : "");
+    }
+  },
+
+  request(obj) {
+    const id = "c" + Math.random().toString(36).slice(2, 9);
+    return new Promise((resolve, reject) => {
+      if (!this.send({ ...obj, id })) { reject(new Error("通道未连接")); return; }
+      const timer = setTimeout(() => {
+        delete this.waiting[id];
+        reject(new Error("通道上没收到结果，指令可能已执行 —— 请查看执行记录"));
+      }, 120000);
+      this.waiting[id] = { resolve, reject, timer };
+    });
+  },
+
+  settle(id, turn) {
+    const p = this.waiting[id];
+    if (!p) return;
+    clearTimeout(p.timer); delete this.waiting[id]; p.resolve(turn);
+  },
+
+  settleErr(id, msg) {
+    const p = this.waiting[id];
+    if (!p) return;
+    clearTimeout(p.timer); delete this.waiting[id];
+    p.reject(new Error(msg || "通道报错"));
+  },
+
+  failAll(msg) { for (const id of Object.keys(this.waiting)) this.settleErr(id, msg); },
+};
+WS.connect();
+setInterval(() => { if (WS.ready) WS.send({ type: "ping" }); }, 25000);
+
+/* ---------------- 麦克风采集（浏览器端） ----------------
+   采集在浏览器、识别在服务端。为什么这么分：
+
+   - 服务端不用装音频驱动（sounddevice/PortAudio 在 Windows 上装起来
+     比 numpy 麻烦得多，而且要求 Python 位数和驱动位数一致）
+   - 麦克风不会被"服务端进程"独占 —— 用户在别的软件里也能用
+   - 浏览器地址栏那个"正在使用麦克风"的小圆点是用户唯一能自己核实的
+     "它到底有没有在听"的证据
+
+   ## 采样率
+
+   `new AudioContext({sampleRate:16000})` 让**浏览器**做重采样。自己写
+   线性插值也能到 16k，但会有两个问题：块与块之间的接缝（重采样需要
+   跨块的尾部样本）和抗混叠滤波器的缺失。浏览器内部是整条图一起重采样的，
+   这两件事它都处理了。
+
+   拿不到 16k 时（老浏览器）退回默认采样率并**告诉服务端** —— 服务端
+   按 16k 解释别的采样率，结果一定是乱码而不是报错，那种 bug 查起来极贵。
+   所以这里直接拒绝，而不是"尽力而为"。
+--------------------------------------------------------- */
+const MIC = {
+  ctx: null, stream: null, src: null, node: null,
+  on: false,
+  rate: 16000,
+  err: "",
+
+  supported() {
+    return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)
+        && !!(window.AudioContext || window.webkitAudioContext);
+  },
+
+  async open() {
+    if (this.on) return true;
+    if (!this.supported()) {
+      this.err = "浏览器不支持录音（需要 localhost 或 https）";
+      return false;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      let ctx;
+      try { ctx = new Ctx({ sampleRate: this.rate }); }
+      catch (_) { ctx = new Ctx(); }
+      if (ctx.sampleRate !== this.rate) {
+        /* 拿不到 16k 就明说。悄悄用 48k 传过去，服务端按 16k 解，
+           识别结果是"嗡嗡嗡"—— 用户会以为是模型坏了。 */
+        try { stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+        try { ctx.close(); } catch (_) {}
+        this.err = `浏览器给不了 16k（拿到 ${ctx.sampleRate}Hz）`;
+        return false;
+      }
+      const src = ctx.createMediaStreamSource(stream);
+      /* ScriptProcessorNode 已标废弃，但仍然全平台可用，而且不需要
+         单独加载一个 worklet 文件 —— 这个页面是单文件分发的，
+         多一个 .js 就多一个会 404 的东西。1024 帧 @16k = 64ms 一块。 */
+      const node = ctx.createScriptProcessor(1024, 1, 1);
+      node.onaudioprocess = e => {
+        if (!this.on) return;
+        const f = e.inputBuffer.getChannelData(0);
+        /* 电平本地算。**不从服务端拿** —— 波形要跟手，一个来回
+           200ms 的延迟会让"我说话它没反应"变成真的。 */
+        let sum = 0;
+        for (let i = 0; i < f.length; i++) sum += f[i] * f[i];
+        this.level = Math.sqrt(sum / f.length);
+        onMicLevel(this.level);
+        WS.sendBytes(toPcm16(f));
+      };
+      src.connect(node);
+      /* 必须连到 destination，否则某些浏览器不会驱动 onaudioprocess。
+         用一个静音增益，别把麦克风回放出来（会啸叫）。 */
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      node.connect(mute);
+      mute.connect(ctx.destination);
+
+      this.ctx = ctx; this.stream = stream; this.src = src; this.node = node;
+      this.on = true;
+      this.err = "";
+      if (ctx.state === "suspended") { try { await ctx.resume(); } catch (_) {} }
+      return true;
+    } catch (e) {
+      this.err = (e && e.name === "NotAllowedError")
+        ? "麦克风权限被拒绝（点地址栏左边那个图标可以改）"
+        : `打不开麦克风：${e && e.message ? e.message : e}`;
+      return false;
+    }
+  },
+
+  close() {
+    this.on = false;
+    try { if (this.node) { this.node.onaudioprocess = null; this.node.disconnect(); } } catch (_) {}
+    try { if (this.src) this.src.disconnect(); } catch (_) {}
+    try { if (this.stream) this.stream.getTracks().forEach(t => t.stop()); } catch (_) {}
+    try { if (this.ctx) this.ctx.close(); } catch (_) {}
+    this.node = this.src = this.stream = this.ctx = null;
+    this.level = 0;
+    onMicLevel(0);
+  },
+};
+
+/* Float32 → Int16 小端。**手写而不是用 DataView 循环** ——
+   这个函数每秒被调 16 次、每次 1024 个样本，DataView 的边界检查
+   在这里是实打实的开销。 */
+function toPcm16(f32) {
+  const out = new Int16Array(f32.length);
+  for (let i = 0; i < f32.length; i++) {
+    let s = f32[i];
+    if (s > 1) s = 1; else if (s < -1) s = -1;
+    out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+  }
+  return out.buffer;
+}
+
+let _lvlTs = 0;
+function onMicLevel(v) {
+  VOICE.level = v;
+  const mic = $("#btnMic");
+  if (mic) mic.style.setProperty("--lvl", Math.min(1, v * 3).toFixed(3));
+  /* 重绘节流到 10fps。音频块是 64ms 一块（约 16 次/秒），每次都重画
+     球的话，麦克风一开，整个界面的帧率就被一个装饰性的波形吃掉了。 */
+  const now = performance.now();
+  if (BALL && now - _lvlTs > 100) {
+    _lvlTs = now;
+    BALL.level = v;
+    paintBall();
+  }
+}
+
+/* ---------------- 确认（L2 / L3） ----------------
+   刻意不弹窗：有待确认时球上出现一圈细橙环，点开才看到内容。
+   理由是这个动作本来就是用户刚下的指令，他知道自己在等什么；
+   突然从屏幕中央弹一个模态框，等于把"你刚才做的事"变成"现在必须处理的事"。 */
+let PENDING = null;   // {token, confirm, ttl, deadline, level, action}
+let pendTimer = null;
+
+function showConfirm(turn) {
+  const c = turn.confirm || {};
+  const level = Number(c.level || (c.risk === "destructive" ? 3 : 2));
+  const ttl = Number(turn.ttl || 300);
+  PENDING = {
+    token: turn.token,
+    confirm: c,
+    level,
+    deadline: Date.now() + ttl * 1000,
+    ttl,
+    step: level === 3 ? 1 : 0,
+    fails: 0,
+    locked: false,
+  };
+  BALL.pending = 1;
+  BALL.l3 = level >= 3;
+  paintBall();
+
+  if (document.body.classList.contains("panel-open")) renderConfirm();
+  else {
+    notify(level >= 3 ? "L3 不可逆操作待确认" : "L2 操作待确认",
+           c.summary || c.action || "", level >= 3 ? "bad" : "warn");
+  }
+  streamSet(level >= 3 ? "bad" : "", "等待你确认", "");
+  clearInterval(pendTimer);
+  pendTimer = setInterval(tickConfirm, 1000);
+}
+
+function clearPending() {
+  PENDING = null;
+  BALL.pending = 0;
+  BALL.l3 = false;
+  clearInterval(pendTimer); pendTimer = null;
+  const card = $("#confirmCard");
+  if (card) { card.hidden = true; card.innerHTML = ""; }
+  paintBall();
+}
+
+function fmtLeft(ms) {
+  const s = Math.max(0, Math.round(ms / 1000));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function tickConfirm() {
+  if (!PENDING) return;
+  const left = PENDING.deadline - Date.now();
+  const card = $("#confirmCard");
+  const bar = card && card.querySelector(".cf-bar i");
+  if (bar) bar.style.transform = `scaleX(${Math.max(0, left / (PENDING.ttl * 1000))})`;
+  const tm = card && card.querySelector(".cf-time");
+  if (tm) tm.textContent = left > 0 ? `还剩 ${fmtLeft(left)}` : "已过期";
+  if (left <= 0) {
+    clearPending();
+    streamSet("bad", "确认已过期", "");
+    toast("确认已过期，需要的话请重新下达指令", 3600);
+  }
+}
+
+function renderConfirm() {
+  const card = $("#confirmCard");
+  if (!card) return;
+  if (!PENDING) { card.hidden = true; return; }
+  const p = PENDING, c = p.confirm;
+  const isL3 = p.level >= 3;
+  card.hidden = false;
+  card.dataset.level = String(p.level);
+
+  const argsTxt = c.args && Object.keys(c.args).length
+    ? `<div class="cf-args">${esc(JSON.stringify(c.args, null, 2))}</div>` : "";
+
+  // 多步计划（C 阶段的规划侧）。一份计划要人从头看到尾并点头，
+  // 所以这里必须一行一步地摆出来 —— 挤成一段 JSON 就等于没人看。
+  const planSteps = Array.isArray(c.steps) ? c.steps : [];
+  const planTxt = planSteps.length ? `
+    <div class="cf-plan">
+      ${planSteps.map((st, i) => {
+        const why = st.why || (st.args && Object.keys(st.args).length
+          ? Object.entries(st.args).map(([k, v]) => `${k}=${v}`).join("  ") : "");
+        return `<div class="cf-pstep">
+          <i>${i + 1}</i>
+          <b>${esc(st.skill || "")}${st.irreversible ? "<em>不可逆</em>" : ""}</b>
+          <span>${esc(why)}</span>
+        </div>`;
+      }).join("")}
+    </div>` : "";
+
+  const steps = isL3 ? `
+    <div class="cf-steps">
+      ${[1,2,3].map(i => {
+        const label = ["看清后果","复核密码","执行"][i-1];
+        const cls = p.locked ? "lock" : (p.step > i ? "done" : p.step === i ? "on" : "");
+        return `<div class="cf-step ${cls}"><i>${p.step > i ? "✓" : i}</i>${label}</div>`;
+      }).join("")}
+    </div>` : "";
+
+  let body = "";
+  if (!isL3) {
+    body = `
+      ${planTxt}
+      ${argsTxt}
+      ${planSteps.length ? `<div class="cf-note">确认后，计划里这些中等风险动作本会话不再逐个问；不可逆的仍然单独确认。</div>` : ""}
+      <div class="cf-btns">
+        <button class="btn ghost" data-act="deny">拒绝</button>
+        ${c.session_allowable ? `<button class="btn" data-act="session">本会话允许</button>` : ""}
+        <button class="btn orange" data-act="allow">${planSteps.length ? "按这个计划执行" : "允许执行"}</button>
+      </div>`;
+  } else if (p.locked) {
+    body = `${planTxt}${argsTxt}
+      <div class="cf-err">复核失败次数过多，这次操作已锁定。请拒绝后重新下达指令。</div>
+      <div class="cf-btns"><button class="btn ghost" data-act="deny">关闭</button></div>`;
+  } else if (p.step === 1) {
+    body = `${planTxt}${argsTxt}
+      <div class="cf-note">${planSteps.length
+        ? "这个计划里有不可撤销的步骤。确认你清楚它会影响什么，再继续 —— 那几步我会单独再问一次。"
+        : "这一步不可撤销。确认你清楚它会影响什么，再继续。"}</div>
+      <div class="cf-btns">
+        <button class="btn ghost" data-act="deny">拒绝</button>
+        <button class="btn" data-act="step2">我清楚，继续</button>
+      </div>`;
+  } else if (p.step === 2) {
+    body = `${argsTxt}
+      <div class="cf-note">输入主密码复核。光凭"刚才解锁过"不够 —— 人可能已经离开。</div>
+      <div class="cf-field">
+        <input type="password" id="cfPw" placeholder="主密码" autocomplete="current-password">
+        <button class="btn" data-act="verify">复核</button>
+      </div>
+      <div class="cf-err" id="cfErr" hidden></div>
+      <div class="cf-btns"><button class="btn ghost" data-act="deny">取消</button></div>`;
+  } else {
+    body = `${argsTxt}
+      <div class="cf-btns">
+        <button class="btn ghost" data-act="deny">取消</button>
+        <button class="btn danger" data-act="allow">确认执行</button>
+      </div>`;
+  }
+
+  card.innerHTML = `
+    <div class="cf-bar"><i style="transform:scaleX(${Math.max(0,(p.deadline-Date.now())/(p.ttl*1000))})"></i></div>
+    <div class="cf-body">
+      <div class="cf-head">
+        ${riskBadge(isL3 ? "destructive" : "medium")}
+        <span class="act" style="font-family:var(--mono);font-size:11.5px;color:var(--muted)">${esc(c.action || "")}</span>
+        <span class="cf-time"></span>
+      </div>
+      <div class="cf-sum">${esc(c.summary || "")}</div>
+      ${steps}
+      ${body}
+    </div>`;
+
+  card.onclick = onConfirmClick;
+  const pw = card.querySelector("#cfPw");
+  if (pw) {
+    pw.focus();
+    pw.addEventListener("keydown", e => { if (e.key === "Enter") doVerify(); });
+  }
+  tickConfirm();
+}
+
+async function onConfirmClick(e) {
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const act = b.dataset.act;
+  if (act === "deny") return resolveConfirm(false, false);
+  if (act === "session") return resolveConfirm(true, true);
+  if (act === "allow") return resolveConfirm(true, false);
+  if (act === "step2") { PENDING.step = 2; renderConfirm(); return; }
+  if (act === "verify") return doVerify();
+}
+
+async function doVerify() {
+  if (!PENDING) return;
+  const pw = $("#cfPw");
+  const err = $("#cfErr");
+  const val = pw ? pw.value : "";
+  if (!val) { if (err) { err.textContent = "请输入密码"; err.hidden = false; } return; }
+  const btn = document.querySelector('#confirmCard [data-act="verify"]');
+  if (btn) { btn.disabled = true; btn.textContent = "复核中…"; }
+  try {
+    const r = await api("/api/auth/verify", { method: "POST", body: { password: val } });
+    if (r.ok) {
+      PENDING.step = 3;
+      renderConfirm();
+      return;
+    }
+    PENDING.fails++;
+    if (r.reason_code === "locked") {
+      PENDING.locked = true;
+      renderConfirm();
+      return;
+    }
+    if (PENDING.fails >= 3) { PENDING.locked = true; renderConfirm(); return; }
+    if (pw) pw.value = "";
+    renderConfirm();
+    const e2 = $("#cfErr");
+    if (e2) {
+      e2.textContent = `密码不正确，还可以试 ${3 - PENDING.fails} 次`;
+      e2.hidden = false;
+    }
+  } catch (e) {
+    if (err) { err.textContent = e.message; err.hidden = false; }
+    if (btn) { btn.disabled = false; btn.textContent = "复核"; }
+  }
+}
+
+async function resolveConfirm(allow, session) {
+  if (!PENDING) return;
+  const tok = PENDING.token;
+  clearPending();
+  try {
+    const turn = WS.ready
+      ? await WS.request({ type: "confirm", token: tok, allow, session })
+      : await api("/api/confirm", { method: "POST", body: { token: tok, allow, session } });
+    handleTurn(turn);
+  } catch (e) {
+    toast(e.message, 4000);
+  } finally {
+    refreshAudit(); refreshState();
+  }
+}
+
+/* ---------------- 渲染 ---------------- */
+function reportCard(r, source) {
+  const s = STATUS[r.status] || STATUS.rejected;
+  const SRC = { rule:["规则解析"], llm:["模型规划"], confirm:["你已确认"] };
+  const src = SRC[source];
+  const rk = r.risk && RISK[r.risk] ? r.risk : null;
+  return el(`
+    <div class="card ${s.cls}">
+      <div class="card-head">
+        <span class="tag ${s.cls}">${s.label}</span>
+        <span class="act">${esc(r.action)}</span>
+        ${rk ? riskBadge(rk) : ""}
+        ${src ? `<span class="src" style="font-size:9.5px;color:var(--faint)">${src[0]}</span>` : ""}
+        <span class="ms">${r.duration_ms} ms</span>
+      </div>
+      ${r.detail ? `<div class="kv"><span class="k">结果</span><span class="v">${esc(r.detail)}</span></div>` : ""}
+      ${r.verify_detail ? `<div class="kv"><span class="k">验证</span><span class="v ${r.status==="verified"?"dim":""}">${esc(r.verify_detail)}</span></div>` : ""}
+      ${r.undo_available ? `<div class="kv"><span class="k"></span><span class="v dim">可撤销 · 在「记录」里回滚</span></div>` : ""}
+    </div>`);
+}
+
+function dropWelcome() {
+  const w = $("#messages").querySelector(".welcome");
+  if (w) w.remove();
+}
+function addUser(text) {
+  dropWelcome();
+  $("#messages").appendChild(el(`<div class="msg user"><div class="bubble">${esc(text)}</div></div>`));
+  scrollDown();
+}
+function addBot(node) {
+  dropWelcome();
+  const w = el(`<div class="msg bot"><div class="who">JARVIS</div><div class="bot-text"></div></div>`);
+  w.querySelector(".bot-text").appendChild(node);
+  $("#messages").appendChild(w);
+  scrollDown();
+  return w;
+}
+function scrollDown() {
+  const m = $("#messages");
+  requestAnimationFrame(() => { m.scrollTop = m.scrollHeight; });
+}
+
+function handleTurn(turn) {
+  if (turn.kind === "need_confirm") { showConfirm(turn); return; }
+  if (turn.report) {
+    addBot(reportCard(turn.report, turn.source));
+    TTS.speak(turn.report.detail || "");
+  } else if (turn.text) {
+    addBot(el(`<div>${esc(turn.text)}</div>`));
+    TTS.speak(turn.text);
+  } else {
+    addBot(el(`<div style="color:var(--faint)">没有可执行的动作。</div>`));
+  }
+}
+
+async function send(text) {
+  if (!text.trim() || $("#send").disabled) return;
+  TTS.stop();                 /* 开口即打断：新指令进来，旧的朗读立刻停 */
+  addUser(text);
+  $("#input").value = ""; autoGrow();
+  $("#send").disabled = true;
+  BALL.busy++; paintBall();
+  streamSet("busy", "正在处理…", "");
+  const t0 = performance.now();
+  try {
+    const turn = WS.ready
+      ? await WS.request({ type: "command", text })
+      : await api("/api/command", { method: "POST", body: { text } });
+    const ms = Math.round(performance.now() - t0);
+    handleTurn(turn);
+    if (turn.report) {
+      const r = turn.report;
+      const st = STATUS[r.status] || STATUS.rejected;
+      const cls = r.status === "verified" ? "ok" : r.status === "failed" ? "bad" : "";
+      streamSet(cls, `${r.action} · ${st.label}`, `${ms} ms`);
+    } else if (turn.kind === "need_confirm") {
+      streamSet("", "等待你确认", `${ms} ms`);
+    } else {
+      streamSet("", "已回复", `${ms} ms`);
+    }
+  } catch (e) {
+    streamSet("bad", "出错 · " + e.message, "");
+    addBot(el(`<div class="card bad"><div class="card-head"><span class="tag bad">出错</span></div>
+      <div class="kv"><span class="k">原因</span><span class="v">${esc(e.message)}</span></div></div>`));
+  } finally {
+    BALL.busy = Math.max(0, BALL.busy - 1);
+    paintBall();
+    $("#send").disabled = false;
+    const ms = Math.round(performance.now() - t0);
+    const r = $("#streamRight");
+    if (r) r.textContent = ms + " ms";
+    refreshAudit(); refreshState();
+  }
+}
+
+function autoGrow() {
+  const t = $("#input");
+  t.style.height = "auto";
+  t.style.height = Math.min(t.scrollHeight, 120) + "px";
+}
+
+/* 推理离线或恢复中时，界面必须自己动起来 —— 不轮询的话，
+   supervisor 把进程拉起来、权重也加载完了，界面还停在"降级"上。 */
+let stateTimer = null;
+function pollWhileBroken() {
+  clearTimeout(stateTimer);
+  stateTimer = setTimeout(refreshState, 4000);
+}
+
+/* ---------------------------------------------------------------- 六域快照
+   服务端推的 `state` 帧，和 /api/state 里的 `snap` 是同一份数据、同一个函数
+   拼出来的。**界面只认这一份** —— 事件流回答"又发生了什么"，快照回答
+   "现在是什么样"，两者不能互相替代：只靠事件的话，丢一帧、刷新一次、
+   断线重连之后，界面就永久停在某个历史时刻而它自己不知道。 */
+let SNAP = null;
+
+const VOICE_TEXT = {
+  idle: "待命", listen: "在听", think: "在想", talk: "在说", confirm: "等确认",
+};
+
+function applyState(snap) {
+  if (!snap || !snap.version) return;
+  SNAP = snap;
+
+  /* 推理域。三个状态要分开：离线（进程没了）/ 加载中 / 就绪。
+     合成一个布尔的话，"正在加载"会被画成"离线"，用户就会去重启。 */
+  const inf = snap.inference || {};
+  const off = !inf.online || (!inf.ready && !inf.loading);
+  BALL.degraded = off;
+  NOTIF.quiet = off;
+  paintBall();
+
+  applyVoice(snap.voice || {});
+
+  /* 任务域。只画"现在值得看"的那几条 —— 已归档/已丢弃的不占地方。 */
+  const t = snap.tasks || {};
+  renderTasks((t.list || []).filter(x => TASK_ACTIVE.has(x.state)));
+}
+
+function applyVoice(v) {
+  VOICE = v || VOICE;
+  const btn = $("#btnMic");
+  if (btn) {
+    const ok = !!VOICE.available;
+    btn.hidden = false;
+    btn.disabled = !ok;
+    btn.dataset.state = VOICE.state || "idle";
+    /* 采集点在浏览器、但浏览器本身不支持录音时，按钮不能只是"能点" ——
+       点下去必然失败。这时候按"不可用"处理，理由写在 title 里。 */
+    if (ok && VOICE.source === "remote" && !MIC.supported()) {
+      btn.disabled = true;
+    }
+    const wakeWord = (VOICE.wake && VOICE.wake.words && VOICE.wake.words[0]) || "贾维斯";
+    const why = !ok
+      ? (VOICE.note || VOICE.last_error || "语音未启用")
+      : VOICE.source === "remote" && !MIC.supported()
+        ? "浏览器不支持录音（需要 localhost 或 https）"
+        : VOICE.mode === "vad"
+          ? `语音：${VOICE_TEXT[VOICE.state] || "待命"}（点一下常开；说“${wakeWord}”叫醒）`
+          : `语音：${VOICE_TEXT[VOICE.state] || "待命"}（按住说话）`;
+    btn.title = why;
+    btn.setAttribute("aria-label", why);
+    /* 麦克风关着的时候把原因写在小字里，而不是只把按钮变灰 ——
+       灰按钮不说话，用户不知道是"没开"还是"坏了"。 */
+    const hint = $("#micHint");
+    if (hint) {
+      const blocked = ok && VOICE.source === "remote" && !MIC.supported();
+      hint.hidden = ok && !blocked;
+      hint.textContent = ok ? (blocked ? why : "") : why;
+    }
+  }
+  /* 说话/在想的时候球要跟着变。**用语音域的状态覆盖 BALL** ——
+     键盘打字时 BALL.busy 自己会动，但语音这条路上没有"发送"这个动作，
+     球只能靠这里驱动。 */
+  if (VOICE.state === "listen") BALL.listening = true;
+  else if (VOICE.state === "idle") BALL.listening = false;
+  if (VOICE.state === "talk") BALL.speaking = true;
+  else if (VOICE.state !== "talk" && BALL.speaking && VOICE.available) BALL.speaking = false;
+  paintBall();
+}
+
+let VOICE = { available: false, state: "idle", level: 0, mode: "ptt",
+              source: "remote", wake: { enabled: false, active: false, words: [] } };
+
+async function refreshState() {
+  try {
+    const s = await api("/api/state");
+    /* 有快照就先按快照渲染一遍。**HTTP 和 WS 走同一套** ——
+       否则"刷新页面后的状态"和"WS 推来的状态"会慢慢分叉，
+       而分叉只会在某个特定操作顺序下才看得出来。 */
+    if (s.snap) applyState(s.snap);
+    const b = s.backend || {};
+    const inf = s.inference || {};
+    const INF_REMOTE = inf.mode === "remote";
+    const INF_STATE = !INF_REMOTE ? "local"
+      : !inf.reachable ? "offline"
+      : inf.loading ? "loading"
+      : inf.ready ? "ready" : "idle";
+
+    /* 权限降级（B2）。和"推理离线"是两件事：
+       推理离线 = 不会说话；权限降级 = 不许动手。两个都要能同时显示。 */
+    const deg = s.degrade || {};
+    DEGRADED = !!deg.degraded;
+
+    /* 降级：推理不可用。这是真实信号，不是猜的 ——
+       通知也靠它决定"浮出"还是"静默入列"。 */
+    BALL.degraded = DEGRADED || INF_STATE === "offline"
+                 || INF_STATE === "loading" || b.backend === "none";
+    NOTIF.quiet = BALL.degraded;
+    paintBall();
+
+    const sess = s.session || {};
+    const a = s.auth || {};
+    AUTH_ON = s.require_auth !== false;
+    const warn = $("#authWarn");
+    if (warn) warn.hidden = AUTH_ON;
+
+    const dchip = $("#degWarn");
+    if (dchip) {
+      dchip.hidden = !DEGRADED;
+      dchip.classList.toggle("bad", DEGRADED);
+      if (DEGRADED) dchip.title = `权限已降级：${deg.reason || ""}。去「安全」页恢复`;
+    }
+    /* 任务条（CA-15）。**表里一条任务都没有时，一次请求都不发。**
+       现在编排器没开，tasks.tasks 恒为 0，所以这段等于不存在 ——
+       主界面和加这个功能之前完全一样。等 C 阶段开始写任务，它会自己亮。 */
+    const tstat = s.tasks || null;
+    if (tstat && (tstat.tasks || 0) > 0) {
+      try { renderTasks((await api("/api/tasks?n=10")).tasks); }
+      catch (e) { renderTasks([]); }
+    } else {
+      renderTasks([]);
+    }
+
+    const enrolled = a.enabled_factors || [];
+    const idle = sess.idle_s != null ? sess.idle_s + "s" : "—";    const ttl = sess.ttl ? Math.round(sess.ttl / 60) + "min" : "—";
+    const modelName = (b.model_name || "").replace(/\.gguf$/i, "");
+
+    $("#runState").innerHTML = `
+      <div class="secrow"><span class="k">引擎</span><span class="v mono">${
+        INF_STATE === "offline" ? "离线 · 进程已退出"
+        : INF_STATE === "loading" ? "恢复中 · 加载权重"
+        : esc(b.backend || "—") + (b.ready ? " · 就绪" : "")}</span></div>
+      <div class="secrow"><span class="k">模型</span><span class="v mono">${esc(modelName || "—")}</span></div>
+      <div class="secrow"><span class="k">上下文</span><span class="v mono">${b.n_ctx || "—"} tok</span></div>
+      <div class="secrow"><span class="k">通道</span><span class="v mono">${WS.ready ? "已连接" : "未连接"}</span></div>
+      <div class="secrow"><span class="k">会话</span><span class="v mono">${AUTH_ON ? `闲置 ${idle} / ${ttl}` : "门禁关闭"}</span></div>
+      <div class="secrow"><span class="k">记录</span><span class="v mono">${s.audit_count ?? 0} 条执行 · ${s.facts_count ?? 0} 条事实</span></div>`;
+
+    /* 能力开关（CA-14）。关着的项用灰的，开着的是正文色 ——
+       一眼就能看出"现在哪些能力没开"，而不是去翻 config.toml。 */
+    const feat = s.features || {};
+    const fl = feat.list || [];
+    const featBox = $("#featList");
+    if (featBox) {
+      featBox.innerHTML = `
+        <div class="secrow"><span class="k">模式</span><span class="v">${esc(feat.note || "—")}</span></div>
+        ${fl.map(f => `<div class="flagrow">
+          <span class="fk">${esc(f.name)}</span>
+          <span class="fv ${f.on ? "on" : "off"}">${f.on ? "开" : "关"}</span>
+          <span class="fd">${esc(f.desc)}</span></div>`).join("")}
+        ${(feat.unknown || []).length ? `<div class="secrow"><span class="k">写错</span>
+          <span class="v" style="color:var(--l2)">${esc(feat.unknown.join("、"))} · 这些键没生效</span></div>` : ""}
+        ${(feat.legacy || []).length ? `<div class="secrow"><span class="k">旧名</span>
+          <span class="v" style="color:var(--muted)">${esc(feat.legacy.join("、"))} · 仍然生效，建议改成 *_enabled</span></div>` : ""}
+        ${(s.orchestrator && s.orchestrator.enabled) ? `<div class="secrow"><span class="k">编排器</span>
+          <span class="v">已推进 ${s.orchestrator.runs || 0} 条任务 · 待跑 ${s.orchestrator.pending || 0}${
+            s.orchestrator.concurrent
+              ? ` · <b>并发 ${s.orchestrator.in_flight || 0}/${s.orchestrator.workers || 1}</b>`
+              : " · 串行"}</span></div>` : ""}
+        ${(s.checkpoint) ? `<div class="secrow"><span class="k">检查点</span>
+          <span class="v">${s.checkpoint.records || 0} 条记录 · 待撤 ${
+            (s.checkpoint.by_state || {}).open || 0} 条
+            ${((s.checkpoint.recent || []).length)
+              ? `<button class="mini" data-rollback="${esc(s.checkpoint.recent[0].task_id)}"
+                   title="把最近那次任务写过的文件恢复回去">回滚最近一次</button>` : ""}</span></div>` : ""}
+        <div class="secrow"><span class="k">怎么改</span><span class="v">编辑 config.toml 的 [features]，改完重启</span></div>`;
+    }
+
+    const facChips = enrolled.length
+      ? enrolled.map(f => `<span class="fchip">${esc(FACTOR_NAME[f] || f)}
+          <i data-del="${esc(f)}" title="清除">×</i></span>`).join("")
+      : `<span class="fchip empty">仅密码</span>`;
+
+    $("#secList").innerHTML = `
+      ${AUTH_ON ? "" : `<div class="secrow"><span class="k">门禁</span><span class="v" style="color:var(--l2)">已关闭 · 开发模式</span></div>`}
+      <div class="secrow"><span class="k">策略</span><span class="v">${esc(a.policy_text || "—")}${a.policy_explicit ? "" : " · 默认"}</span></div>
+      <div class="secrow"><span class="k">密钥</span><span class="v mono">${
+        !AUTH_ON && !a.initialized ? "未设置"
+        : a.key_protection === "dpapi" ? "DPAPI 本机绑定"
+        : (a.key_protection && a.key_protection !== "unknown" ? esc(a.key_protection) : "—")}</span></div>
+      <div class="secrow"><span class="k">因子</span><div class="v fchips">${facChips}</div></div>
+      <div class="secrow"><span class="k">免检</span><span class="v">${((s.policy && s.policy.session_allow) || []).length
+        ? esc(s.policy.session_allow.join("、")) : "无"}</span></div>
+      ${DEGRADED ? `
+      <div class="degbox">
+        <div class="deghd">权限已降级</div>
+        <div class="degwhy">${esc(deg.reason || "连续执行失败")}。现在只能对话，不能动系统。</div>
+        <div class="degform">
+          <input id="degPw" type="password" placeholder="密码" autocomplete="current-password">
+          <input id="degAck" placeholder="输入「我确认恢复」">
+          <button class="btn sm" id="degBtn">恢复</button>
+        </div>
+        <div class="degnote">冷却 ${deg.cooldown_left_s || 0}s · 失败 ${deg.failures || 0}/${deg.threshold || 5}${
+          AUTH_ON ? "" : " · 门禁关闭时只校验确认短语"}</div>
+      </div>` : ""}`;
+
+    if (DEGRADED) {
+      const btn = $("#degBtn");
+      if (btn) btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          const r = await api("/api/degrade/recover", {
+            method: "POST",
+            body: { password: $("#degPw").value, ack: $("#degAck").value.trim() },
+          });
+          toast(r.ok ? "已恢复" : (r.message || "恢复失败"), r.ok ? 2600 : 4200);
+          if (r.ok) { DEGRADED = false; refreshState(); }
+        } catch (e) { toast(e.message, 4200); }
+        finally { btn.disabled = false; }
+      };
+    }
+
+    $("#secList").querySelectorAll("[data-del]").forEach(x => x.onclick = async () => {
+      const f = x.dataset.del;
+      if (!confirm(`清除已录入的${FACTOR_NAME[f] || f}？清除后该项无法再用于解锁。`)) return;
+      try {
+        await api("/api/auth/factor/delete", { method: "POST", body: { factor: f } });
+        toast(`${FACTOR_NAME[f] || f}已清除`);
+      } catch (e) { toast(e.message, 4000); }
+      refreshState(); refreshGate();
+    });
+
+    $("#secList").querySelectorAll("[data-rollback]").forEach(x => x.onclick = async () => {
+      const tid = x.dataset.rollback;
+      // 二次确认是**必须**的：回滚会把文件恢复成旧内容，而用户手上
+      // 可能正开着那个文件、或者已经基于新内容做了别的事。
+      // 这一下不可逆（虽然回滚前会存一份当前状态，但那是代码的退路，
+      // 不是用户能理解的东西），所以要先问。
+      if (!confirm(`把这批任务写过的文件恢复回去？\n任务：${tid}\n\n` +
+                   `恢复之后，这些文件会变回执行之前的内容。`)) return;
+      try {
+        const r = await api("/api/rollback", { method: "POST", body: { task_id: tid } });
+        toast(r.detail || (r.ok ? "已回滚" : "回滚未完成"), 5000);
+        // 撤不了的那几步要逐条说出来。静默跳过会让人以为全撤干净了。
+        if ((r.problems || []).length) console.warn("回滚未完成的部分：", r.problems);
+      } catch (e) { toast(e.message, 4000); }
+      refreshState();
+    });
+
+    $("#btnEnrollFace").textContent = enrolled.includes("face") ? "重录人脸" : "录人脸";
+    $("#btnEnrollVoice").textContent = enrolled.includes("voice") ? "重录声纹" : "录声纹";
+    if (a.policy) $("#policySel").value = a.policy;
+
+    if (INF_STATE === "offline" || INF_STATE === "loading") pollWhileBroken();
+    else clearTimeout(stateTimer);
+  } catch (e) {}
+}
+
+async function enroll(factor) {
+  const label = factor === "face" ? "人脸" : "声纹";
+  const btn = factor === "face" ? $("#btnEnrollFace") : $("#btnEnrollVoice");
+  btn.disabled = true;
+  btn.textContent = factor === "face" ? "扫描中…" : "聆听中…";
+  toast(factor === "face" ? "请正对镜头，保持光线充足" : "请说话 2.5 秒…", 3000);
+  try {
+    const r = await api("/api/auth/enroll", { method: "POST", body: { factor } });
+    if (r.ok) { toast(`${label}已录入`); refreshGate(); }
+    else toast(r.error || "录入失败", 4000);
+  } catch (e) { toast(e.message, 4000); }
+  finally {
+    btn.disabled = false;
+    await refreshState();
+  }
+}
+
+async function setPolicy(v) {
+  try {
+    await api("/api/auth/policy", { method: "POST", body: { policy: v } });
+    toast("策略已更新");
+  } catch (e) { toast(e.message, 4000); }
+  refreshState();
+}
+
+async function refreshAudit() {
+  try {
+    const { records } = await api("/api/audit?n=40");
+    const box = $("#feed");
+    if (!box) return;
+    if (!records.length) { box.innerHTML = '<div class="empty-hint">还没有执行记录</div>'; return; }
+    const last = records[records.length - 1];
+    if (last && !$("#pFoot").classList.contains("busy")) {
+      $("#streamRight").textContent = "上次 " + (last.ts || "").slice(11, 19);
+    }
+    box.innerHTML = records.slice().reverse().map(r => {
+      const st = STATUS[r.status] || STATUS.rejected;
+      const cls = st.cls === "ok" ? "ok" : st.cls === "warn" ? "warn"
+                : st.cls === "bad" ? "bad" : "info";
+      const t = (r.ts || "").slice(11, 19);
+      const rk = r.risk && RISK[r.risk] ? riskBadge(r.risk) : "";
+      const mode = (r.extra && r.extra.confirm) === "session" ? " · 本会话免检"
+                 : (r.extra && r.extra.confirm) === "prompt" ? " · 已确认" : "";
+      // 生效档位。**只在和声明档位不一样时才显示** ——
+      // 一样的时候右边那个 riskBadge 已经写着"L0 · 只读"了，
+      // 再补一个"L0"就是同一句话说两遍，只会让行变挤。
+      const lv = r.extra && r.extra.level != null ? Number(r.extra.level) : null;
+      const baseLv = r.risk && RISK[r.risk] ? RISK[r.risk].lv : null;
+      const lvChip = (lv !== null && baseLv !== null && lv !== baseLv)
+        ? `<span class="lv l${lv}" title="策略层把这一档改了：声明 L${baseLv} → 实际 L${lv}">L${lv}</span>`
+        : "";
+      const cid = r.call_id || (r.extra && r.extra.call_id) || "";
+      /* 时间轴的一条。结构上三块：圆点（在竖线上）、卡片、卡片里
+         第一行是动作名 + 徽标，第二行是时间，第三行才是明细。
+         时间紧贴在标题下面 —— 它属于这件事，不属于"这一列"。 */
+      return `<div class="tl" data-call="${esc(cid)}" title="${cid ? "点击查看这次调用的完整链路" : ""}">
+        <span class="tl-dot ${cls}"></span>
+        <div class="tl-card">
+          <div class="tl-top"><span class="tl-act">${esc(r.action)}</span>${rk}${lvChip}</div>
+          <div class="tl-time">${t}</div>
+          <div class="tl-detail">${esc((r.detail || "").slice(0, 60))}${mode}</div>
+        </div></div>`;
+    }).join("");
+
+    /* 点一行 → 用 call_id 把这次调用的所有记录拉回来。
+       一次调用可能留下好几条（先拒绝、改参数再来、确认后执行），
+       它们共享同一个 call_id —— 分开看像三件不相干的事，
+       拼起来才是一条"它到底经历了什么"。 */
+    box.querySelectorAll(".tl[data-call]").forEach(row => {
+      row.onclick = async () => {
+        const cid = row.dataset.call;
+        if (!cid) return;
+        const open = row.nextElementSibling;
+        if (open && open.classList.contains("chain")) { open.remove(); return; }
+        try {
+          const d = await api(`/api/audit?call_id=${encodeURIComponent(cid)}`);
+          const html = (d.records || []).map(x => {
+            const st = STATUS[x.status] || STATUS.rejected;
+            return `<div class="ci"><span class="ct">${(x.ts || "").slice(11, 19)}</span>
+              <span class="cs ${st.cls}">${esc(st.label)}</span>
+              <span class="cd">${esc((x.detail || "").slice(0, 80))}</span></div>`;
+          }).join("") || `<div class="ci"><span class="cd">没有找到这条链路</span></div>`;
+          const el2 = document.createElement("div");
+          el2.className = "chain";
+          el2.innerHTML = `<div class="chd">${esc(cid)} · ${d.chain || 0} 段</div>${html}`;
+          row.after(el2);
+        } catch (e) { toast(e.message, 3600); }
+      };
+    });
+  } catch (e) {}
+}
+
+async function renderFacts() {
+  try {
+    const { facts, ranked } = await api("/api/facts");
+    const list = ranked || facts;
+    const box = $("#facts");
+    if (!box) return;
+    if (!list.length) { box.innerHTML = '<div class="empty-hint">还没有记住任何事</div>'; return; }    box.innerHTML = list.map(f => {
+      const pinned = !!f.pinned;
+      const dimmed = f.weight_override !== null && f.weight_override !== undefined && f.weight_override < 0;
+      return `<div class="fact${pinned ? " pinned" : ""}" data-k="${esc(f.key)}">
+        <div class="fc-top">
+          <b class="fc-key" title="${esc(f.key)}">${esc(f.key)}</b>
+          <span class="fc-cnt" title="被提及次数">${f.mention_count ?? 1}×</span>
+          <span class="fc-acts">
+            <span class="fa pin${pinned ? " on" : ""}" title="${pinned ? "取消置顶" : "置顶"}">📌</span>
+            <span class="fa dim${dimmed ? " on" : ""}" title="${dimmed ? "恢复自动权重" : "降权：以后少提这个"}">📉</span>
+            <span class="fa x" title="删除">✕</span>
+          </span>
+        </div>
+        <div class="fc-val">${esc(f.value)}</div>
+      </div>`;
+    }).join("");
+
+    box.querySelectorAll(".fact").forEach(row => {
+      const k = row.dataset.k;
+      row.querySelector(".pin").onclick = async () => {
+        const on = !row.classList.contains("pinned");
+        await api("/api/facts/pin", { method: "POST", body: { key: k, on } });
+        renderFacts();
+      };
+      row.querySelector(".dim").onclick = async () => {
+        const on = !row.querySelector(".dim").classList.contains("on");
+        await api("/api/facts/weight", { method: "POST", body: { key: k, weight: on ? -1 : null } });
+        renderFacts();
+      };
+      row.querySelector(".x").onclick = async () => {
+        await api("/api/facts/delete", { method: "POST", body: { key: k } });
+        renderFacts(); refreshState();
+      };
+    });
+  } catch (e) {}
+}
+
+/* C1：记忆检索。**空结果要明说"没找到"** ——
+   一片空白会让人以为是卡住了，或者以为"它什么都没记住"，
+   而实际是"有记忆，但都和这句话无关"。这两件事必须分开说。 */
+async function findFacts() {
+  const q = ($("#fq").value || "").trim();
+  const box = $("#facts");
+  if (!q) { renderFacts(); return; }
+  try {
+    const d = await api(`/api/facts?q=${encodeURIComponent(q)}&n=20`);
+    const hits = d.hits || [];
+    if (!hits.length) {
+      box.innerHTML = `<div class="empty-hint">没有和「${esc(q)}」相关的记忆</div>`;
+      return;
+    }
+    box.innerHTML = hits.map(h => `<div class="hit">
+      <span class="hs">${Number(h.score).toFixed(3)}</span>
+      <div class="ht">${esc(h.text)}</div>
+      <div class="hw">${esc(h.why)}</div>
+    </div>`).join("");
+  } catch (e) { toast(e.message, 3600); }
+}
+
+async function loadHistory() {  const box = $("#messages");
+  box.innerHTML = "";
+  let turns = [];
+  try { turns = (await api("/api/history?n=40")).turns || []; } catch (e) {}
+  if (!turns.length) {
+    box.appendChild(el(`<div class="welcome">
+      <h2>全本地运行，数据不出这台机器</h2>
+      <p>可以让我截图、查磁盘、整理文件，或者记住一些事。</p>
+      <div class="flow"><span>校验</span><i>→</i><span>确认</span><i>→</i><span>执行</span><i>→</i><span>验证</span><i>→</i><span>审计</span></div>
+      <div class="w-grid">
+        <button class="w-card" data-cmd="截个图"><b>截图</b><span>抓当前屏幕</span></button>
+        <button class="w-card" data-cmd="查一下磁盘空间"><b>磁盘空间</b><span>各分区总量与剩余</span></button>
+        <button class="w-card" data-cmd="系统信息"><b>系统信息</b><span>CPU、内存、版本</span></button>
+        <button class="w-card" data-cmd="列出桌面上有哪些文件"><b>桌面文件</b><span>列出清单</span></button>
+      </div>
+    </div>`));
+    box.querySelectorAll(".w-card").forEach(b => b.onclick = () => send(b.dataset.cmd));
+    return;
+  }
+  for (const t of turns) {
+    if (t.role === "user") addUser(t.content);
+    else if (t.meta && t.meta.report) {
+      const w = el(`<div class="msg bot"><div class="who">JARVIS</div><div class="bot-text"></div></div>`);
+      w.querySelector(".bot-text").appendChild(reportCard(t.meta.report, t.meta.source));
+      box.appendChild(w);
+    } else addBot(el(`<div>${esc(t.content)}</div>`));
+  }
+  scrollDown();
+}
+
+async function openModels() {
+  $("#modelOverlay").classList.add("show");
+  $("#modelList").innerHTML = '<div class="empty-hint">读取中…</div>';
+  try {
+    const { models } = await api("/api/models");
+    if (!models.length) { $("#modelList").innerHTML = '<div class="empty-hint">模型目录是空的</div>'; return; }
+    $("#modelList").innerHTML = models.map(m => `
+      <div class="factor">
+        <div style="min-width:0;flex:1">
+          <div class="nm">${esc(m.name)}</div>
+          <div class="st">${m.size_gb} GB${m.active ? " · 当前使用" : ""}${m.roles ? " · " + esc(m.roles.join("/")) : ""}</div>
+        </div>
+        <button class="btn sm" data-load="${esc(m.path)}" ${m.active ? "disabled" : ""}>
+          ${m.active ? "使用中" : "加载"}
+        </button>
+      </div>`).join("");
+    $("#modelList").querySelectorAll("[data-load]").forEach(b => b.onclick = async () => {
+      b.disabled = true; b.textContent = "加载中…";
+      try {
+        const r = await api("/api/model/load", { method: "POST", body: { path: b.dataset.load } });
+        if (r.ok) { toast("模型已切换"); $("#modelOverlay").classList.remove("show"); refreshState(); }
+        else { toast(r.error || "加载失败"); b.disabled = false; b.textContent = "加载"; }
+      } catch (e) { toast(e.message); b.disabled = false; b.textContent = "加载"; }
+    });
+  } catch (e) { $("#modelList").innerHTML = `<div class="empty-hint">${esc(e.message)}</div>`; }
+}
+
+/* ---------------- 解锁层 ---------------- */
+let HARDWARE = null;
+
+const REASON = {
+  bad_password:    "密码不正确",
+  need_factor:     "密码正确，但还缺一项生物特征",
+  mismatch:        "生物特征不匹配，未放行",
+  locked:          "连续失败次数过多，已临时锁定",
+  not_initialized: "还没有设置主密码",
+  crypto_error:    "本机密码学模块异常，无法校验密码",
+  internal:        "本地服务内部错误",
+};
+const MISSING_NAME = {
+  password: "密码",
+  "face|voice": "人脸或声纹",
+  "password|face|voice": "任意一项因子",
+};
+
+function holoState(text, cls) {
+  const n = $("#holoState");
+  if (!n) return;
+  n.textContent = text;
+  n.className = "holo-state" + (cls ? " " + cls : "");
+}
+
+function clearGateErr() {
+  for (const id of ["#unlockErr", "#setupErr"]) {
+    const n = $(id);
+    n.classList.remove("show", "warn");
+    n.textContent = "";
+  }
+  holoState("已锁定", "");
+}
+
+async function refreshGate() {
+  let st;
+  try { st = await (await fetch("/api/auth/status")).json(); }
+  catch (e) {
+    $("#gate").classList.add("show-gate");
+    holoState("后端未就绪", "bad");
+    return;
+  }
+  HARDWARE = st.hardware || {};
+  clearGateErr();
+
+  if (st.require_auth === false) { enterApp(); return; }
+
+  $("#gate").classList.add("show-gate");
+
+  if (!st.initialized) {
+    $("#gateSetup").style.display = "";
+    $("#gateUnlock").style.display = "none";
+    setTimeout(() => $("#pw1").focus(), 60);
+    return;
+  }
+  $("#gateSetup").style.display = "none";
+  $("#gateUnlock").style.display = "";
+
+  const pol = st.policy || "password";
+  POLICY = pol;
+  const needBio = pol !== "password";
+  $("#factorPw").style.display = pol === "biometric" ? "none" : "";
+
+  $("#policyNote").innerHTML = `当前策略：<b>${esc(st.policy_text || pol)}</b>` +
+    (st.policy_explicit ? "" : " · 默认") +
+    (st.locked_for > 0 ? ` · <b style="color:#F0656F">锁定 ${st.locked_for}s</b>` : "");
+
+  const face = HARDWARE.face || {};
+  const fBtn = $("#btnFace"), fBox = $("#factorFace");
+  fBox.style.display = needBio ? "" : "none";
+  if (!face.opencv) { $("#faceSt").textContent = "opencv 未安装"; fBtn.disabled = true; fBox.classList.add("off"); }
+  else if (!face.camera) { $("#faceSt").textContent = "未检测到摄像头"; fBtn.disabled = true; fBox.classList.add("off"); }
+  else if (!(st.factors && st.factors.face && st.factors.face.enabled)) {
+    $("#faceSt").textContent = "未录入"; fBtn.disabled = true; fBox.classList.add("off");
+  } else { $("#faceSt").textContent = "点击扫描"; fBtn.disabled = false; fBox.classList.remove("off"); }
+
+  const voice = HARDWARE.voice || {};
+  const vBtn = $("#btnVoice"), vBox = $("#factorVoice");
+  vBox.style.display = needBio ? "" : "none";
+  if (!voice.ready) { $("#voiceSt").textContent = "未检测到麦克风"; vBtn.disabled = true; vBox.classList.add("off"); }
+  else if (!(st.factors && st.factors.voice && st.factors.voice.enabled)) {
+    $("#voiceSt").textContent = "未录入"; vBtn.disabled = true; vBox.classList.add("off");
+  } else { $("#voiceSt").textContent = "点击后说话 2.5 秒"; vBtn.disabled = false; vBox.classList.remove("off"); }
+
+  if (st.unlocked) { enterApp(); return; }
+  setTimeout(() => { if (pol !== "biometric") $("#pw").focus(); }, 60);
+}
+
+function adoptSession(r) {
+  SESSION = r.session;
+  sessionStorage.setItem("jarvis.session", SESSION);
+}
+
+async function doSetup() {
+  const a = $("#pw1").value, b = $("#pw2").value, err = $("#setupErr");
+  err.classList.remove("show", "warn");
+  if (a.length < 8) { err.textContent = "密码至少 8 位"; err.classList.add("show"); return; }
+  if (a !== b) { err.textContent = "两次输入不一致"; err.classList.add("show"); return; }
+  $("#btnSetup").disabled = true;
+  try {
+    const r = await api("/api/auth/setup", { method: "POST", body: { password: a } });
+    $("#pw1").value = $("#pw2").value = "";
+    if (!r.ok) { err.textContent = r.reason || "创建失败"; err.classList.add("show"); return; }
+    if (r.session) adoptSession(r);
+    toast("身份已创建");
+    enterApp();
+  } catch (e) {
+    err.textContent = e.message; err.classList.add("show");
+  } finally { $("#btnSetup").disabled = false; }
+}
+
+function gateBusySet(on, label) {
+  gateBusy = on;
+  if (on) { holoState(label || "正在校验", "busy"); return; }
+  const cur = $("#holoState");
+  if (cur && !cur.classList.contains("bad") && !cur.classList.contains("ok")) holoState("已锁定", "");
+}
+
+async function doUnlock(mode) {
+  if (gateBusy) return;
+  const err = $("#unlockErr");
+  err.classList.remove("show", "warn");
+
+  const needPw = POLICY !== "biometric";
+  const pw = $("#pw").value;
+  const body = {};
+
+  if (mode === "password") {
+    if (!pw) { err.textContent = "请输入密码"; err.classList.add("show"); $("#pw").focus(); return; }
+    body.password = pw;
+  } else {
+    if (needPw && !pw) { err.textContent = "请先输入主密码"; err.classList.add("show"); $("#pw").focus(); return; }
+    if (needPw) body.password = pw;
+    if (mode === "face") body.face_from_camera = true;
+    if (mode === "voice") body.voice_from_mic = true;
+  }
+
+  gateBusySet(true, mode === "face" ? "正在识别人脸…" : mode === "voice" ? "正在聆听，请说话…" : "正在校验…");
+  try {
+    const r = await api("/api/auth/unlock", { method: "POST", body });
+    if (r.ok) {
+      adoptSession(r);
+      $("#pw").value = "";
+      holoState("已验证", "ok");
+      const fs = (r.passed || []).map(f => FACTOR_NAME[f] || f).join(" + ");
+      toast("已解锁 · " + fs + (r.degraded ? "（生物因子不可用，已降级）" : ""));
+      if (r.degraded) setTimeout(() => toast((r.notes || []).join("；"), 5000), 800);
+      enterApp();
+      return;
+    }
+
+    const code = r.reason_code || "";
+    let text = REASON[code] || r.reason || "认证未通过";
+    if (code === "need_factor") {
+      const miss = (r.missing || []).map(m => MISSING_NAME[m] || m).join("、");
+      text = "密码正确" + (miss ? `，还需要：${miss}` : "，但还缺一项生物特征");
+      err.classList.add("warn");
+    } else if (code === "locked" && r.locked_for > 0) {
+      text = `连续失败过多，请等待 ${r.locked_for} 秒`;
+    }
+
+    err.textContent = text;
+    err.classList.add("show");
+    holoState(code === "need_factor" ? "还差一项" : code === "locked" ? "已锁定" : "拒绝访问",
+              code === "need_factor" ? "" : "bad");
+
+    if ((r.wrong || []).includes("password")) { $("#pw").value = ""; $("#pw").focus(); }
+    if (r.locked_for > 0) {
+      $("#policyNote").innerHTML = `已锁定 <b style="color:#F0656F">${r.locked_for}s</b>`;
+    }
+  } catch (e) {
+    err.textContent = e.message; err.classList.add("show");
+  } finally { gateBusySet(false); }
+}
+
+function showGate() {
+  SESSION = "";
+  sessionStorage.removeItem("jarvis.session");
+  WS.disconnect();
+  clearPending();
+  TTS.stop();
+  closePanel();
+  switchView("chat");
+  document.body.classList.remove("authed");
+  $("#gate").classList.remove("hide");
+  refreshGate();
+}
+
+/* ---------------- 启动 · 全息汇聚 ----------------
+   丝线从四面流向球的位置，只有引头那一段亮；聚成球后整层淡出，球接手。
+   汇聚点取球的实际坐标 —— 在屏幕中心聚完再让球"跳"到右边，空间上就断了。 */
+const BOOT = {
+  el: null, done: false, onDone: null,
+
+  build() {
+    /* 汇聚点在窗口正中、略偏上 —— 那是人眼觉得"重心"的位置。
+       原来取的是球的位置，现在窗口里没有球了；而且几何中心偏下，
+       聚在那儿会显得整个画面往下坠。 */
+    const W = window.innerWidth, H = window.innerHeight;
+    const cx = W / 2, cy = H / 2 - H * 0.04;
+    const w = 64;
+    const root = $("#boot");
+    root.style.setProperty("--bx", cx.toFixed(1) + "px");
+    root.style.setProperty("--by", cy.toFixed(1) + "px");
+    root.style.setProperty("--seed", w.toFixed(1) + "px");
+
+    /* 画布铺满视口、坐标就是像素 —— 固定 1200×1200 的画布配死半径时，
+       球一贴到右边，左边的丝线就整片跑到屏幕外，留下半屏黑。 */
+    const svg = root.querySelector(".boot-sigil");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+    /* 阵纹收在球周围：它是"阵"，不是背景装饰，铺满整屏就成了纹理。 */
+    const base = Math.min(W, H);
+    $("#sigRings").innerHTML =
+      `<g transform="translate(${cx.toFixed(1)},${cy.toFixed(1)})">` +
+      `<circle class="r1" cx="0" cy="0" r="${(base * 0.20).toFixed(1)}"/>` +
+      `<circle class="r2" cx="0" cy="0" r="${(base * 0.27).toFixed(1)}"/>` +
+      `<circle class="r3" cx="0" cy="0" r="${(base * 0.36).toFixed(1)}"/>` +
+      `</g>`;
+
+    /* 丝线从**屏幕边缘**出发，不是从某个半径的圆上。
+       长度差很多（球贴着右边时右边那条只有几十像素），所以每条按自己的
+       长度给时长，让光点的线速度大致一致 —— 否则短的那条慢得像卡住。 */
+    const N = 10;
+    let maxT = 1;
+    const starts = [];
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2 - Math.PI / 2 + 0.12;
+      const dx = Math.cos(a), dy = Math.sin(a);
+      const tx = Math.abs(dx) > 1e-6 ? (dx > 0 ? (W - cx) : cx) / Math.abs(dx) : 1e9;
+      const ty = Math.abs(dy) > 1e-6 ? (dy > 0 ? (H - cy) : cy) / Math.abs(dy) : 1e9;
+      const t = Math.min(tx, ty);
+      starts.push({ a, dx, dy, t });
+      maxT = Math.max(maxT, t);
+    }
+
+    let s = "";
+    for (let i = 0; i < N; i++) {
+      const { dx, dy, t } = starts[i];
+      /* 起点再往外推 8%：从屏幕外进来，而不是"凭空出现在边缘上" */
+      const x0 = cx + dx * t * 1.08, y0 = cy + dy * t * 1.08;
+      /* 控制点在中点、沿法线偏一点 —— 直线辐条像车轮，弧线才像被吸进去 */
+      const mx = (x0 + cx) / 2, my = (y0 + cy) / 2;
+      const bend = (i % 2 ? 1 : -1) * Math.min(110, t * 0.15);
+      const qx = mx - dy * bend, qy = my + dx * bend;
+      const d = `M${x0.toFixed(1)},${y0.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${cx.toFixed(1)},${cy.toFixed(1)}`;
+      const dur = (0.56 + (t / maxT) * 0.44).toFixed(2);
+      /* 三层同一条曲线：底纹（一直在）、光带（跟着光斑走）、光斑（一个圆）。
+         圆的位置由 play() 每帧算出来，这里只给个起点。 */
+      s += `<g class="th" style="--dur:${dur}s">`
+         + `<path class="th-rail" d="${d}"/>`
+         + `<path class="th-glow" d="${d}"/>`
+         + `<path class="th-core" d="${d}"/>`
+         + `<circle class="th-head" r="4.6" cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}"/>`
+         + `</g>`;
+    }
+    $("#sigThreads").innerHTML = s;
+  },
+
+  play(onDone) {
+    this.onDone = onDone || null;
+    /* 重置。锁定 → 解锁会再走一次 enterApp；不重置的话 done 还是 true，
+       第二次 play 会立刻被 finish() 的守卫吞掉，动画不播、面板也不展开。 */
+    this.done = false;
+    /* 上一轮的定时器必须全部掐掉。它们里面挂着 finish() ——
+       两次 play 隔得近（锁了立刻再解锁）时，上一轮那个 1.69s 的定时器
+       会把这一轮的动画提前掐死，看起来像"启动动画闪一下就没了"。
+       这个坑只有在快速重播时才显形，正常点一次是碰不到的。 */
+    (this.timers || []).forEach(clearTimeout);
+    this.timers = [];
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    if (motionReduced()) { this.finish(); return; }
+    const root = $("#boot");
+    if (!root) { this.finish(); return; }
+    this.el = root;
+    root.classList.remove("gone", "done", "bloom");
+    root.classList.add("live");
+    this.build();
+    document.body.classList.add("booting");
+
+    /* 每条丝线自己算位置。getPointAtLength 给的是像素，
+       不用再和 pathLength 的归一化换算打架。 */
+    const threads = [...root.querySelectorAll(".th")].map((g, i) => {
+      const rail = g.querySelector(".th-rail");
+      return {
+        rail,
+        glow: g.querySelector(".th-glow"),
+        core: g.querySelector(".th-core"),
+        head: g.querySelector(".th-head"),
+        total: rail.getTotalLength(),
+        start: 110 + i * 52,
+        dur: (parseFloat(g.style.getPropertyValue("--dur")) || 0.8) * 1000,
+      };
+    });
+
+    /* 中心在丝线还在流的时候就先亮。等最后一条走完才亮，
+       中间会空出一段"什么都没发生"的时间，节奏就散了。 */
+    this.timers.push(setTimeout(() => root.classList.add("bloom"), 1200));
+    this.timers.push(setTimeout(() => this.finish(), 1690));
+
+    const t0 = performance.now();
+    const tick = now => {
+      const el = now - t0;
+      for (const t of threads) {
+        const q = (el - t.start) / t.dur;
+        if (q <= 0) continue;
+        const k = Math.min(1, q);
+        /* ease-out：起步快、贴近中心时收住 —— 是被吸进去，不是匀速撞过去 */
+        const pos = (1 - Math.pow(1 - k, 2.2)) * t.total;
+        /* 尾巴最多铺满路径的三成，且永远从光斑脚下往回量 */
+        const tail = Math.min(pos, t.total * 0.30);
+        /* 两头淡出：刚出发时不要凭空出现，快到时不要硬生生消失 */
+        const fade = Math.min(1, q * 9) * (q > .86 ? Math.max(0, (1 - q) / .14) : 1);
+        for (const [node, w] of [[t.glow, 1], [t.core, .62]]) {
+          const len = Math.max(.01, tail * w);
+          node.style.strokeDasharray = `${len.toFixed(1)} ${(t.total * 2).toFixed(1)}`;
+          node.style.strokeDashoffset = `${(len - pos).toFixed(1)}`;
+          node.style.opacity = fade.toFixed(3);
+        }
+        const pt = t.rail.getPointAtLength(pos);
+        t.head.setAttribute("cx", pt.x.toFixed(1));
+        t.head.setAttribute("cy", pt.y.toFixed(1));
+        t.head.style.opacity = (
+          Math.min(1, q * 12) * (q > .9 ? Math.max(0, (1 - q) / .1) : 1)
+        ).toFixed(3);
+      }
+      if (!this.done) this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+    root.addEventListener("pointerdown", () => this.finish(), { once: true });
+  },
+
+  finish() {
+    if (this.done) return;
+    this.done = true;
+    /* 逐帧循环要在这里停。动画虽然会自己判断 done，
+       但留着空转的 rAF 会一直占着一帧的时间片。 */
+    if (this.raf) { cancelAnimationFrame(this.raf); this.raf = 0; }
+    const root = this.el || $("#boot");
+    if (root) {
+      root.classList.add("gone");
+      setTimeout(() => root.classList.add("done"), 560);
+    }
+    document.body.classList.remove("booting");
+    if (this.onDone) setTimeout(this.onDone, 300);
+  },
+};
+
+async function enterApp() {
+  $("#gate").classList.remove("show-gate");
+  $("#gate").classList.add("hide");
+  document.body.classList.add("authed");
+  WS.connect();
+  await Promise.all([loadHistory(), refreshState(), refreshAudit(), renderFacts()]);
+  paintBall();
+  /* 先播启动，播完再展开面板。球刚成形就把面板怼上去，
+     "汇聚成球"这一下等于白做 —— 得让它先停半秒。 */
+  BOOT.play(() => {
+    if (!document.body.classList.contains("panel-open")) openPanel();
+  });
+}
+
+/* ---------------- 绑定 ---------------- */
+/* 球：可拖，轻点才展开。
+   拖动和点击共用同一次按下，所以 click 只留给键盘（detail===0）；
+   鼠标路径由拖动结束回调负责，否则拖完还会顺带把面板开一次。 */
+dragify($("#ball"), {
+  origin: () => LAYOUT.ball || { x: $("#ball").offsetLeft, y: $("#ball").offsetTop },
+  onMove(x, y) {
+    const b = $("#ball");
+    const c = clampPos(x, y, b.offsetWidth, b.offsetHeight);
+    LAYOUT.ball = c;
+    b.style.left = c.x + "px";
+    b.style.top = c.y + "px";
+  },
+  onEnd(moved) {
+    TTS.stop();
+    if (moved) { LAYOUT.save(); return; }
+    const r = $("#ball").getBoundingClientRect();
+    rippleAt(r.left + r.width / 2, r.top + r.height / 2,
+             getComputedStyle($("#ball")).getPropertyValue("--c").trim() || "#0ABAB5");
+    togglePanel();
+  },
+});
+$("#ball").addEventListener("click", e => {
+  if (e.detail === 0) { TTS.stop(); togglePanel(); }   /* 键盘 Enter / Space */
+});
+
+/* 主界面铺满窗口，没有"拖动标题栏"这回事了 —— 拖动的是操作系统的窗口，
+   不是里面的布局。bindPanelDrag 留着不调，以后做浮动小窗时才用得上。 */
+function bindPanelDrag(headSel, rectEl) {
+  const head = document.querySelector(headSel);
+  if (!head) return;
+  dragify(head, {
+    ignore: "button, input, textarea, select, a",
+    origin: () => LAYOUT.panel || { x: $("#panel").offsetLeft, y: $("#panel").offsetTop },
+    onMove(x, y) {
+      const p = $("#panel");
+      const c = clampPos(x, y, p.offsetWidth, p.offsetHeight);
+      LAYOUT.panel = c;
+      p.style.left = c.x + "px";
+      p.style.top = c.y + "px";
+    },
+    onEnd(moved) { if (moved) LAYOUT.save(); },
+  });
+}
+
+window.addEventListener("resize", () => {
+  placeBall();
+  /* 窗口尺寸变了，指示器的位置要重算 —— offsetTop 是像素值，不是百分比 */
+  const b = document.querySelector("#pNav button.on");
+  if (b) movePill(b);
+});
+
+/* 顶栏随内容浮起。
+   用 scroll 事件的捕获阶段挂一次，而不是给五个滚动容器各挂一遍 ——
+   以后再加分区就不用记得"新容器也要挂"。passive 是必须的：
+   这个回调只读 scrollTop，不拦滚动，标了 passive 浏览器才敢在主线程外跑。 */
+document.addEventListener("scroll", e => {
+  const t = e.target;
+  if (!(t instanceof Element)) return;
+  if (!t.matches(".view-scroll, #messages")) return;
+  const main = document.querySelector(".main");
+  if (!main) return;
+  /* 滚动容器是分区的，但顶栏只有一个 —— 只认当前显示那一个的滚动量，
+     否则切到别的区时会被上一个区的残留状态影响。 */
+  if (!t.closest(".view:not([hidden])")) return;
+  main.classList.toggle("scrolled", t.scrollTop > 6);
+}, { passive: true, capture: true });
+
+$("#btnModels").onclick = openModels;
+$("#btnMin").onclick = () => {
+  fetch("/api/window/minimize", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }).catch(() => {});
+};
+$("#btnLock").onclick = () => lockNow();
+$("#btnLock2").onclick = () => lockNow();
+if ($("#btnQuitTop")) $("#btnQuitTop").onclick = () => $("#btnQuit").click();
+/* 常驻球：点一下回到输入框。它不是"打开/关闭面板"的开关 ——
+   面板就是窗口本身，关掉它就等于关掉整个界面。 */
+if ($("#presence")) $("#presence").onclick = () => {
+  switchView("chat");
+  const i = $("#input");
+  if (i && !PENDING) i.focus();
+};
+
+async function lockNow() {
+  if (!AUTH_ON) { toast("门禁已关闭（config.toml 里 security.require_auth = false）", 3600); return; }
+  try { await api("/api/auth/lock", { method: "POST", body: {} }); } catch (e) {}
+  showGate();
+}
+
+$("#segTheme").onclick = e => {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  try { localStorage.setItem(THEME_KEY, b.dataset.v); } catch (err) {}
+  resolveTheme();
+};
+$("#swMotion").onclick = () => {
+  try { localStorage.setItem(MOTION_KEY, motionReduced() ? "full" : "reduce"); } catch (e) {}
+  applyMotion();
+};
+$("#swTts").onclick = () => {
+  TTS.on = !TTS.on;
+  try { localStorage.setItem(TTS_KEY, TTS.on ? "1" : "0"); } catch (e) {}
+  if (!TTS.on) TTS.stop();
+  paintTts();
+};
+
+$("#input").addEventListener("input", autoGrow);
+$("#input").addEventListener("keydown", e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send($("#input").value); }
+});
+$("#send").onclick = () => send($("#input").value);
+
+/* ---------------- 语音（按住说话） ----------------
+   pointerdown / pointerup 而不是 click：click 只有"松开"那一刻，
+   而这里要的是"按住多久说多久"。pointercancel 也要接 ——
+   手指滑出按钮时浏览器会发 cancel 而不是 up，不接的话麦克风就一直开着。
+
+   ## 两条采集路径
+
+   | VOICE.source | 音频怎么走 | 为什么 |
+   |---|---|---|
+   | remote | 浏览器采集 → WS 二进制帧 | 网页版的默认。服务端不碰声卡 |
+   | local  | 服务端开 sounddevice | 命令行直接说话时用 |
+
+   界面**不需要**为这两条路写两套交互 —— 差别只在"开麦"那一步，
+   转写、状态、结果全在服务端收口。
+--------------------------------------------------------- */
+(function bindMic() {
+  const mic = $("#btnMic");
+  if (!mic) return;
+  let down = false;
+  let starting = false;
+
+  const remote = () => VOICE.source === "remote";
+  const hint = t => {
+    const el = $("#micHint");
+    if (!el) return;
+    el.hidden = !t;
+    el.textContent = t || "";
+  };
+
+  async function begin(continuous) {
+    if (starting) return;
+    starting = true;
+    /* 立刻给视觉反馈。**不等 getUserMedia** —— 第一次要弹权限框，
+       用户点完"允许"回来时如果按钮还没变，他会以为没按上。 */
+    mic.dataset.state = "listen";
+    if (remote()) {
+      const ok = await MIC.open();
+      if (!ok) {
+        mic.dataset.state = "idle";
+        hint(MIC.err);
+        starting = false;
+        return false;
+      }
+      /* **常开用 start，按住用 ptt_down** —— 这两个动作在服务端走的是
+         不同的状态机入口：ptt_down 把块直接攒起来（绕过 VAD），
+         start 开的是常开流（走 VAD 断句 + 唤醒分流）。
+         用错的话表现是"常开模式下永远不会自己断句"。 */
+      WS.send({ type: "voice", action: continuous ? "start" : "ptt_down" });
+    } else {
+      const path = continuous ? "/api/voice/start" : "/api/voice/ptt";
+      const body = continuous ? {} : { down: true };
+      api(path, { method: "POST", body }).catch(e => hint(e.message || "开麦失败"));
+    }
+    starting = false;
+    return true;
+  }
+
+  function end(continuous) {
+    if (remote()) {
+      WS.send({ type: "voice", action: continuous ? "stop" : "ptt_up" });
+      MIC.close();
+    } else {
+      const path = continuous ? "/api/voice/stop" : "/api/voice/ptt";
+      const body = continuous ? {} : { down: false };
+      api(path, { method: "POST", body }).catch(() => {});
+    }
+  }
+
+  /* vad 模式（常开）：点一下开始，再点一下停。
+     常开时"按住"没有意义 —— 用户不可能按住一小时。 */
+  const alwaysOn = () => VOICE.mode === "vad";
+
+  mic.addEventListener("pointerdown", async e => {
+    if (mic.disabled) return;
+    e.preventDefault();
+    try { mic.setPointerCapture(e.pointerId); } catch (_) {}
+
+    if (alwaysOn()) {
+      down = !down;
+      if (down) {
+        const ok = await begin(true);
+        if (!ok) down = false;
+        else hint(`在听。说“${(VOICE.wake && VOICE.wake.words && VOICE.wake.words[0]) || "贾维斯"}”叫醒我`);
+      } else {
+        end(true);
+        hint("");
+      }
+      return;
+    }
+    down = true;
+    await begin(false);
+  });
+
+  const release = () => {
+    if (!down || alwaysOn()) return;
+    down = false;
+    end(false);
+  };
+  mic.addEventListener("pointerup", release);
+  mic.addEventListener("pointercancel", release);
+  /* 窗口失焦时也要收 —— 按住说话时切到别的窗口，
+     松开事件会丢在那边，麦克风就一直开着。 */
+  window.addEventListener("blur", release);
+
+  /* 键盘：按住空格不方便（会和输入框冲突），用 Ctrl+M 切换式开关。
+     **这里是切换不是按住** —— 键盘上"按住"很难保持，而这条路本来就
+     是给不方便用鼠标的人准备的。 */
+  document.addEventListener("keydown", async e => {
+    if (!(e.ctrlKey && (e.key === "m" || e.key === "M"))) return;
+    e.preventDefault();
+    if (mic.disabled) return;
+    down = !down;
+    if (down) {
+      const ok = await begin(alwaysOn());
+      if (!ok) down = false;
+    } else {
+      end(alwaysOn());
+    }
+  });
+
+  /* 通道断了就关麦。**不关的话**：麦克风的红灯还亮着，音频推到
+     一个已经断掉的 socket 上，用户看到"它在听"但什么都不会发生。 */
+  window.addEventListener("jarvis:ws-closed", () => {
+    if (!MIC.on) return;
+    MIC.close();
+    down = false;
+    mic.dataset.state = "idle";
+    hint("通道断开，麦克风已关");
+  });
+})();
+$("#modelClose").onclick = () => $("#modelOverlay").classList.remove("show");
+$("#modelOverlay").onclick = e => { if (e.target.id === "modelOverlay") $("#modelOverlay").classList.remove("show"); };
+$("#btnEnrollFace").onclick = () => enroll("face");
+$("#btnEnrollVoice").onclick = () => enroll("voice");
+$("#policySel").onchange = e => setPolicy(e.target.value);
+
+document.querySelectorAll(".chip").forEach(c => c.onclick = () => send(c.dataset.cmd));
+
+/* 退出：pythonw 启动时没有控制台，这是唯一的正常出口。
+   服务先回响应再停，所以拿到 ok 之后进程才真正退。 */
+$("#btnQuit").onclick = async () => {
+  if (!confirm("退出 Jarvis？\n\n界面会关闭，下次从桌面图标重新启动。")) return;
+  try { await api("/api/shutdown", { method: "POST", body: {} }); } catch (e) {}
+  document.body.innerHTML =
+    '<div style="height:100vh;display:grid;place-items:center;background:#05201E;' +
+    'color:#81D8D0;font:13px/2 -apple-system,\'Segoe UI\',sans-serif;text-align:center">' +
+    '<div><div style="letter-spacing:.4em;font-size:15px;color:#E8F7F5">JARVIS</div>' +
+    '<div style="margin-top:14px">已退出。可以关闭这个窗口了。</div></div></div>';
+  setTimeout(() => { try { window.close(); } catch (e) {} }, 700);
+};
+
+$("#fadd").onclick = async () => {
+  const k = $("#fk").value.trim(), v = $("#fv").value.trim();
+  if (!k || !v) return toast("键和值都要填");
+  try {
+    await api("/api/facts", { method: "POST", body: { key: k, value: v } });
+    $("#fk").value = ""; $("#fv").value = "";
+    renderFacts(); refreshState(); toast("已记住");
+  } catch (e) { toast(e.message); }
+};
+$("#fk").addEventListener("keydown", e => { if (e.key === "Enter") $("#fadd").click(); });
+$("#fv").addEventListener("keydown", e => { if (e.key === "Enter") $("#fadd").click(); });
+$("#fqBtn").onclick = findFacts;
+$("#fq").addEventListener("keydown", e => {
+  if (e.key === "Enter") findFacts();
+  // 清空输入框 = 回到完整列表。没有这一步，用户搜完只能刷新页面才能看回全部。
+  if (e.key === "Escape") { $("#fq").value = ""; renderFacts(); }
+});
+
+$("#btnSetup").onclick = doSetup;
+$("#btnUnlock").onclick = () => doUnlock("password");
+$("#btnFace").onclick = () => doUnlock("face");
+$("#btnVoice").onclick = () => doUnlock("voice");
+$("#pw").addEventListener("keydown", e => { if (e.key === "Enter") doUnlock("password"); });
+$("#pw2").addEventListener("keydown", e => { if (e.key === "Enter") doSetup(); });
+
+/* 全局键位：Esc 从别的分区退回对话，已经在对话就收面板 */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  /* 窗口里没有"收起"这回事 —— 关掉界面等于白屏，而关窗口是操作系统的动作。
+     Esc 只做一件事：从别的分区退回对话。 */
+  if (document.body.classList.contains("panel-open") && CUR_VIEW !== "chat") {
+    switchView("chat"); return;
+  }
+  TTS.stop();
+});
+
+/* 风险图例：颜色 + 图标 + 文案，三列对齐，一眼能对照 */
+$("#riskLegend").innerHTML = ["safe","medium","destructive"].map(k => {
+  const r = RISK[k];
+  return `<div class="li">${riskBadge(k)}<span>${esc(r.note)}</span></div>`;
+}).join("") + `<div class="li">${riskBadge("degraded")}<span>${esc(RISK.degraded.note)}</span></div>`;
+
+LAYOUT.load();
+placeBall();
+placePanel();
+paintTts();
+paintBall();
+
+/* 指示器的初始位置。必须等布局算完再读 offsetTop ——
+   在 DOMContentLoaded 之前读会是 0，胶囊会卡在第一个按钮上。 */
+requestAnimationFrame(() => {
+  const b = document.querySelector("#pNav button.on");
+  if (b) movePill(b);
+});
+
+/* ---- 心跳：告诉桌面球"主窗口还开着、我现在是哪一档"
+   球是另一个进程，它没法问浏览器。界面每 2s 报一次，服务端 6s 收不到
+   就认定窗口关了 —— 那时球自己从桌面上浮出来，接手当入口。
+   **必须连门禁页也报**：否则一锁屏，球就以为窗口没了，会弹在锁屏界面上。
+   `hidden` 和 `gone` 是两件不同的事：最小化只是收起来了，球不该抢戏；
+   关窗口才是球该出场的时刻。 */
+async function ballPing(extra) {
+  try {
+    await fetch("/api/ball/ping", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(Object.assign(
+        { state: ballState(), hidden: document.visibilityState === "hidden" },
+        extra || {})),
+      keepalive: true,
+    });
+  } catch (e) { /* 服务端没了就没了，球会自己降级成灰 */ }
+}
+setInterval(ballPing, 2000);
+ballPing();
+/* 切到后台/最小化：立刻补一次带 hidden 的，别等服务端按 6s 判死。 */
+document.addEventListener("visibilitychange", () => { ballPing(); });
+/* 关窗口前最后喊一声"我关了"，让球马上出来，不用等 6s 超时。
+   sendBeacon 是唯一能在 pagehide 里可靠发出去的 —— fetch 会被掐。 */
+window.addEventListener("pagehide", () => {
+  try {
+    navigator.sendBeacon("/api/ball/ping", new Blob(
+      [JSON.stringify({ state: "idle", gone: true })],
+      { type: "application/json" }));
+  } catch (e) {}
+});
+
+(async function init() {
+  if (SESSION) {
+    try { await api("/api/state"); enterApp(); return; } catch (e) {}
+  }
+  refreshGate();
+})();
+</script>
+</body>
+</html>

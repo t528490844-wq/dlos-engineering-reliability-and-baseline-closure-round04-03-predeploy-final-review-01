@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+data/
+.shots/
+.DS_Store
+logs/
+assets/_check.png
+# 自检产物：--probe 画的球、desk_shot 抓的桌面
+ball-probe-*.png
+desktop-shot.png
+crop*.png
+browser-profile/
+
+# v0.35 S0：大体积运行产物不进 Git（模型权重 / 运行期数据 / 探针截图）
+models/
+runtime/
+.uishot/

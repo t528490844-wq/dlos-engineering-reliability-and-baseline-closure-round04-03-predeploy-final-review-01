@@ -1,0 +1,108 @@
+/* ============================================================================
+   holo.css — L4 全息信息卡（hologram_array 形态的业务文字层）
+   位置/尺寸由 holo.js 用 ECHO.project 从 3D 世界坐标投影后写入（与粒子边框重合）。
+   层级：24（高于 #orbWrap 1 / 对话面板 20，低于 #report 26 / #stageHud 30 / 确认弹窗 700）
+   ========================================================================= */
+#holoCards {
+  position: fixed; inset: 0; z-index: 24;
+  pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity .45s ease-out, visibility .45s;
+  font-family: var(--font-ui);
+  color: #e6f2ff;
+}
+#holoCards.on { opacity: 1; visibility: visible; }
+body[data-space="steward"] #holoCards { display: none !important; }
+
+#holoLinks {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  overflow: visible; pointer-events: none;
+}
+#holoLinks line {
+  stroke: rgba(111, 214, 255, .34);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 2px rgba(111, 214, 255, .55));
+}
+#holoLinks line.warm { stroke: rgba(255, 201, 138, .42); }
+
+.hc-card {
+  position: absolute;
+  box-sizing: border-box;
+  padding: 0.50em 0.62em 0.45em;
+  border-radius: 3px;
+  background:
+    linear-gradient(155deg, rgba(12, 34, 58, .82), rgba(4, 11, 22, .68));
+  border: 1px solid rgba(111, 214, 255, .34);
+  box-shadow:
+    0 0 22px -8px rgba(111, 214, 255, .55),
+    inset 0 0 18px -10px rgba(111, 214, 255, .45),
+    0 14px 30px -16px rgba(0, 0, 0, .85);
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  transition: opacity .55s ease-out;
+  will-change: opacity, transform;
+}
+#holoCards.on .hc-card { opacity: 1; }
+.hc-card::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(111, 214, 255, .05) 0 1px, transparent 1px 3px);
+  opacity: .55;
+}
+.hc-card.warm { border-left: 2px solid rgba(255, 201, 138, .78); }
+.hc-card.cool { border-left: 2px solid rgba(111, 214, 255, .55); }
+
+/* 四角角标 */
+.hc-card i.c { position: absolute; width: 7px; height: 7px; border: 0 solid rgba(169, 233, 255, .78); }
+.hc-card i.c.tl { left: 2px; top: 2px; border-left-width: 1px; border-top-width: 1px; }
+.hc-card i.c.tr { right: 2px; top: 2px; border-right-width: 1px; border-top-width: 1px; }
+.hc-card i.c.bl { left: 2px; bottom: 2px; border-left-width: 1px; border-bottom-width: 1px; }
+.hc-card i.c.br { right: 2px; bottom: 2px; border-right-width: 1px; border-bottom-width: 1px; }
+.hc-card.warm i.c { border-color: rgba(255, 201, 138, .82); }
+
+.hc-head {
+  display: flex; align-items: center; gap: 0.35em;
+  padding-bottom: 0.38em; margin-bottom: 0.38em;
+  border-bottom: 1px solid rgba(111, 214, 255, .20);
+}
+.hc-dot {
+  width: 0.5em; height: 0.5em; border-radius: 50%; flex: none;
+  background: #6fd6ff; box-shadow: 0 0 8px rgba(111, 214, 255, .9);
+}
+.hc-card.warm .hc-dot { background: #ffc98a; box-shadow: 0 0 8px rgba(255, 201, 138, .9); }
+.hc-title { font-size: 1.0em; letter-spacing: .02em; color: #eafaff; font-weight: 500; white-space: nowrap; }
+.hc-tag {
+  margin-left: auto; font-size: 0.82em; letter-spacing: 0; flex: none;
+  font-family: var(--font-mono); color: rgba(190, 238, 255, .86);
+}
+.hc-big {
+  display: flex; align-items: baseline; gap: 0.35em;
+  line-height: 1.05; margin-bottom: 0.42em;
+}
+.hc-big b {
+  font-size: 1.95em; font-weight: 500; letter-spacing: .01em;
+  color: #f2fbff; text-shadow: 0 0 14px rgba(111, 214, 255, .45);
+  font-variant-numeric: tabular-nums;
+}
+.hc-card.warm .hc-big b { color: #ffe1b8; text-shadow: 0 0 14px rgba(255, 201, 138, .45); }
+.hc-big span { font-size: 0.82em; color: rgba(196, 236, 255, .86); letter-spacing: .06em; }
+.hc-line {
+  font-size: 0.86em; line-height: 1.32; letter-spacing: .02em;
+  color: rgba(224, 244, 255, .92); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.hc-line.dim { color: rgba(190, 232, 255, .82); }
+
+.hc-card.layer-back { padding: 0.32em 0.40em 0.28em; }
+.hc-card.layer-back .hc-line.dim { display: none; }
+.hc-card.layer-back .hc-tag { display: none; }
+.hc-card.layer-back .hc-title { font-size: 0.94em; letter-spacing: .01em; }
+.hc-card.layer-back .hc-head { padding-bottom: 0.22em; margin-bottom: 0.22em; }
+.hc-card.layer-back .hc-big { margin-bottom: 0.18em; }
+.hc-card.layer-back .hc-big b { font-size: 1.75em; }
+.hc-card.layer-back .hc-big span { font-size: 0.84em; }
+.hc-card.layer-back .hc-line { font-size: 0.84em; line-height: 1.25; }
+
+@media (prefers-reduced-motion: reduce) {
+  #holoCards, .hc-card { transition: none; }
+}
