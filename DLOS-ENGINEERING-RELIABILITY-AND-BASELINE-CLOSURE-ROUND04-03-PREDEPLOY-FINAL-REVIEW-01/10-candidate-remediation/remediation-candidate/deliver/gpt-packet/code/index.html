@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JARVIS · Digital Life Assistant</title>
+<link rel="stylesheet" href="/ui/theme.css">
+<link rel="stylesheet" href="/ui/app.css">
+</head>
+<body data-page="chat">
+
+<!-- 背景四层：渐变 / 星点 / 极光 / 颗粒。顺序即层叠顺序，别调。 -->
+<div id="bgGrad"></div>
+<canvas id="bg"></canvas>
+<div class="aurora a1"></div>
+<div class="aurora a2"></div>
+<div class="aurora a3"></div>
+<div id="grain"></div>
+
+<!-- 数字生命。fixed 定位，跨页面存在 —— 换页时它缩小躲到右下角，
+     而不是消失。它会呼吸、会跟着状态变，这是"它还活着"的唯一证据。 -->
+<div id="orbWrap">
+  <canvas id="orb"></canvas>
+
+  <!-- 全息数据卡。**粒子做不出可读的文字** —— 卡片的"边框和扫描线"
+       由粒子给，数字由这层 DOM 给。思考时它从人形胸前浮出来。 -->
+  <div id="echoCard" aria-hidden="true">
+    <div class="ec-h">
+      <span class="ec-dot"></span>
+      <span class="ec-t">SYSTEM</span>
+      <span class="ec-s ec-s-think">THINKING</span>
+      <span class="ec-s ec-s-confirm">CONFIRM</span>
+    </div>
+    <div class="ec-row"><span>磁盘</span><b id="ecDisk">—</b></div>
+    <div class="ec-bar"><i id="ecDiskBar"></i></div>
+    <div class="ec-row"><span>内存</span><b id="ecRam">—</b></div>
+    <div class="ec-row"><span>记忆</span><b id="ecMem">—</b></div>
+    <div class="ec-row"><span>模型</span><b id="ecModel">—</b></div>
+  </div>
+</div>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="12" cy="12" r="9.2" opacity=".45"/>
+        <circle cx="12" cy="12" r="4.6"/>
+        <path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4" opacity=".8"/>
+      </svg>
+      <div class="brand-txt">
+        <span class="brand-name">Jarvis</span>
+        <span class="brand-sub">Digital Life Assistant</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav" role="tablist">
+      <button class="nav-i" data-page="chat" role="tab" aria-selected="true">
+        <svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.4 3.4A.6.6 0 0 1 4.6 19v-2.9A2.5 2.5 0 0 1 4 14.4z"/><path d="M8.5 9h7M8.5 12h4.5"/></svg>
+        <span class="lbl">Chat</span>
+      </button>
+      <button class="nav-i" data-page="memory" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M12 3.2l1.9 4.6 4.9.4-3.7 3.2 1.1 4.8-4.2-2.6-4.2 2.6 1.1-4.8L5.2 8.2l4.9-.4z"/><path d="M12 17.2v3.6M9.4 20.8h5.2" opacity=".55"/></svg>
+        <span class="lbl">Memory</span>
+      </button>
+      <button class="nav-i" data-page="logs" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M4.4 7.2l2.2 2.2 3.6-3.9"/><path d="M4.4 15.2l2.2 2.2 3.6-3.9"/><path d="M13 8.4h6.6M13 16.4h6.6"/></svg>
+        <span class="lbl">Tasks</span>
+      </button>
+      <button class="nav-i" data-page="security" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><path d="M12 3.2l7 2.6v6.1c0 4.3-2.9 7.3-7 9-4.1-1.7-7-4.7-7-9V5.8z"/><path d="M9.2 12.2l2 2 3.6-3.9"/></svg>
+        <span class="lbl">Security</span>
+      </button>
+      <button class="nav-i" data-page="settings" role="tab" aria-selected="false">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.1"/><path d="M12 2.9v2.4M12 18.7v2.4M4.6 7.9l2.1 1.2M17.3 14.9l2.1 1.2M4.6 16.1l2.1-1.2M17.3 9.1l2.1-1.2"/></svg>
+        <span class="lbl">Settings</span>
+      </button>
+    </nav>
+
+    <div class="hud">
+      <div class="hud-time">
+        <div class="hud-hm" id="clock">--:--</div>
+        <div class="hud-date" id="clockDate">—</div>
+      </div>
+      <button class="hud-btn" id="btnMin" title="最小化" aria-label="最小化">
+        <svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg>
+      </button>
+      <span class="hud-dot" id="hudDot" data-s="loading" title="系统状态"></span>
+    </div>
+  </header>
+
+  <main class="stage">
+    <!-- ------------------------------------------------------------ 对话 -->
+    <section class="page on" id="page-chat" data-page="chat">
+      <div class="greet" id="greet">
+        <h1>Hello, I'm <b>JARVIS</b></h1>
+        <p>How can I help you today?</p>
+      </div>
+
+      <div class="chat-scroll" id="chatScroll">
+        <div class="chat-col" id="messages"></div>
+      </div>
+
+      <div class="composer-wrap">
+        <form class="composer glass" id="composer" autocomplete="off">
+          <button type="button" class="ibtn mic" id="btnMic" data-state="idle"
+                  title="按住说话（Ctrl+M 切换）" aria-label="语音输入">
+            <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21M9 21h6"/></svg>
+          </button>
+          <textarea id="input" rows="1" placeholder="Ask me anything…" spellcheck="false"></textarea>
+          <button type="submit" class="send" id="send" title="发送" aria-label="发送">
+            <svg viewBox="0 0 24 24"><path d="M5 12h13M12.5 6.2L18.8 12l-6.3 5.8"/></svg>
+          </button>
+        </form>
+        <div class="streamline">
+          <span class="l" id="streamLeft">就绪</span>
+          <span class="r" id="streamRight"></span>
+        </div>
+        <div class="mic-hint" id="micHint" hidden></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ 记录 -->
+    <section class="page" id="page-logs" data-page="logs">
+      <div class="page-head">
+        <h2>Activity</h2>
+        <p>Every step it took, and every task still in flight.</p>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:16px;">
+        <span class="chip" id="taskStat">—</span>
+        <span class="chip" id="orchStat">—</span>
+        <span class="chip" id="cpStat">—</span>
+      </div>
+
+      <h4 class="sec-t">任务</h4>
+      <div class="log-grid" id="taskList"></div>
+      <div class="note" id="taskEmpty" hidden>还没有编排任务。发一条需要多步的指令试试。</div>
+
+      <h4 class="sec-t" style="margin-top:24px">执行记录</h4>
+      <div class="panel glass" style="padding:6px 18px 10px">
+        <div class="log-list" id="auditList"></div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ 记忆 -->
+    <section class="page" id="page-memory" data-page="memory">
+      <div class="page-head">
+        <h2>Memory Starfield</h2>
+        <p>Your memories, like stars, in the endless universe.</p>
+      </div>
+      <canvas id="starfield"></canvas>
+      <div class="mem-count" id="memCount">—</div>
+      <div class="mem-chips">
+        <button class="chip on" data-filter="all">All</button>
+        <button class="chip" data-filter="recent">Recent</button>
+        <button class="chip" data-filter="important">Important</button>
+      </div>
+      <div class="mem-tip">拖拽旋转 · 滚轮缩放 · 点击节点</div>
+      <div class="mem-detail glass" id="memDetail"></div>
+      <div class="mem-empty" id="memEmpty" hidden>还没有任何记忆。聊几句，它会开始记事。</div>
+    </section>
+
+    <!-- ------------------------------------------------------------ 安全 -->
+    <section class="page" id="page-security" data-page="security">
+      <div class="page-head">
+        <h2>Security</h2>
+        <p>Who gets in, and what it was allowed to do.</p>
+      </div>
+      <div class="sec-grid">
+        <div>
+          <div class="alert" id="secAlert">
+            <svg viewBox="0 0 24 24"><path d="M12 3.4l8.4 15.2H3.6z"/><path d="M12 9v4.2M12 16.4v.1"/></svg>
+            <div>
+              <div class="h" id="secAlertH">High-Level Authorization</div>
+              <div class="p" id="secAlertP">确认身份后才能执行高风险动作。</div>
+            </div>
+          </div>
+
+          <div class="panel glass">
+            <h4 class="sec-t">身份因子</h4>
+            <div class="kv"><span class="k">当前策略</span><span class="v" id="secPolicy">—</span></div>
+            <div class="kv"><span class="k">会话</span><span class="v" id="secSession">—</span></div>
+            <div class="factor-row" id="factorRow"></div>
+            <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+              <button class="btn" id="btnLock">立即锁定</button>
+              <button class="btn" id="btnEnrollFace">录入人脸</button>
+              <button class="btn" id="btnEnrollVoice">录入声纹</button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel glass">
+            <h4 class="sec-t">能力边界</h4>
+            <div id="secCaps"></div>
+          </div>
+          <div class="panel glass">
+            <h4 class="sec-t">检查点</h4>
+            <div id="secCp"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ------------------------------------------------------------ 设置 -->
+    <section class="page" id="page-settings" data-page="settings">
+      <div class="page-head">
+        <h2>Settings</h2>
+        <p>A new look for your digital life.</p>
+      </div>
+      <div class="set-grid">
+        <div>
+          <div class="panel glass">
+            <h4 class="sec-t">皮肤</h4>
+            <div class="themes" id="themeCards">
+              <button class="theme-card" data-theme-set="deep" aria-pressed="true">
+                <div class="sw-prev" style="background:linear-gradient(160deg,#07182b,#020409);--p-c:#5fd0ff"></div>
+                <div class="n">深空蓝</div><div class="d">Deep Space · 默认</div>
+              </button>
+              <button class="theme-card" data-theme-set="white" aria-pressed="false">
+                <div class="sw-prev" style="background:linear-gradient(160deg,#f4f9ff,#dfeaf6);--p-c:#2f9fe8"></div>
+                <div class="n">极简白</div><div class="d">Light Serenity</div>
+              </button>
+              <button class="theme-card" disabled>
+                <span class="soon">Soon</span>
+                <div class="sw-prev" style="background:linear-gradient(160deg,#0a0a1f,#2a0a3d);--p-c:#b06bff"></div>
+                <div class="n">赛博霓虹</div><div class="d">Neo Cyber</div>
+              </button>
+              <button class="theme-card" disabled>
+                <span class="soon">Soon</span>
+                <div class="sw-prev" style="background:linear-gradient(160deg,#1a1206,#3d2a08);--p-c:#ffc861"></div>
+                <div class="n">黄金时代</div><div class="d">Golden Era</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="panel glass">
+            <h4 class="sec-t">语音</h4>
+            <div class="kv"><span class="k">识别</span><span class="v" id="vAsr">—</span></div>
+            <div class="kv"><span class="k">朗读</span><span class="v" id="vTts">—</span></div>
+            <div class="kv"><span class="k">唤醒词</span><span class="v" id="vWake">—</span></div>
+            <div class="kv"><span class="k">离线唤醒</span><span class="v" id="vKws">—</span></div>
+            <div class="flag-row" style="border:0;padding-bottom:0">
+              <div class="info"><div class="nm">常开聆听</div><div class="ds">开启后不用按键；没叫醒它的话只记录不出声</div></div>
+              <button class="sw" id="swAlways" aria-checked="false" aria-label="常开聆听"></button>
+            </div>
+            <div class="flag-row" style="border:0">
+              <div class="info"><div class="nm">语音回复</div><div class="ds">回答时朗读出来</div></div>
+              <button class="sw" id="swTts" aria-checked="true" aria-label="语音回复"></button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <!-- 高级模式。**默认收起** —— 模型清单、orchestrator_enabled 这些
+               是给调参的人看的，普通人打开设置只想换皮肤和音量。
+               全摊开的结果是"设置页像一块主板"，没人愿意在里面找东西。 -->
+          <button class="adv-head glass" id="btnAdv" aria-expanded="false">
+            <span class="adv-dot"></span>
+            <span class="adv-txt">高级模式</span>
+            <span class="adv-hint">模型 · 功能开关</span>
+            <svg class="adv-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+          </button>
+
+          <div class="adv-body" id="advBox" hidden>
+            <div class="panel glass">
+              <h4 class="sec-t">模型</h4>
+              <div id="modelList"></div>
+            </div>
+
+            <div class="panel glass">
+              <h4 class="sec-t">功能开关</h4>
+              <div id="flagList"></div>
+            </div>
+          </div>
+
+          <div class="panel glass">
+            <h4 class="sec-t">系统</h4>
+            <div class="kv"><span class="k">版本</span><span class="v" id="sysVer">—</span></div>
+            <div class="kv"><span class="k">记忆</span><span class="v" id="sysMem">—</span></div>
+            <div style="display:flex;gap:10px;margin-top:14px">
+              <button class="btn danger" id="btnShutdown">退出 JARVIS</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 确认弹窗 -->
+<div id="confirmLayer">
+  <div class="confirm-card glass">
+    <h3 id="cfTitle">需要确认</h3>
+    <p class="why" id="cfWhy"></p>
+    <div id="cfBody"></div>
+    <div class="confirm-actions">
+      <button class="btn" id="cfNo">取消</button>
+      <button class="btn primary" id="cfYes">允许执行</button>
+    </div>
+  </div>
+</div>
+
+<!-- 唤醒反馈。**不弹窗**，只在屏幕边缘荡一圈水波 ——
+     弹窗会打断视线，而"它听见了"这件事只需要一个余光能看到的信号。 -->
+<div id="wakeRing" aria-hidden="true"></div>
+
+<div id="toasts"></div>
+
+<!-- 门禁 -->
+<div id="gate">
+  <div class="gate-card glass">
+    <div class="gate-logo">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+        <circle cx="12" cy="12" r="9.2" opacity=".45"/><circle cx="12" cy="12" r="4.6"/>
+      </svg>
+      <span style="font-size:11px;letter-spacing:.28em;text-transform:uppercase" id="gateTitle">Jarvis</span>
+    </div>
+
+    <div id="gateSetup" hidden>
+      <h3>创建主密码</h3>
+      <p class="sub">它保护的是你的文件、记忆和每一次执行。至少 8 位，忘记无法找回。</p>
+      <input type="password" id="pw1" placeholder="主密码" autocomplete="new-password">
+      <input type="password" id="pw2" placeholder="再输入一次" autocomplete="new-password">
+      <div class="gate-err" id="setupErr"></div>
+      <button class="btn primary" id="btnSetup">创建并进入</button>
+    </div>
+
+    <div id="gateUnlock">
+      <h3>已锁定</h3>
+      <p class="sub" id="gateSub">输入主密码解锁。</p>
+      <input type="password" id="pw" placeholder="主密码" autocomplete="current-password">
+      <div class="gate-err" id="unlockErr"></div>
+      <button class="btn primary" id="btnUnlock">解锁</button>
+      <div class="gate-factors" id="gateFactors">
+        <button class="btn" id="btnFace">
+          <svg viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 10.5v.1M15 10.5v.1M9.5 15a3.5 3.5 0 0 0 5 0"/></svg>
+          <span class="n">人脸</span>
+        </button>
+        <button class="btn" id="btnVoice">
+          <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="10.5" rx="3"/><path d="M5.8 11.5a6.2 6.2 0 0 0 12.4 0M12 17.7V21"/></svg>
+          <span class="n">声纹</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 启动层 -->
+<div id="boot">
+  <div class="boot-in">
+    <div class="boot-ring"></div>
+    <div class="boot-txt" id="bootTxt">Initializing</div>
+  </div>
+</div>
+
+<!-- Three.js 走本地 vendor（全离线，不走 CDN）。importmap 必须排在
+     任何 type="module" 之前，否则 "three" 解析不到。 -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "/ui/vendor/three/build/three.module.js"
+  }
+}
+</script>
+
+<script src="/ui/bg.js"></script>
+<script type="module" src="/ui/echo.js"></script>
+<script src="/ui/starfield.js"></script>
+<script src="/ui/app.js"></script>
+</body>
+</html>

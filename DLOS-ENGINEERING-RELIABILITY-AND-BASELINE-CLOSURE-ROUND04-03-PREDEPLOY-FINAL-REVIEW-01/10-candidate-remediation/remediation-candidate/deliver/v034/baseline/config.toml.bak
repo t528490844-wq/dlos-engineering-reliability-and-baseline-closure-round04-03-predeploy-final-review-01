@@ -1,0 +1,316 @@
+# Jarvis 配置
+#
+# 代码在 C 盘，大文件在 E 盘 —— C 盘只剩 55GB，模型和依赖不能放那儿。
+# E 盘实测读取 3 GB/s，模型加载仍是一秒级，不影响使用速度。
+
+[paths]
+root = "E:/Jarvis"          # models / runtime / data 的根
+# 依赖（numpy / opencv / PyQt5）统一放 E:\0 —— 用户指定的位置，
+# 以后"缺什么自己下"的东西都往那儿放，别散在几个盘上。
+deps_dir   = "E:/0/pydeps"
+# data_dir   = "E:/Jarvis/data"      # 需要时可单独覆盖
+# models_dir = "E:/Jarvis/models"
+# runtime_dir= "E:/Jarvis/runtime"
+
+[inference]
+# SU-07：前期 32K，目标 128K，架构不做上限假设。
+# 注意：16GB 单卡跑 27B 时 32K 上下文可能 OOM。OOM 就降到 16384 ——
+# 这是硬件限制，不是需求变更。代码里没有任何"按 ctx 截断"的逻辑。
+n_ctx = 32768
+n_gpu_layers = 99     # 99 = 尽量全部塞进显存；显存不够 llama.cpp 会自动回退
+threads = 0           # 0 = 自动
+temperature = 0.2
+startup_load = true
+# Qwen3-8B 而不是 Bonsai-27B：Bonsai 是 Q1_0（1-bit）量化，
+# llama.cpp 的 gguf 加载器不认这个量化类型，启动时直接退出
+# （报"请检查模型格式"）。8B Q4_K_M 是标准格式，Vulkan 后端能跑。
+auto_model = "Qwen3-8B"     # 留空 = 加载 models 目录里排序第一个 gguf
+
+# 同时驻留几个模型。16GB 卡通常只够一个；写 2 需要显存真的够，
+# 不够会直接 OOM —— 这是显存开关，不是性能旋钮。
+max_loaded = 1
+
+# 记忆提纯的第二段（C3）要一个 extract 角色。**这里显式声明**是因为
+# 不声明的话注册表为空，`engine_for("extract")` 会拿到 NullEngine，
+# 提纯就永远只有规则那一段 —— 而 stats 里 has_model 会如实报 false，
+# 界面上看着像"没配"，其实是"没声明"。
+#
+# 为什么让 8B 兼两个角色而不是单开一个小模型：
+# 抽 {人物/时间/意图/待办} 是个"短输入短输出"的任务，8B 足够；
+# 而 16GB 卡上同时驻留两个模型会 OOM（max_loaded = 1）。
+# 等真有了 2B 级别的专用小模型，把下面这段拆成两个 [[inference.models]] 即可。
+[[inference.models]]
+name = "Qwen3-8B"
+match = "Qwen3-8B"
+roles = ["chat", "extract"]
+n_ctx = 32768
+
+# 模型注册表（A3）。**不写这一段** = 只有一个模型、角色 chat，行为和以前完全一样。
+# 要用代码模型 / 视觉模型时，把下面取消注释并按实际文件名改 match。
+# 注意 TOML 的写法是 [[inference.models]]（数组表），不是 [[models]]。
+#
+# 合法角色（v0.24 起共 8 个，唯一来源是 contracts.KNOWN_ROLES）：
+#   chat 主对话 · code 代码 · vision 看图 · asr 语音转文字
+#   tts 文字转语音 · embed 向量化 · route 意图路由
+#   extract 结构化提取（记忆提纯：人物/时间/意图/决定/待办）
+#
+# 写错角色名不会报错，只会安静地多出一个没人用的角色。启动时会打印一行提示，
+# /api/state 的 inference.unknown_roles 里也能看到。**不配 extract 是允许的** ——
+# 提纯管道拿不到模型时自己降级（退回规则提取，或这轮不提取）。
+#
+# [[inference.models]]
+# name = "Bonsai-27B"
+# match = "Bonsai"          # 文件名包含这个就算它（不区分大小写，只做子串匹配）
+# roles = ["chat"]
+# n_ctx = 32768
+#
+# [[inference.models]]
+# name = "Qwen2.5-Coder-7B"
+# match = "Coder"
+# roles = ["code"]
+# n_ctx = 16384             # 代码模型 16K 够用，不必跟着 27B 开 32K
+# depends_on = ["chat"]     # CA-05：写完代码要过一遍 chat 模型审查。
+#                           # **现在只存不用** —— 填了也不会真的串起来，
+#                           # 等 C 阶段的编排器来读它。
+#
+# 一个模型可以挂多个角色：roles = ["chat", "fast"]。
+# 配了但磁盘上没有的模型不会阻断启动，界面会显示"文件没找到"。
+
+[security]
+# 开发期关闭门禁：不设密码、不弹解锁页，启动直接进工作台。
+# 代码里的密码/人脸/声纹/加密/审计一行没删，改回 true 就整套恢复。
+# 上生产前记得改回来 —— 界面右上角会一直挂着"门禁关闭"的橙标提醒。
+require_auth = false
+session_ttl_s = 1800        # 闲置 30 分钟自动锁（require_auth = true 时才生效）
+face_threshold = 0.82
+voice_threshold = 0.80
+
+[router]
+# 规则优先，规则覆盖不到时才让本地模型规划动作
+use_llm = true
+
+[policy]
+# 保持 false：中等风险动作也需要你确认。改成 true 会快，但会失去一层保护。
+auto_confirm_medium = false
+app_whitelist = ["notepad.exe", "calc.exe", "chrome.exe", "explorer.exe", "taskmgr.exe", "mspaint.exe"]
+dir_whitelist = ["~/Desktop", "~/Downloads", "~/Documents"]
+
+# 终端命令白名单：命中这些前缀的命令可以免确认（仍需 auto_confirm_medium = true）。
+# 故意只放只读诊断类。不要加 python / node / npm / git commit ——
+# 它们能间接执行任意代码，等于把白名单开成后门。
+# 注意：白名单只决定"要不要弹框"，永远不能让危险命令通过复核。
+command_whitelist = [
+    "dir", "type", "findstr", "where", "tasklist", "ipconfig", "systeminfo",
+    "whoami", "ver", "echo", "more", "tree", "chcp",
+    "git status", "git log", "git diff", "git branch",
+]
+
+# ---- 层级覆盖（B1）----
+# 动作自己声明的风险是"最少要多小心"，这一段是"在我这儿还要更小心"。
+# **只升不降**：写成比声明值低的档会被忽略（理由会记进审计和界面）。
+# 想放宽某个动作，只能改代码里那个动作的声明值 —— 配置文件不该能开后门。
+#
+#   read_file = "L2"                                    # 抬到要确认
+#   delete_files = "L0"                                 # 想降级 —— 不生效
+#   write_file = { level = "L2", from = "08:00", to = "23:00", outside = "L3" }
+#   "*" = "L2"                                          # 通配：所有动作的底线
+#
+# 时间段的 outside 默认 L2（问一句），不是 L3（完全不许）——
+# 用户说"晚上别自己动文件"，意思是别自作主张，不是不许用。
+[policy.levels]
+# write_file = { level = "L2", from = "08:00", to = "23:00", outside = "L3" }
+
+# ---- 沙箱（B3）----
+# Job Object 的限额。**默认值故意宽松**：过严会把正常命令杀掉，
+# 用户会学会"关掉沙箱"，然后就再也没有沙箱了。
+# 内存单位 MB，CPU 是"每个进程的用户态时间"（不是墙钟）。
+[sandbox]
+memory_mb = 2048
+job_memory_mb = 3072
+cpu_seconds = 300
+max_processes = 8
+
+# ---- 降级态（B2）----
+# 连续失败达 threshold 次（window_s 秒内）→ 收回到仅对话。
+# 为什么是 5 不是 3：run_command 退出码非 0 也算失败，打错三个命令就降级太凶。
+# 中间任何一次成功都清零，所以它只对"持续性的坏"敏感。
+[degrade]
+threshold = 5
+window_s = 600
+cooldown_s = 30
+
+# ---- 功能开关（CA-14）----
+# **默认全关 = A 阶段的老行为**：路由出决策 → 直接调用，没有编排、没有 DAG。
+# 想用新东西就在这一段打开，出事再关回来 —— 开关存在的唯一意义就是"能关"。
+#
+# 几个刻意的约束：
+#   1. 开关只管**编排层**。关掉它们，权限、沙箱、审计一样不少 ——
+#      那些不是功能，是底线，没有关掉的按钮。
+#   2. 一个开关只管一件事。不做总闸：出问题时要能回答"哪一层坏了"。
+#   3. 改完要**重启**。热切换会让进程里一半任务走新路、一半走老路，
+#      那种状态事后没法解释。
+#   4. 启动时会把这份状态写进审计（action = "features"），
+#      查"为什么这次行为和上次不一样"时先看它。
+#   5. 键名带 _enabled 后缀（v1.2）。老名字（orchestrator / dag /
+#      checkpoint / parallel）仍然认，但会在 /api/state 里标成 legacy，
+#      提示你改名。新名压过旧名。
+[features]
+orchestrator_enabled = false     # 编排器。关 = 路由出决策后直接调用
+planner_enabled      = false     # 规划层。关 = 一句话只对应一个动作，不拆多步
+dag_enabled          = false     # 串行 DAG。关 = 一次只跑一个任务，不排依赖
+checkpoint_enabled   = false     # 文件写检查点。关 = 写坏了只能重来
+concurrent_enabled   = false     # 并发调度。关 = 全部串行（需要 dag_enabled 也开）
+
+# concurrent_enabled 打开后：一批"依赖已满足"的任务里，互不冲突的会同时跑。
+#   · **判冲突看写足迹**（core/admission.py）：两个都写同一个文件 → 串行；
+#     一个写文件、一个读文件 → 可以并行（写是原子的，读到的不是半截内容）；
+#     `run_command` 说不清动哪些文件 → 独占，永远串行。
+#   · **要确认的任务不进并发批。** 同时弹两个窗，用户一次只能答一个。
+#   · **它要求 dag_enabled 也开** —— 没有依赖图就不知道谁和谁有依赖。
+#   · 并发下不承诺 `/undo`（"上一步"在并发里没有定义），回滚请按任务号走
+#     `/rollback <task_id>`，那才是能回答"撤哪一条"的东西。
+#   · 并发度在下面 [orchestrator] workers 调，默认 2。
+
+[orchestrator]
+# 同时跑几条。默认 2 —— 这些任务多半在等磁盘和等人，不在等 CPU。
+# 往上加不会更快，只会让"出事时是哪两条撞的"变成一道组合题。
+workers = 2
+
+# checkpoint_enabled 打开后：写文件 / 移动 / 重命名 / 删除这四类动作会在
+# **执行之前**把目标文件存一份到 data/checkpoints/，按 task_id 归档。
+# 于是"撤销"从"只撤上一步"变成"按任务撤"，而且重启之后还在。
+#   · 回滚入口：POST /api/rollback {task_id}，或 CLI 的 /rollback
+#   · **只有文件写能回滚。** run_command 的副作用无法枚举，声称能回滚它
+#     等于给一个假的安全感 —— 那比明说"撤不了"危险得多。
+#   · **不自动回滚。** 一步失败不撤前面成功的步骤，要不要撤由人决定。
+#   · 备份有预算（单文件 8MB / 单任务累计 64MB / 200 个文件），超了会记一条
+#     skipped，回滚时**明说哪几步撤不了**，不会静默跳过。
+
+# planner_enabled 依赖 orchestrator_enabled：拆出来的多步计划没有编排器
+# 就没人执行。两个都开，多步指令才会先给你看计划再动手。
+
+[cloud]
+# 云兜底。**默认关闭，而且现在没有任何调用代码** —— 这里只留一个配置位。
+# 之所以现在就把开关写上：将来真要接云端时，审计里必须能记"这次走了云"，
+# 那个字段要提前存在，否则历史记录会缺一栏。
+enabled = false
+provider = ""
+# SU-02：数据类型三分类。规则是"默认拒绝"——
+# 不在 allow_plain / allow_redacted 里出现的一律按 deny 处理。
+# 默认可云：不含个人信息的通用请求
+allow_plain = ["general_knowledge", "code_snippet", "translation"]
+# 脱敏后可云：必须先按 redact 处理
+allow_redacted = ["file_path", "log_excerpt", "error_trace"]
+# 禁止云：任何情况下不出本机（认证强度再高也不出）
+deny = ["memory_fact", "biometric", "audio_raw", "screenshot", "credential", "conversation_history"]
+# 脱敏规则：命中这些字段的，值要被替换后才允许出本机
+redact = ["path", "username", "hostname"]
+
+[memory]
+# 提纯时要不要把**原始转写**也存进 notes。
+# false（默认）= 只存提炼出的结论（人物/时间/待办），原文只留一个指纹。
+# 背景音里可能有别人的对话、身份证号、密码 —— 那些不该进数据库。
+# 打开它只在你需要"回看原话"调试时用。
+distill_keep_raw = false
+# SU-11：保留档位。清理触发有三类：内容重复、关联任务已停用、超过档位期限。
+# 档位取值：1y / 6m / 1q / 1m / 1w / 3d / 3h
+default_retention = "1m"        # 自动提纯的记忆默认留 1 个月
+manual_retention = "1y"         # 用户手动"记住"的默认留 1 年
+# 短期档（3h / 3d）需要更高的扫描频率，否则 3 小时档会拖到第二天才清
+short_sweep_minutes = 30
+# 清理前把被删条目导出到 data/forgotten/，保留 7 天，给"删错了"留退路
+keep_forgotten_days = 7
+# SU-06：审计日志不受本段任何策略影响 —— 它不在记忆库里，也不参与权重分档。
+# 这条约束写在 memory 清理模块的排除名单里，并有测试钉住。
+
+# ---- 混合检索（C1）----
+# 关键词（FTS5）+ 向量（字符 n-gram TF-IDF）+ 权重 + 时间衰减。
+# 调这一段不用改代码；不改也能用，下面的值就是默认值。
+[memory.retrieval]
+# 融合权重。两个加起来不必等于 1，但差太远会让另一条路白做：
+#   w_kw 大 → 专有名词准（RX 9070 XT），但同义说法漏
+#   w_sem 大 → 换个说法也能中，但型号、路径这类"必须一字不差"的东西会飘
+w_kw  = 0.55
+w_sem = 0.45
+# 时间衰减：半衰期式，带地板。
+# 180 天是"一年前的记忆降到 0.25"，地板 0.5 把它托住 ——
+# 时间最多让一条记忆降一半分，刚好能打破平手，又盖不过内容相关性。
+# 不要去掉地板：老记忆会无限趋近 0，系统看起来像刚失忆。
+half_life_days = 180
+decay_floor    = 0.5
+# 相关度低于这个值的不返回。0.10 是"至少命中一个查询词"的位置。
+min_rel = 0.10
+# 别名表。本地没有嵌入模型，同义说法靠这张表兜底。
+# 写成 { 说法 = ["另一种说法", ...] }，会自动做成双向的。
+# 等换上真嵌入模型，这一段就可以删掉。
+# [memory.retrieval.synonyms]
+# 显卡 = ["gpu", "显示卡"]
+# 硬盘 = ["磁盘", "ssd"]
+
+[audit]
+# 每条记录带 HMAC 链，可用 /api/audit?verify=1 校验是否被改过。
+# 密钥在 data/audit.key（DPAPI 保护）。删掉密钥不会自动重建 ——
+# 重建会让旧记录全部失去保护，等于给篡改开后门。
+verify_on_start = true
+
+[voice]
+# 语音（D 阶段）。**默认关** —— 关着的时候界面上的麦克风是灰的，
+# 行为和"这个功能还没做"完全一样。打开需要模型文件真的在磁盘上。
+enabled = true
+
+# ASR 模型目录。指向解压后的文件夹（里面有 tokens.txt + encoder/decoder/joiner）。
+# 换模型只改这一行，代码不用动 —— 它会自己认是流式还是非流式。
+# 下载：python tools/fetch_asr.py --model zh-14m
+asr_model = "E:/Jarvis/models/asr/sherpa-onnx-streaming-zipformer-zh-14M-2023-02-23"
+
+# ptt = 按住说话（环境吵时用），vad = 直接说话、静音 600ms 自动断句
+mode = "ptt"
+
+# 朗读回复。关掉只影响"它说不说"，不影响"它听不听"。
+tts = true
+# 语速 -10..10。中文 SAPI 默认偏慢，1 更接近日常说话。
+tts_rate = 1
+tts_volume = 100
+
+# 输入设备序号。-1 = 用系统默认。查序号：python -m jarvis.audio.capture
+device = -1
+# 识别线程数。CPU 上 2 够了，再多会和主模型抢核心。
+threads = 2
+
+# 采集点：
+#   remote = 浏览器采集，音频走 WebSocket 二进制帧推给服务端（网页版默认）
+#   local  = 服务端自己开声卡（sounddevice）。命令行直接说话时用这个。
+# 两个不能同时用 —— 同一个队列被两路音频喂，块会交错，识别结果必是乱码。
+source = "remote"
+
+# 唤醒词。**只在 mode = "vad"（常开）时生效** —— PTT 模式下按按钮就是唤醒。
+# 打开之后：说的话里有唤醒词 → 去掉唤醒词当指令执行；没有 → 静默转写后
+# 只进提纯管道（记账），不调主模型、不出声。
+wake = true
+# 留空用内置变体表（贾维斯/贾维丝/加维斯/小贾/jarvis …）。
+# 填了就优先用这些词，内置变体仍作为兜底 —— 中文 ASR 会把生造词写错。
+#
+# 回声/Echo 是这个数字生命自己的名字，必须能喊醒。中文 ASR 会把 "Echo"
+# 写成"艾可/埃科/爱可"，所以这里给两个写法；离线 KWS 那边的词表在
+# <kws_model>/keywords.txt，是独立的另一份（发音 token，不是汉字）。
+wake_words = ["贾维斯", "小贾", "回声", "艾可", "Echo"]
+
+# ---------------------------------------------------------------- 离线唤醒（KWS）
+# 上面那套是**文本匹配**：整句 ASR 出来以后在文本里查词（~300ms）。
+# 这一段是**音频匹配**：PCM 直接喂 sherpa-onnx 的 KeywordSpotter，
+# 喊两个字就亮（~30ms），而且不用先把整句识别完。
+#
+# 代价是多一个 32MB 的模型。**模型不在就自动落回文本匹配**，
+# 语音不会因此变成"叫不应" —— 启动时那行 `[语音] 离线唤醒：…` 会写清原因。
+#
+# 下载：python tools/fetch_kws.py --model zh    （英文用 --model en）
+# 下完它会打印该填的三行。
+kws = true
+kws_model = "E:/Jarvis/models/kws/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01"
+# 留空 = <kws_model>/keywords.txt。那个文件决定"喊什么词才算叫醒它"，
+# 格式是「发音 token 空格分开 @显示文本」，写错不会报错、只是永远唤不醒。
+kws_keywords = ""
+# 越大越难触发：误唤醒多就调高，喊不应就调低。
+kws_threshold = 0.25
+# 关键词加分：句子吵、词又短的时候往上抬一点，才压得住 beam search。
+kws_score = 1.0
