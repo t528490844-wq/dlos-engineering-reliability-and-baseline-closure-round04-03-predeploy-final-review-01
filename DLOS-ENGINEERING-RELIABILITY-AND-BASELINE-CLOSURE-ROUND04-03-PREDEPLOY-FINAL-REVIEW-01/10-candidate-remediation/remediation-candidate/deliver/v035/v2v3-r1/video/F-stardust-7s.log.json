@@ -1,0 +1,138 @@
+{
+ "file": "F-stardust-7s.mp4",
+ "source_file": "_source/F-stardust-7s.mp4",
+ "bytes": 6204497,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:18:17.250Z",
+ "record_end_utc": "2026-12-19T09:18:24.362Z",
+ "record_wall_s": 7.157,
+ "mp4_duration_s": 7.126,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+ "delivery_copy_sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+ "source_equals_copy": true,
+ "sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "stardust",
+ "state": "DORMANT",
+ "form_key": "stardust",
+ "requested_duration_s": 7.0,
+ "keyframe_times_s": {
+  "start": 0.0,
+  "steady_1": 0.5,
+  "mid": 3.5,
+  "end": 7.126
+ },
+ "samples": [
+  {
+   "t": 1.1,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 1.7,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 2.3,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 2.9,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 3.5,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 4.11,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 4.71,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 5.31,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 1
+  },
+  {
+   "t": 5.91,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 6.51,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  },
+  {
+   "t": 7.11,
+   "state": "DORMANT",
+   "form": "stardust",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 1
+  }
+ ],
+ "dbg_before": {
+  "state": "DORMANT",
+  "formKey": "stardust",
+  "morph": 1,
+  "calm": 0,
+  "animMode": 1,
+  "count": 46000,
+  "fps": 60
+ },
+ "mp4_frames": 214,
+ "mp4_timescale": 30000
+}

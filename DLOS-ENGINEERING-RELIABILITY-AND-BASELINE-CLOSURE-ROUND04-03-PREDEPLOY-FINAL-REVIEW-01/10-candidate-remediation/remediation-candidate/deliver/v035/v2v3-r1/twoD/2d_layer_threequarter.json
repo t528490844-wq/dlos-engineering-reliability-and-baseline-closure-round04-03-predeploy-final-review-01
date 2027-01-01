@@ -1,0 +1,33 @@
+{
+ "view": "threequarter",
+ "yaw_deg": 40,
+ "bg": {
+  "layer": "starfield_canvas_2d",
+  "projection": "celestial_projection",
+  "star_count": 926,
+  "stored": "fixed_celestial_unit_vectors",
+  "cam_yaw_deg": 40,
+  "participates_in_real_3d": true
+ },
+ "rings": {
+  "layer": "rings_canvas_2d",
+  "projection": "screen_space_hud",
+  "participates_in_real_3d": false,
+  "hidden": true,
+  "reduced": false
+ },
+ "holo": {
+  "visible": false
+ },
+ "body_dataset": {
+  "camYaw": "40",
+  "hide2d": "0",
+  "diag": "0"
+ },
+ "explain": {
+  "bg_shader": "屏幕像素反算世界射线 dir=normalize(fwd + right*ndc.x*tanHalf*aspect + up*ndc.y*tanHalf) 采样固定天球方向场（随真实相机 yaw 连续变化，非纹理旋转）",
+  "rings": "2D 屏幕空间 HUD 字符环；|yaw|>0.5° 时隐藏，不参与真实 3D 侧视",
+  "holo_cards": "DOM 全息卡（L4），仅在 PRESENTATION/hologram_array 显示；本次人形视角不显示",
+  "starfield_canvas": "主舞台无 starfield.js（不参与）"
+ }
+}

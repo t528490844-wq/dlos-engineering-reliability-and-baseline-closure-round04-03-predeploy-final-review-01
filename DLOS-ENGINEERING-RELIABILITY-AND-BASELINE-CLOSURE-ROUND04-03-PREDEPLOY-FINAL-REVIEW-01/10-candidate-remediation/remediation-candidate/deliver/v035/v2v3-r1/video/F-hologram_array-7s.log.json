@@ -1,0 +1,146 @@
+{
+ "file": "F-hologram_array-7s.mp4",
+ "source_file": "_source/F-hologram_array-7s.mp4",
+ "bytes": 6721377,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:19:19.437Z",
+ "record_end_utc": "2026-12-19T09:19:27.150Z",
+ "record_wall_s": 7.754,
+ "mp4_duration_s": 7.704,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+ "delivery_copy_sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+ "source_equals_copy": true,
+ "sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "hologram_array",
+ "state": "PRESENTATION",
+ "form_key": "hologram_array",
+ "requested_duration_s": 7.5,
+ "keyframe_times_s": {
+  "start": 0.0,
+  "steady_1": 0.5,
+  "mid": 3.75,
+  "end": 7.704
+ },
+ "samples": [
+  {
+   "t": 1.1,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 6
+  },
+  {
+   "t": 1.7,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 6
+  },
+  {
+   "t": 2.3,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 6
+  },
+  {
+   "t": 2.9,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 6
+  },
+  {
+   "t": 3.5,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 6
+  },
+  {
+   "t": 4.11,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 59.3,
+   "animMode": 6
+  },
+  {
+   "t": 4.71,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 59.4,
+   "animMode": 6
+  },
+  {
+   "t": 5.31,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 6
+  },
+  {
+   "t": 5.91,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60.7,
+   "animMode": 6
+  },
+  {
+   "t": 6.51,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 59.4,
+   "animMode": 6
+  },
+  {
+   "t": 7.11,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 60.7,
+   "animMode": 6
+  },
+  {
+   "t": 7.71,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 1,
+   "fps": 61.3,
+   "animMode": 6
+  }
+ ],
+ "dbg_before": {
+  "state": "PRESENTATION",
+  "formKey": "hologram_array",
+  "morph": 1,
+  "calm": 0,
+  "animMode": 6,
+  "count": 46000,
+  "fps": 59.3
+ },
+ "mp4_frames": 231,
+ "mp4_timescale": 30000
+}

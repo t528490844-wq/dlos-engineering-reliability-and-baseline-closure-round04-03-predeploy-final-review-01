@@ -1,0 +1,385 @@
+{
+ "file": "B-humanoid-full-9s.mp4",
+ "source_file": "_source/B-humanoid-full-9s.mp4",
+ "bytes": 7949067,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:19:28.408Z",
+ "record_end_utc": "2026-12-19T09:19:37.617Z",
+ "record_wall_s": 9.247,
+ "mp4_duration_s": 9.214,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+ "delivery_copy_sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+ "source_equals_copy": true,
+ "sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "abstract_humanoid",
+ "state": "DORMANT→LISTENING→SPEAKING→PRESENTATION",
+ "sequence": [
+  "stardust",
+  "energy_core",
+  "abstract_humanoid(morph→steady)",
+  "speaking-level-wave",
+  "report→hologram_array"
+ ],
+ "keyframe_times_s": {
+  "stardust-start": 0.4,
+  "energy_core": 0.85,
+  "humanoid-morph-start": 1.65,
+  "humanoid-stable": 2.75,
+  "speaking-wave": 3.7,
+  "speaking-wave-2": 5.4,
+  "report-in": 6.65,
+  "report-hold": 8.0,
+  "start": 0.0,
+  "end": 9.214
+ },
+ "seq_events": [
+  [
+   9,
+   "energy_core",
+   "LISTENING/energy_core"
+  ],
+  [
+   1204,
+   "humanoid",
+   "SPEAKING/abstract_humanoid"
+  ],
+  [
+   6214,
+   "report",
+   "PRESENTATION/hologram_array"
+  ]
+ ],
+ "samples": [
+  {
+   "t": 0.4,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 0,
+   "level": 0,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 0.66,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 0.489,
+   "level": 0,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 0.91,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 0.739,
+   "level": 0,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 1.17,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 0.865,
+   "level": 0,
+   "fps": 59.3,
+   "cards": false
+  },
+  {
+   "t": 1.42,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 0.932,
+   "level": 0,
+   "fps": 59.3,
+   "cards": false
+  },
+  {
+   "t": 1.67,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.147,
+   "level": 0,
+   "fps": 59.4,
+   "cards": false
+  },
+  {
+   "t": 1.92,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.529,
+   "level": 0,
+   "fps": 59.4,
+   "cards": false
+  },
+  {
+   "t": 2.17,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.747,
+   "level": 0,
+   "fps": 60.7,
+   "cards": false
+  },
+  {
+   "t": 2.42,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.859,
+   "level": 0,
+   "fps": 60.7,
+   "cards": false
+  },
+  {
+   "t": 2.67,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.922,
+   "level": 0,
+   "fps": 58.7,
+   "cards": false
+  },
+  {
+   "t": 2.92,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.957,
+   "level": 0,
+   "fps": 58.7,
+   "cards": false
+  },
+  {
+   "t": 3.17,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.977,
+   "level": 0.28,
+   "fps": 58.7,
+   "cards": false
+  },
+  {
+   "t": 3.43,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.987,
+   "level": 0.38,
+   "fps": 58.7,
+   "cards": false
+  },
+  {
+   "t": 3.68,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.993,
+   "level": 0.32,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 3.93,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.996,
+   "level": 0.51,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 4.18,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 0.998,
+   "level": 0.41,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 4.43,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.32,
+   "fps": 60.7,
+   "cards": false
+  },
+  {
+   "t": 4.68,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.54,
+   "fps": 60.7,
+   "cards": false
+  },
+  {
+   "t": 4.93,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.37,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 5.18,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.35,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 5.44,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.57,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 5.69,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.32,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 5.94,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.35,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 6.19,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.59,
+   "fps": 60,
+   "cards": false
+  },
+  {
+   "t": 6.44,
+   "state": "SPEAKING",
+   "form": "abstract_humanoid",
+   "morph": 1,
+   "level": 0.14,
+   "fps": 61.3,
+   "cards": false
+  },
+  {
+   "t": 6.69,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.173,
+   "level": 0.02,
+   "fps": 61.3,
+   "cards": true
+  },
+  {
+   "t": 6.94,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.531,
+   "level": 0,
+   "fps": 61.3,
+   "cards": true
+  },
+  {
+   "t": 7.19,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.734,
+   "level": 0,
+   "fps": 61.3,
+   "cards": true
+  },
+  {
+   "t": 7.45,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.849,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 7.7,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.918,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 7.95,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.953,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 8.2,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.974,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 8.45,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.985,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 8.7,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.992,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  },
+  {
+   "t": 8.95,
+   "state": "PRESENTATION",
+   "form": "hologram_array",
+   "morph": 0.995,
+   "level": 0,
+   "fps": 60,
+   "cards": true
+  }
+ ],
+ "timeline_note": "录制开始后 0.40s 进入序列：0ms 能量核 → 1200ms 人形显形 → 2700–5900ms 说话波动 → 6200ms 汇报 → 8600ms 停止；总时长含 0.40s 首屏星尘",
+ "mp4_frames": 276,
+ "mp4_timescale": 30000
+}

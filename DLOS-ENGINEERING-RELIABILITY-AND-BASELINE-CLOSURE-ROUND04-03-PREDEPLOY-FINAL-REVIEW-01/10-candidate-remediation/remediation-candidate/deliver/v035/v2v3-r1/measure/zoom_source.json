@@ -1,0 +1,54 @@
+{
+ "dpr": 1,
+ "viewport": [
+  1440,
+  900
+ ],
+ "frozen_time": 12.0,
+ "crops_css_px": {
+  "head_shoulder": {
+   "x": 593,
+   "y": 50,
+   "width": 254,
+   "height": 256,
+   "world_x": [
+    -0.322,
+    0.322
+   ],
+   "world_y": [
+    0.418,
+    1.058
+   ]
+  },
+  "chest_abdomen": {
+   "x": 617,
+   "y": 264,
+   "width": 206,
+   "height": 214,
+   "world_x": [
+    -0.261,
+    0.261
+   ],
+   "world_y": [
+    -0.021,
+    0.519
+   ]
+  },
+  "hand": {
+   "x": 786,
+   "y": 486,
+   "width": 90,
+   "height": 108,
+   "world_x": [
+    0.167,
+    0.395
+   ],
+   "world_y": [
+    -0.313,
+    -0.04
+   ]
+  }
+ },
+ "magnify": 2.5,
+ "method": "Page.captureScreenshot clip + scale=2.5（同一渲染帧）"
+}

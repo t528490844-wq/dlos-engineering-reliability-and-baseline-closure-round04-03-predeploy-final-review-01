@@ -1,0 +1,545 @@
+{
+ "transmittance": {
+  "region_world": {
+   "x": [
+    -0.13,
+    0.13
+   ],
+   "y": [
+    0.04,
+    0.44
+   ]
+  },
+  "region_px": {
+   "x": [
+    668,
+    771
+   ],
+   "y": [
+    295,
+    453
+   ],
+   "w": 103,
+   "h": 158
+  },
+  "bg_gray_mean_lum": 133.6,
+  "transparent_frac_by_tol": {
+   "8": 0.9514,
+   "12": 0.9623,
+   "16": 0.9698,
+   "24": 0.9801
+  },
+  "transparent_frac_tol12": 0.9623,
+  "checker_local_contrast_with_particles": 15.072,
+  "checker_local_contrast_bgonly": 14.16,
+  "local_contrast_ratio": 1.0644,
+  "definitions": {
+   "transparent_pixel": "|lum(C1) - lum(bgonly-gray)| <= 12 (0..255)，仅胸腹内部区域（世界 x∈[-0.13,0.13], y∈[0.04,0.44]，位于躯干内部、排除轮廓外与边缘带）",
+   "local_contrast": "5x5 盒式高通 |I - blur5(I)| 的区域内均值；C2 棋盘格诊断背景（含粒子）对比无粒子棋盘背景原图；2D 层已隐藏、拖尾关闭",
+   "same_camera": "front yaw=0，冻结时间 t=12.0"
+  }
+ },
+ "nebula_center": {
+  "center_disk_r_u": 0.1,
+  "center_mean_lum": 44.86,
+  "center_sub_bg": 12.54,
+  "arm_peak_mean_lum": 64.32,
+  "arm_peak_sub_bg": 32.0,
+  "ratio_raw": 0.6974,
+  "ratio_sub_bg": 0.3919,
+  "bg_floor_lum_r_gt_1.3u": 32.32,
+  "radial_profile": [
+   {
+    "r": 0.05,
+    "mean": 45.4,
+    "mean_sub_bg": 13.08
+   },
+   {
+    "r": 0.1,
+    "mean": 44.89,
+    "mean_sub_bg": 12.57
+   },
+   {
+    "r": 0.15,
+    "mean": 53.46,
+    "mean_sub_bg": 21.15
+   },
+   {
+    "r": 0.2,
+    "mean": 62.94,
+    "mean_sub_bg": 30.62
+   },
+   {
+    "r": 0.25,
+    "mean": 63.22,
+    "mean_sub_bg": 30.91
+   },
+   {
+    "r": 0.3,
+    "mean": 64.32,
+    "mean_sub_bg": 32.0
+   },
+   {
+    "r": 0.35,
+    "mean": 63.25,
+    "mean_sub_bg": 30.93
+   },
+   {
+    "r": 0.4,
+    "mean": 62.0,
+    "mean_sub_bg": 29.69
+   },
+   {
+    "r": 0.45,
+    "mean": 59.75,
+    "mean_sub_bg": 27.43
+   },
+   {
+    "r": 0.5,
+    "mean": 58.65,
+    "mean_sub_bg": 26.34
+   },
+   {
+    "r": 0.55,
+    "mean": 56.8,
+    "mean_sub_bg": 24.49
+   },
+   {
+    "r": 0.6,
+    "mean": 56.45,
+    "mean_sub_bg": 24.13
+   },
+   {
+    "r": 0.65,
+    "mean": 55.66,
+    "mean_sub_bg": 23.34
+   },
+   {
+    "r": 0.7,
+    "mean": 55.46,
+    "mean_sub_bg": 23.14
+   },
+   {
+    "r": 0.75,
+    "mean": 54.12,
+    "mean_sub_bg": 21.8
+   },
+   {
+    "r": 0.8,
+    "mean": 51.12,
+    "mean_sub_bg": 18.8
+   },
+   {
+    "r": 0.85,
+    "mean": 47.06,
+    "mean_sub_bg": 14.74
+   },
+   {
+    "r": 0.9,
+    "mean": 44.31,
+    "mean_sub_bg": 11.99
+   },
+   {
+    "r": 0.95,
+    "mean": 44.13,
+    "mean_sub_bg": 11.81
+   },
+   {
+    "r": 1.0,
+    "mean": 43.82,
+    "mean_sub_bg": 11.51
+   },
+   {
+    "r": 1.05,
+    "mean": 42.05,
+    "mean_sub_bg": 9.74
+   }
+  ],
+  "pass_le_0.8": true
+ },
+ "energy_core": {
+  "center_region_r_u": 0.04,
+  "center_lum_frames": [
+   200.36,
+   203.28,
+   200.76,
+   200.43,
+   198.68,
+   196.04,
+   203.22,
+   195.54,
+   200.65,
+   199.66
+  ],
+  "frames": 10,
+  "interval_s": 0.3,
+  "center_mean_lum": 199.86,
+  "center_std": 2.443,
+  "center_jitter_cv": 0.0122,
+  "pass_le_0.05": true,
+  "cv_r_lt_0.05": 0.0095,
+  "cv_r_lt_0.06": 0.0097,
+  "layers_radial_color": [
+   {
+    "r": [
+     0.0,
+     0.03
+    ],
+    "mean_rgb": [
+     224.1,
+     214.2,
+     194.2
+    ],
+    "warmth_R_minus_B": 29.9
+   },
+   {
+    "r": [
+     0.03,
+     0.07
+    ],
+    "mean_rgb": [
+     140.5,
+     149.5,
+     161.4
+    ],
+    "warmth_R_minus_B": -20.9
+   },
+   {
+    "r": [
+     0.07,
+     0.11
+    ],
+    "mean_rgb": [
+     48.8,
+     88.5,
+     116.3
+    ],
+    "warmth_R_minus_B": -67.5
+   }
+  ],
+  "note": "主口径：中心白热内核区 r≤0.04u 屏幕圆盘（半径 15.8px）平均亮度，10 帧 × 0.30s，含 Bloom；另列 r<0.05/0.06 作为更宽口径参考；R-B 衡量暖金/冷青分层"
+ },
+ "hologram": {
+  "cards": [
+   "report",
+   "model",
+   "security",
+   "memory",
+   "tasks",
+   "system",
+   "voice"
+  ],
+  "layers": [
+   {
+    "id": "back",
+    "zRange": [
+     0.36477653192421833,
+     0.43191596071697214
+    ],
+    "size": [
+     0.24,
+     0.18
+    ],
+    "count": 4
+   },
+   {
+    "id": "front",
+    "zRange": [
+     1.0328091364400784,
+     1.08
+    ],
+    "size": [
+     0.3,
+     0.21
+    ],
+    "count": 3
+   }
+  ],
+  "minDepthGap": 0.6009,
+  "sizeRatio": 1.25,
+  "heightRatio": 1.1667,
+  "links": 14,
+  "font_per_card": [
+   {
+    "id": "report",
+    "layer": "front",
+    "base_font_px": 17.5,
+    "visible_min_font_px": 14.35,
+    "sizes": {
+     "title": 17.5,
+     "big_b": 34.12,
+     "big_span": 14.35,
+     "line": 15.05,
+     "tag": 14.35,
+     "line_dim": 15.05
+    }
+   },
+   {
+    "id": "model",
+    "layer": "front",
+    "base_font_px": 17.5,
+    "visible_min_font_px": 14.35,
+    "sizes": {
+     "title": 17.5,
+     "big_b": 34.12,
+     "big_span": 14.35,
+     "line": 15.05,
+     "tag": 14.35,
+     "line_dim": 15.05
+    }
+   },
+   {
+    "id": "security",
+    "layer": "front",
+    "base_font_px": 17.5,
+    "visible_min_font_px": 14.35,
+    "sizes": {
+     "title": 17.5,
+     "big_b": 34.12,
+     "big_span": 14.35,
+     "line": 15.05,
+     "tag": 14.35,
+     "line_dim": 15.05
+    }
+   },
+   {
+    "id": "memory",
+    "layer": "back",
+    "base_font_px": 16,
+    "visible_min_font_px": 13.44,
+    "sizes": {
+     "title": 15.04,
+     "big_b": 28.0,
+     "big_span": 13.44,
+     "line": 13.44
+    }
+   },
+   {
+    "id": "tasks",
+    "layer": "back",
+    "base_font_px": 16,
+    "visible_min_font_px": 13.44,
+    "sizes": {
+     "title": 15.04,
+     "big_b": 28.0,
+     "big_span": 13.44,
+     "line": 13.44
+    }
+   },
+   {
+    "id": "system",
+    "layer": "back",
+    "base_font_px": 16,
+    "visible_min_font_px": 13.44,
+    "sizes": {
+     "title": 15.04,
+     "big_b": 28.0,
+     "big_span": 13.44,
+     "line": 13.44
+    }
+   },
+   {
+    "id": "voice",
+    "layer": "back",
+    "base_font_px": 16,
+    "visible_min_font_px": 13.44,
+    "sizes": {
+     "title": 15.04,
+     "big_b": 28.0,
+     "big_span": 13.44,
+     "line": 13.44
+    }
+   }
+  ],
+  "min_visible_font_px": 13.44,
+  "contrast_ratios": {
+   "title": 16.95,
+   "big": 17.3,
+   "warm_big": 14.44,
+   "line": 13.64,
+   "dim": 9.66,
+   "tag": 10.96
+  },
+  "bg_effective_rgb": [
+   8.8,
+   22.2,
+   39.3
+  ],
+  "method": "WCAG 2.x 相对亮度对比；卡片渐变背景取两端 rgba 在深色场景 (10,18,32) 上合成后的均值；文字颜色取 holo.css 计算值"
+ },
+ "twoD_continuity": {
+  "pairs": [
+   {
+    "from": 0,
+    "to": 20,
+    "mean_abs_diff": 4.962
+   },
+   {
+    "from": 20,
+    "to": 40,
+    "mean_abs_diff": 5.057
+   },
+   {
+    "from": 40,
+    "to": 60,
+    "mean_abs_diff": 5.367
+   },
+   {
+    "from": 60,
+    "to": 80,
+    "mean_abs_diff": 4.941
+   },
+   {
+    "from": 80,
+    "to": 90,
+    "mean_abs_diff": 4.256
+   }
+  ],
+  "diffs_note": "隐藏全部粒子与 2D 字符环后，仅背景 Shader 世界方向场 + 星野天球投影；每 20° 的相邻帧平均绝对亮度差应平滑变化（无跳变）",
+  "bg_info_front": {
+   "layer": "starfield_canvas_2d",
+   "projection": "celestial_projection",
+   "star_count": 926,
+   "stored": "fixed_celestial_unit_vectors",
+   "cam_yaw_deg": 0,
+   "participates_in_real_3d": true
+  },
+  "bg_info_side90": {
+   "layer": "starfield_canvas_2d",
+   "projection": "celestial_projection",
+   "star_count": 926,
+   "stored": "fixed_celestial_unit_vectors",
+   "cam_yaw_deg": 90,
+   "participates_in_real_3d": true
+  },
+  "rings_front": {
+   "layer": "rings_canvas_2d",
+   "projection": "screen_space_hud",
+   "participates_in_real_3d": false,
+   "hidden": false,
+   "reduced": false
+  },
+  "rings_side90": {
+   "layer": "rings_canvas_2d",
+   "projection": "screen_space_hud",
+   "participates_in_real_3d": false,
+   "hidden": true,
+   "reduced": false
+  }
+ },
+ "ring": {
+  "orbits_peak": [
+   {
+    "radius": 0.545,
+    "count": 2774
+   },
+   {
+    "radius": 0.775,
+    "count": 2866
+   },
+   {
+    "radius": 0.955,
+    "count": 2755
+   }
+  ],
+  "center_empty_radius": 0.5134,
+  "gold_particles": 1950,
+  "gold_clusters_total": 99,
+  "nodes_ge40": 8,
+  "node_centroids": [
+   {
+    "c": [
+     0.389,
+     -0.12,
+     0.364
+    ],
+    "n": 189
+   },
+   {
+    "c": [
+     0.182,
+     -0.247,
+     0.71
+    ],
+    "n": 183
+   },
+   {
+    "c": [
+     0.865,
+     -0.12,
+     0.368
+    ],
+    "n": 181
+   },
+   {
+    "c": [
+     0.504,
+     0.229,
+     -0.558
+    ],
+    "n": 188
+   },
+   {
+    "c": [
+     -0.747,
+     0.099,
+     -0.21
+    ],
+    "n": 180
+   },
+   {
+    "c": [
+     -0.534,
+     -0.027,
+     0.13
+    ],
+    "n": 183
+   },
+   {
+    "c": [
+     -0.879,
+     0.146,
+     -0.336
+    ],
+    "n": 183
+   },
+   {
+    "c": [
+     0.147,
+     0.208,
+     -0.494
+    ],
+    "n": 186
+   }
+  ],
+  "orbit_spark_clusters": 91
+ },
+ "ribbon": {
+  "band_particles": [
+   5944,
+   6873,
+   5928
+  ],
+  "gold_particles": 1950,
+  "bands": [
+   0.72,
+   0.88,
+   0.6
+  ],
+  "nodes": 12
+ },
+ "stardust": {
+  "outer_diameter": 1.9823,
+  "radial": 0.9911
+ },
+ "scales": {
+  "energy_core_outer_diameter": 0.1946,
+  "nebula_outer_diameter": 1.9853,
+  "ratio_nebula_over_core": 10.202,
+  "stardust_outer_diameter": 1.9823,
+  "ring_center_empty_radius": 0.5134,
+  "hologram_minDepthGap": 0.6009,
+  "hologram_sizeRatio": 1.25,
+  "hologram_links": 14
+ }
+}

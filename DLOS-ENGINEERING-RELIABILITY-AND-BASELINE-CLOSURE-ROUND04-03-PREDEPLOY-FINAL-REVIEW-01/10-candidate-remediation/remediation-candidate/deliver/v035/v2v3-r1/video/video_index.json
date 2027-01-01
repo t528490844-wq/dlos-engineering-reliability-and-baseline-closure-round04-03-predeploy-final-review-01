@@ -1,0 +1,1255 @@
+{
+ "stardust": {
+  "file": "F-stardust-7s.mp4",
+  "source_file": "_source/F-stardust-7s.mp4",
+  "bytes": 6204497,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:18:17.250Z",
+  "record_end_utc": "2026-12-19T09:18:24.362Z",
+  "record_wall_s": 7.157,
+  "mp4_duration_s": 7.126,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+  "delivery_copy_sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+  "source_equals_copy": true,
+  "sha256": "2f94f0411688b75e4d44ab360e5bbed890cfb336725ad6c00eb0cc859896e722",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "stardust",
+  "state": "DORMANT",
+  "form_key": "stardust",
+  "requested_duration_s": 7.0,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 3.5,
+   "end": 7.126
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 1.7,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 2.3,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 2.9,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 3.5,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 4.11,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 4.71,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 5.31,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 1
+   },
+   {
+    "t": 5.91,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 6.51,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   },
+   {
+    "t": 7.11,
+    "state": "DORMANT",
+    "form": "stardust",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 1
+   }
+  ],
+  "dbg_before": {
+   "state": "DORMANT",
+   "formKey": "stardust",
+   "morph": 1,
+   "calm": 0,
+   "animMode": 1,
+   "count": 46000,
+   "fps": 60
+  },
+  "mp4_frames": 214,
+  "mp4_timescale": 30000
+ },
+ "energy_core": {
+  "file": "F-energy_core-7s.mp4",
+  "source_file": "_source/F-energy_core-7s.mp4",
+  "bytes": 6201252,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:18:29.298Z",
+  "record_end_utc": "2026-12-19T09:18:36.409Z",
+  "record_wall_s": 7.142,
+  "mp4_duration_s": 7.099,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+  "delivery_copy_sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+  "source_equals_copy": true,
+  "sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "energy_core",
+  "state": "LISTENING",
+  "form_key": "energy_core",
+  "requested_duration_s": 7.0,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 3.5,
+   "end": 7.099
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 1.7,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 2.3,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 2.9,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 3.51,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 4.11,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 4.71,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 5.31,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 5.91,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 6.51,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   },
+   {
+    "t": 7.11,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 2
+   }
+  ],
+  "dbg_before": {
+   "state": "LISTENING",
+   "formKey": "energy_core",
+   "morph": 1,
+   "calm": 1,
+   "animMode": 2,
+   "count": 46000,
+   "fps": 60
+  },
+  "mp4_frames": 213,
+  "mp4_timescale": 30000
+ },
+ "nebula": {
+  "file": "F-nebula-7s.mp4",
+  "source_file": "_source/F-nebula-7s.mp4",
+  "bytes": 8385664,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:18:41.209Z",
+  "record_end_utc": "2026-12-19T09:18:48.923Z",
+  "record_wall_s": 7.751,
+  "mp4_duration_s": 7.698,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+  "delivery_copy_sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+  "source_equals_copy": true,
+  "sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "nebula",
+  "state": "MORPHING",
+  "form_key": "nebula",
+  "requested_duration_s": 7.5,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 3.75,
+   "end": 7.698
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 1.7,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 3
+   },
+   {
+    "t": 2.3,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 2.9,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 3.5,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 4.11,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 4.71,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 3
+   },
+   {
+    "t": 5.31,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 5.91,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 6.51,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 3
+   },
+   {
+    "t": 7.11,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 3
+   },
+   {
+    "t": 7.71,
+    "state": "MORPHING",
+    "form": "nebula",
+    "morph": 1,
+    "fps": 57.4,
+    "animMode": 3
+   }
+  ],
+  "dbg_before": {
+   "state": "MORPHING",
+   "formKey": "nebula",
+   "morph": 1,
+   "calm": 0,
+   "animMode": 3,
+   "count": 46000,
+   "fps": 60
+  },
+  "mp4_frames": 230,
+  "mp4_timescale": 30000
+ },
+ "ring": {
+  "file": "F-ring-7s.mp4",
+  "source_file": "_source/F-ring-7s.mp4",
+  "bytes": 6713178,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:18:53.748Z",
+  "record_end_utc": "2026-12-19T09:19:01.461Z",
+  "record_wall_s": 7.746,
+  "mp4_duration_s": 7.698,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+  "delivery_copy_sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+  "source_equals_copy": true,
+  "sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "ring",
+  "state": "MORPHING",
+  "form_key": "ring_ribbon:ring",
+  "requested_duration_s": 7.5,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 3.75,
+   "end": 7.698
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 1.7,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 4
+   },
+   {
+    "t": 2.3,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 2.9,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 3.5,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 61.3,
+    "animMode": 4
+   },
+   {
+    "t": 4.11,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 4
+   },
+   {
+    "t": 4.71,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60.7,
+    "animMode": 4
+   },
+   {
+    "t": 5.31,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 5.91,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 6.51,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 4
+   },
+   {
+    "t": 7.11,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 4
+   },
+   {
+    "t": 7.71,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ring",
+    "morph": 1,
+    "fps": 61.3,
+    "animMode": 4
+   }
+  ],
+  "dbg_before": {
+   "state": "MORPHING",
+   "formKey": "ring_ribbon:ring",
+   "morph": 1,
+   "calm": 0,
+   "animMode": 4,
+   "count": 46000,
+   "fps": 60
+  },
+  "mp4_frames": 231,
+  "mp4_timescale": 30000
+ },
+ "ribbon": {
+  "file": "F-ribbon-8s.mp4",
+  "source_file": "_source/F-ribbon-8s.mp4",
+  "bytes": 7216897,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:19:06.301Z",
+  "record_end_utc": "2026-12-19T09:19:14.613Z",
+  "record_wall_s": 8.349,
+  "mp4_duration_s": 8.287,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "456fae4fae1ff05630b6ddb2cf2d9dfa6765de54c9b8ab753faaeb7a8b370570",
+  "delivery_copy_sha256": "456fae4fae1ff05630b6ddb2cf2d9dfa6765de54c9b8ab753faaeb7a8b370570",
+  "source_equals_copy": true,
+  "sha256": "456fae4fae1ff05630b6ddb2cf2d9dfa6765de54c9b8ab753faaeb7a8b370570",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "ribbon",
+  "state": "MORPHING",
+  "form_key": "ring_ribbon:ribbon",
+  "requested_duration_s": 8.0,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 4.0,
+   "end": 8.287
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 5
+   },
+   {
+    "t": 1.7,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 2.3,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 5
+   },
+   {
+    "t": 2.9,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 3.51,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 61.3,
+    "animMode": 5
+   },
+   {
+    "t": 4.11,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 4.71,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 5.31,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 61.3,
+    "animMode": 5
+   },
+   {
+    "t": 5.91,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 6.51,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 7.11,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 7.71,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   },
+   {
+    "t": 8.31,
+    "state": "MORPHING",
+    "form": "ring_ribbon:ribbon",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 5
+   }
+  ],
+  "dbg_before": {
+   "state": "MORPHING",
+   "formKey": "ring_ribbon:ribbon",
+   "morph": 1,
+   "calm": 0,
+   "animMode": 5,
+   "count": 46000,
+   "fps": 60
+  },
+  "mp4_frames": 248,
+  "mp4_timescale": 30000
+ },
+ "hologram_array": {
+  "file": "F-hologram_array-7s.mp4",
+  "source_file": "_source/F-hologram_array-7s.mp4",
+  "bytes": 6721377,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:19:19.437Z",
+  "record_end_utc": "2026-12-19T09:19:27.150Z",
+  "record_wall_s": 7.754,
+  "mp4_duration_s": 7.704,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+  "delivery_copy_sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+  "source_equals_copy": true,
+  "sha256": "31a824458275b590ab20414a3dcbfe8e4f8b602c24dab1e4494a121f87582889",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "hologram_array",
+  "state": "PRESENTATION",
+  "form_key": "hologram_array",
+  "requested_duration_s": 7.5,
+  "keyframe_times_s": {
+   "start": 0.0,
+   "steady_1": 0.5,
+   "mid": 3.75,
+   "end": 7.704
+  },
+  "samples": [
+   {
+    "t": 1.1,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 6
+   },
+   {
+    "t": 1.7,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 6
+   },
+   {
+    "t": 2.3,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 6
+   },
+   {
+    "t": 2.9,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 6
+   },
+   {
+    "t": 3.5,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 58.7,
+    "animMode": 6
+   },
+   {
+    "t": 4.11,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 59.3,
+    "animMode": 6
+   },
+   {
+    "t": 4.71,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 59.4,
+    "animMode": 6
+   },
+   {
+    "t": 5.31,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60,
+    "animMode": 6
+   },
+   {
+    "t": 5.91,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60.7,
+    "animMode": 6
+   },
+   {
+    "t": 6.51,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 59.4,
+    "animMode": 6
+   },
+   {
+    "t": 7.11,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 60.7,
+    "animMode": 6
+   },
+   {
+    "t": 7.71,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 1,
+    "fps": 61.3,
+    "animMode": 6
+   }
+  ],
+  "dbg_before": {
+   "state": "PRESENTATION",
+   "formKey": "hologram_array",
+   "morph": 1,
+   "calm": 0,
+   "animMode": 6,
+   "count": 46000,
+   "fps": 59.3
+  },
+  "mp4_frames": 231,
+  "mp4_timescale": 30000
+ },
+ "humanoid": {
+  "file": "B-humanoid-full-9s.mp4",
+  "source_file": "_source/B-humanoid-full-9s.mp4",
+  "bytes": 7949067,
+  "container": "mp4",
+  "mime": "video/mp4;codecs=avc1.42002a",
+  "record_start_utc": "2026-12-19T09:19:28.408Z",
+  "record_end_utc": "2026-12-19T09:19:37.617Z",
+  "record_wall_s": 9.247,
+  "mp4_duration_s": 9.214,
+  "ftyp": true,
+  "has_video": true,
+  "has_audio": false,
+  "muted": true,
+  "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+  "source_sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+  "delivery_copy_sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+  "source_equals_copy": true,
+  "sha256": "d4bffd11fa517651fc36871a4ff561af526a0a45205e0baab2f76b50c1465f66",
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "uncut": true,
+  "prerendered": false,
+  "form": "abstract_humanoid",
+  "state": "DORMANT→LISTENING→SPEAKING→PRESENTATION",
+  "sequence": [
+   "stardust",
+   "energy_core",
+   "abstract_humanoid(morph→steady)",
+   "speaking-level-wave",
+   "report→hologram_array"
+  ],
+  "keyframe_times_s": {
+   "stardust-start": 0.4,
+   "energy_core": 0.85,
+   "humanoid-morph-start": 1.65,
+   "humanoid-stable": 2.75,
+   "speaking-wave": 3.7,
+   "speaking-wave-2": 5.4,
+   "report-in": 6.65,
+   "report-hold": 8.0,
+   "start": 0.0,
+   "end": 9.214
+  },
+  "seq_events": [
+   [
+    9,
+    "energy_core",
+    "LISTENING/energy_core"
+   ],
+   [
+    1204,
+    "humanoid",
+    "SPEAKING/abstract_humanoid"
+   ],
+   [
+    6214,
+    "report",
+    "PRESENTATION/hologram_array"
+   ]
+  ],
+  "samples": [
+   {
+    "t": 0.4,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 0,
+    "level": 0,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 0.66,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 0.489,
+    "level": 0,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 0.91,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 0.739,
+    "level": 0,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 1.17,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 0.865,
+    "level": 0,
+    "fps": 59.3,
+    "cards": false
+   },
+   {
+    "t": 1.42,
+    "state": "LISTENING",
+    "form": "energy_core",
+    "morph": 0.932,
+    "level": 0,
+    "fps": 59.3,
+    "cards": false
+   },
+   {
+    "t": 1.67,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.147,
+    "level": 0,
+    "fps": 59.4,
+    "cards": false
+   },
+   {
+    "t": 1.92,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.529,
+    "level": 0,
+    "fps": 59.4,
+    "cards": false
+   },
+   {
+    "t": 2.17,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.747,
+    "level": 0,
+    "fps": 60.7,
+    "cards": false
+   },
+   {
+    "t": 2.42,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.859,
+    "level": 0,
+    "fps": 60.7,
+    "cards": false
+   },
+   {
+    "t": 2.67,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.922,
+    "level": 0,
+    "fps": 58.7,
+    "cards": false
+   },
+   {
+    "t": 2.92,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.957,
+    "level": 0,
+    "fps": 58.7,
+    "cards": false
+   },
+   {
+    "t": 3.17,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.977,
+    "level": 0.28,
+    "fps": 58.7,
+    "cards": false
+   },
+   {
+    "t": 3.43,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.987,
+    "level": 0.38,
+    "fps": 58.7,
+    "cards": false
+   },
+   {
+    "t": 3.68,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.993,
+    "level": 0.32,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 3.93,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.996,
+    "level": 0.51,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 4.18,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 0.998,
+    "level": 0.41,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 4.43,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.32,
+    "fps": 60.7,
+    "cards": false
+   },
+   {
+    "t": 4.68,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.54,
+    "fps": 60.7,
+    "cards": false
+   },
+   {
+    "t": 4.93,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.37,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 5.18,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.35,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 5.44,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.57,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 5.69,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.32,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 5.94,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.35,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 6.19,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.59,
+    "fps": 60,
+    "cards": false
+   },
+   {
+    "t": 6.44,
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "morph": 1,
+    "level": 0.14,
+    "fps": 61.3,
+    "cards": false
+   },
+   {
+    "t": 6.69,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.173,
+    "level": 0.02,
+    "fps": 61.3,
+    "cards": true
+   },
+   {
+    "t": 6.94,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.531,
+    "level": 0,
+    "fps": 61.3,
+    "cards": true
+   },
+   {
+    "t": 7.19,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.734,
+    "level": 0,
+    "fps": 61.3,
+    "cards": true
+   },
+   {
+    "t": 7.45,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.849,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 7.7,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.918,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 7.95,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.953,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 8.2,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.974,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 8.45,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.985,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 8.7,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.992,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   },
+   {
+    "t": 8.95,
+    "state": "PRESENTATION",
+    "form": "hologram_array",
+    "morph": 0.995,
+    "level": 0,
+    "fps": 60,
+    "cards": true
+   }
+  ],
+  "timeline_note": "录制开始后 0.40s 进入序列：0ms 能量核 → 1200ms 人形显形 → 2700–5900ms 说话波动 → 6200ms 汇报 → 8600ms 停止；总时长含 0.40s 首屏星尘",
+  "mp4_frames": 276,
+  "mp4_timescale": 30000
+ }
+}

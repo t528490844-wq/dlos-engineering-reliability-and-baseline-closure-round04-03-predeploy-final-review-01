@@ -1,0 +1,233 @@
+{
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "count_target": 46000,
+ "env": {
+  "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36 Edg/159.0.0.0",
+  "platform": "Win32",
+  "cores": 16,
+  "reduced": false,
+  "count": 46000
+ },
+ "ts_utc": "2026-12-19T09:35:12Z",
+ "definitions": {
+  "fps_avg": "rAF 相邻帧间隔序列：帧数/总时长（去掉前 2 帧预热）",
+  "fps_1pct_low": "最慢 1% 帧间隔均值 → 1000/mean(最慢 1% dt)，单位 FPS；另列 P99 dt 换算值",
+  "jank_gt20ms": "帧时间 dt>20ms 的帧数（事件数）；>33ms 另列；所有事件的时间戳/序号保留在 jank_events",
+  "disturbed_windows": "若出现 dt>20ms，对应窗口数据保留不剔除"
+ },
+ "humanoid_perf": {
+  "frames": 1798,
+  "duration_s": 29.96,
+  "fps_avg": 60.01,
+  "frame_ms": {
+   "mean": 16.66,
+   "p50": 16.7,
+   "p95": 16.8,
+   "p99": 16.8,
+   "max": 16.9
+  },
+  "fps_1pct_low": 59.5,
+  "fps_1pct_low_p99": 59.52,
+  "fps_min_1s_window": 60.0,
+  "jank_gt20ms": 0,
+  "jank_gt33ms": 0,
+  "jank_events": [],
+  "jank_events_total": 0,
+  "renderMs_avg": 0.265,
+  "renderMs_max": 0.33,
+  "calls": [
+   19
+  ],
+  "js_heap_mb_start": 53.4,
+  "js_heap_mb_end": 48.3,
+  "engine_fps_samples_min": 60,
+  "scenario": "SPEAKING / abstract_humanoid / DIRECT / 30s"
+ },
+ "non_humanoid": {
+  "stardust": {
+   "frames": 599,
+   "duration_s": 9.98,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.66,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9
+   },
+   "fps_1pct_low": 59.46,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 60.0,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.251,
+   "renderMs_max": 0.31,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 48.7,
+   "js_heap_mb_end": 48.7,
+   "engine_fps_samples_min": 60,
+   "scenario": "stardust / 10s"
+  },
+  "energy_core": {
+   "frames": 598,
+   "duration_s": 9.97,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9
+   },
+   "fps_1pct_low": 59.46,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 59.99,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.245,
+   "renderMs_max": 0.28,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 49.7,
+   "js_heap_mb_end": 48.9,
+   "engine_fps_samples_min": 60,
+   "scenario": "energy_core / 10s"
+  },
+  "nebula": {
+   "frames": 598,
+   "duration_s": 9.97,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.66,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9
+   },
+   "fps_1pct_low": 59.41,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 60.0,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.256,
+   "renderMs_max": 0.28,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 48.8,
+   "js_heap_mb_end": 48.8,
+   "engine_fps_samples_min": 60,
+   "scenario": "nebula / 10s"
+  },
+  "ring": {
+   "frames": 598,
+   "duration_s": 9.97,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9
+   },
+   "fps_1pct_low": 59.41,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 60.0,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.249,
+   "renderMs_max": 0.3,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 48.7,
+   "js_heap_mb_end": 49.4,
+   "engine_fps_samples_min": 60,
+   "scenario": "ring / 10s"
+  },
+  "ribbon": {
+   "frames": 598,
+   "duration_s": 9.97,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.8
+   },
+   "fps_1pct_low": 59.52,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 60.0,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.25,
+   "renderMs_max": 0.32,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 50.4,
+   "js_heap_mb_end": 48.2,
+   "engine_fps_samples_min": 60,
+   "scenario": "ribbon / 10s"
+  },
+  "hologram_array": {
+   "frames": 598,
+   "duration_s": 9.97,
+   "fps_avg": 60.01,
+   "frame_ms": {
+    "mean": 16.67,
+    "p50": 16.7,
+    "p95": 16.8,
+    "p99": 16.8,
+    "max": 16.9
+   },
+   "fps_1pct_low": 59.46,
+   "fps_1pct_low_p99": 59.52,
+   "fps_min_1s_window": 60.0,
+   "jank_gt20ms": 0,
+   "jank_gt33ms": 0,
+   "jank_events": [],
+   "jank_events_total": 0,
+   "renderMs_avg": 0.255,
+   "renderMs_max": 0.29,
+   "calls": [
+    19
+   ],
+   "js_heap_mb_start": 48.9,
+   "js_heap_mb_end": 48.0,
+   "engine_fps_samples_min": 60,
+   "scenario": "hologram_array / 10s"
+  }
+ },
+ "summary": {
+  "humanoid_pass": true,
+  "non_humanoid_pass": {
+   "stardust": true,
+   "energy_core": true,
+   "nebula": true,
+   "ring": true,
+   "ribbon": true,
+   "hologram_array": true
+  },
+  "criteria": "1% Low FPS >= 58 且 jank>20ms == 0"
+ }
+}

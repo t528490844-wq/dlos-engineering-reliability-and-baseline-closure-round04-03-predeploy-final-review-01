@@ -1,0 +1,146 @@
+{
+ "file": "F-nebula-7s.mp4",
+ "source_file": "_source/F-nebula-7s.mp4",
+ "bytes": 8385664,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:18:41.209Z",
+ "record_end_utc": "2026-12-19T09:18:48.923Z",
+ "record_wall_s": 7.751,
+ "mp4_duration_s": 7.698,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+ "delivery_copy_sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+ "source_equals_copy": true,
+ "sha256": "a2daf2cecf27cf737c465102a365b0a926166de834b2dffd5ef4f60b3e69e0e8",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "nebula",
+ "state": "MORPHING",
+ "form_key": "nebula",
+ "requested_duration_s": 7.5,
+ "keyframe_times_s": {
+  "start": 0.0,
+  "steady_1": 0.5,
+  "mid": 3.75,
+  "end": 7.698
+ },
+ "samples": [
+  {
+   "t": 1.1,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 1.7,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 3
+  },
+  {
+   "t": 2.3,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 2.9,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 3.5,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 4.11,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 4.71,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 3
+  },
+  {
+   "t": 5.31,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 5.91,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 6.51,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 3
+  },
+  {
+   "t": 7.11,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 3
+  },
+  {
+   "t": 7.71,
+   "state": "MORPHING",
+   "form": "nebula",
+   "morph": 1,
+   "fps": 57.4,
+   "animMode": 3
+  }
+ ],
+ "dbg_before": {
+  "state": "MORPHING",
+  "formKey": "nebula",
+  "morph": 1,
+  "calm": 0,
+  "animMode": 3,
+  "count": 46000,
+  "fps": 60
+ },
+ "mp4_frames": 230,
+ "mp4_timescale": 30000
+}

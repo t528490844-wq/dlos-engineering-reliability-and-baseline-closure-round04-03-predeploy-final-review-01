@@ -1,0 +1,164 @@
+{
+ "front": {
+  "view_id": "yaw0_pitch0",
+  "yaw_deg": 0,
+  "pitch_deg": 0,
+  "position": [
+   0,
+   0.05,
+   2.75
+  ],
+  "target": [
+   0,
+   0.05,
+   0
+  ],
+  "up": [
+   0,
+   1,
+   0
+  ],
+  "fov_deg": 45,
+  "aspect": 1.6,
+  "near": 0.1,
+  "far": 100,
+  "viewport": [
+   1440,
+   900
+  ],
+  "dpr": 1,
+  "camera_radius": 2.75,
+  "timestamp_utc": "2026-12-19T09:20:49.197Z",
+  "matrixWorld": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0.05,
+   2.75,
+   1
+  ],
+  "matrixWorldInverse": [
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   -0.05,
+   -2.75,
+   1
+  ],
+  "projectionMatrix": [
+   1.508883,
+   0,
+   0,
+   0,
+   0,
+   2.414214,
+   0,
+   0,
+   0,
+   0,
+   -1.002002,
+   -1,
+   0,
+   0,
+   -0.2002,
+   0
+  ],
+  "geometry": {
+   "meshMatrixWorld": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "lineMatrixWorld": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "geoMatrixWorld": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1
+   ],
+   "geometryRotated": false,
+   "linesRotated": false
+  },
+  "hashes": {
+   "matrixWorld": "f49fab36ad74c78a",
+   "matrixWorldInverse": "462d578e9799ecb2",
+   "projectionMatrix": "17ab6329735ad26d",
+   "meshMatrixWorld": "cf7c8de5cf04bfa3",
+   "lineMatrixWorld": "cf7c8de5cf04bfa3"
+  },
+  "twoD": {
+   "bgShader": "world_direction",
+   "bgShaderHash": "be2d6743dcb84d33",
+   "rings": "hidden",
+   "starfield": "not_in_main_stage"
+  },
+  "shaders": {
+   "particleVS": "4d5944d5d7c7bb5e",
+   "particleFS": "af8302169479511f",
+   "bgFS": "b6195deda1e1d4cd"
+  }
+ },
+ "note": "C1-C5 与无粒子背景原图使用同一相机/冻结时间 t=12.0 / 稳态姿态；诊断参数见 ECHO.diagState()"
+}

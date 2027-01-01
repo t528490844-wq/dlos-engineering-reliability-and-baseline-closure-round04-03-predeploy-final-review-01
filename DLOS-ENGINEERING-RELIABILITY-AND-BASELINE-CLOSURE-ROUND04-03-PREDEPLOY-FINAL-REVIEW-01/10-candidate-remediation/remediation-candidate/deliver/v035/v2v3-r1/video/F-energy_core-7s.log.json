@@ -1,0 +1,138 @@
+{
+ "file": "F-energy_core-7s.mp4",
+ "source_file": "_source/F-energy_core-7s.mp4",
+ "bytes": 6201252,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:18:29.298Z",
+ "record_end_utc": "2026-12-19T09:18:36.409Z",
+ "record_wall_s": 7.142,
+ "mp4_duration_s": 7.099,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+ "delivery_copy_sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+ "source_equals_copy": true,
+ "sha256": "6a6164d90f8d06be8a9eed54782a9e801404e2caba96c28a3e1062cf8712be54",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "energy_core",
+ "state": "LISTENING",
+ "form_key": "energy_core",
+ "requested_duration_s": 7.0,
+ "keyframe_times_s": {
+  "start": 0.0,
+  "steady_1": 0.5,
+  "mid": 3.5,
+  "end": 7.099
+ },
+ "samples": [
+  {
+   "t": 1.1,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 1.7,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 2.3,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 2.9,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 3.51,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 4.11,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 4.71,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 5.31,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 5.91,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 6.51,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  },
+  {
+   "t": 7.11,
+   "state": "LISTENING",
+   "form": "energy_core",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 2
+  }
+ ],
+ "dbg_before": {
+  "state": "LISTENING",
+  "formKey": "energy_core",
+  "morph": 1,
+  "calm": 1,
+  "animMode": 2,
+  "count": 46000,
+  "fps": 60
+ },
+ "mp4_frames": 213,
+ "mp4_timescale": 30000
+}

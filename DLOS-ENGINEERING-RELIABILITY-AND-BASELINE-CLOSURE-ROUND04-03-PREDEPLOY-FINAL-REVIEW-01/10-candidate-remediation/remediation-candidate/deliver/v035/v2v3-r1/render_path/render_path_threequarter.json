@@ -1,0 +1,169 @@
+{
+ "view": "threequarter",
+ "yaw_deg": 40,
+ "entries": [
+  {
+   "seq": 1,
+   "ts": "2026-12-19T09:20:40.814Z",
+   "op": "ECHO.setCamera",
+   "yaw_deg": 40,
+   "pitch_deg": 0,
+   "before": {
+    "pos": [
+     0,
+     0.05,
+     2.75
+    ],
+    "quat": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "yawDeg": 0,
+    "pitchDeg": 0
+   },
+   "after": {
+    "pos": [
+     1.767666,
+     0.05,
+     2.106622
+    ],
+    "matrixWorld": [
+     0.766044,
+     0,
+     -0.642788,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0.642788,
+     0,
+     0.766044,
+     0,
+     1.767666,
+     0.05,
+     2.106622,
+     1
+    ],
+    "matrixWorldInverse": [
+     0.766044,
+     0,
+     0.642788,
+     0,
+     0,
+     1,
+     0,
+     0,
+     -0.642788,
+     0,
+     0.766044,
+     0,
+     0,
+     -0.05,
+     -2.75,
+     1
+    ],
+    "projectionMatrix": [
+     1.508883,
+     0,
+     0,
+     0,
+     0,
+     2.414214,
+     0,
+     0,
+     0,
+     0,
+     -1.002002,
+     -1,
+     0,
+     0,
+     -0.2002,
+     0
+    ]
+   },
+   "call_order": [
+    "camera.position.set",
+    "camera.up.set",
+    "camera.lookAt",
+    "camera.updateMatrixWorld(true)",
+    "camera.updateProjectionMatrix",
+    "mesh.updateMatrixWorld(true)",
+    "lineMesh.updateMatrixWorld(true)",
+    "updateCamUniforms"
+   ],
+   "geometry": {
+    "meshMatrixWorld": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "lineMatrixWorld": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "geoMatrixWorld": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1,
+     0,
+     0,
+     0,
+     0,
+     1
+    ],
+    "geometryRotated": false,
+    "linesRotated": false
+   },
+   "twoD": {
+    "bgShader": "world_direction",
+    "bgYawDeg": 40,
+    "ringsHidden": true
+   }
+  }
+ ],
+ "twoD": {
+  "bgShader": "world_direction",
+  "bgShaderHash": "1f5d8841822fc4f1",
+  "rings": "hidden",
+  "starfield": "not_in_main_stage"
+ },
+ "note": "每步 setCamera 记录 before/after 位置与四元数、matrixWorld/Inverse/Projection、几何根/主粒子/流丝矩阵（恒等未旋转）、2D yaw 更新"
+}

@@ -1,0 +1,31 @@
+{
+ "diagState": {
+  "bg": "checker",
+  "hideTiers": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "hide2d": true,
+  "trailOff": true,
+  "hideBg": false,
+  "camYawDeg": 0
+ },
+ "frozen_time": 12.0,
+ "tier_map": {
+  "1": "contour",
+  "2": "struct",
+  "3": "internal",
+  "4": "node",
+  "5": "flow",
+  "6": "sea"
+ },
+ "C4_C5_hidden_tiers": [
+  1,
+  2,
+  5
+ ]
+}

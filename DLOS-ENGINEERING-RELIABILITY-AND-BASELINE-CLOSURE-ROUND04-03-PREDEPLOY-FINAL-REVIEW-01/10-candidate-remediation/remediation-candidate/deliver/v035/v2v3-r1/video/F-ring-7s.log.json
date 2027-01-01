@@ -1,0 +1,146 @@
+{
+ "file": "F-ring-7s.mp4",
+ "source_file": "_source/F-ring-7s.mp4",
+ "bytes": 6713178,
+ "container": "mp4",
+ "mime": "video/mp4;codecs=avc1.42002a",
+ "record_start_utc": "2026-12-19T09:18:53.748Z",
+ "record_end_utc": "2026-12-19T09:19:01.461Z",
+ "record_wall_s": 7.746,
+ "mp4_duration_s": 7.698,
+ "ftyp": true,
+ "has_video": true,
+ "has_audio": false,
+ "muted": true,
+ "audio_note": "录制 audio:false，无音轨（静音）；不代表语音输出验收",
+ "source_sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+ "delivery_copy_sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+ "source_equals_copy": true,
+ "sha256": "369fd91cf7537a9f3e3118c2b637fdae06c88571e0c06cb93cda64dde878b863",
+ "viewport": [
+  1440,
+  900
+ ],
+ "dpr": 1,
+ "uncut": true,
+ "prerendered": false,
+ "form": "ring",
+ "state": "MORPHING",
+ "form_key": "ring_ribbon:ring",
+ "requested_duration_s": 7.5,
+ "keyframe_times_s": {
+  "start": 0.0,
+  "steady_1": 0.5,
+  "mid": 3.75,
+  "end": 7.698
+ },
+ "samples": [
+  {
+   "t": 1.1,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 1.7,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 4
+  },
+  {
+   "t": 2.3,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 2.9,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 3.5,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 61.3,
+   "animMode": 4
+  },
+  {
+   "t": 4.11,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 4
+  },
+  {
+   "t": 4.71,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60.7,
+   "animMode": 4
+  },
+  {
+   "t": 5.31,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 5.91,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 6.51,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 60,
+   "animMode": 4
+  },
+  {
+   "t": 7.11,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 58.7,
+   "animMode": 4
+  },
+  {
+   "t": 7.71,
+   "state": "MORPHING",
+   "form": "ring_ribbon:ring",
+   "morph": 1,
+   "fps": 61.3,
+   "animMode": 4
+  }
+ ],
+ "dbg_before": {
+  "state": "MORPHING",
+  "formKey": "ring_ribbon:ring",
+  "morph": 1,
+  "calm": 0,
+  "animMode": 4,
+  "count": 46000,
+  "fps": 60
+ },
+ "mp4_frames": 231,
+ "mp4_timescale": 30000
+}

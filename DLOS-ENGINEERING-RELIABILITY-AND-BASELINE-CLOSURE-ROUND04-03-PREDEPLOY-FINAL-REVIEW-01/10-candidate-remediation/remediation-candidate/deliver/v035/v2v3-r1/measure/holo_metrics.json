@@ -1,0 +1,255 @@
+{
+ "metrics": [
+  {
+   "id": "report",
+   "base_font_px": 17.5,
+   "min_font_px": 14.35,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "model",
+   "base_font_px": 17.5,
+   "min_font_px": 14.35,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "security",
+   "base_font_px": 17.5,
+   "min_font_px": 14.35,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "memory",
+   "base_font_px": 16,
+   "min_font_px": 13.12,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "tasks",
+   "base_font_px": 16,
+   "min_font_px": 13.12,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "system",
+   "base_font_px": 16,
+   "min_font_px": 13.12,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  },
+  {
+   "id": "voice",
+   "base_font_px": 16,
+   "min_font_px": 13.12,
+   "min_sel": ".hc-tag",
+   "color": "rgb(230, 242, 255)",
+   "bg": "rgba(0, 0, 0, 0)"
+  }
+ ],
+ "cards": [
+  "report",
+  "model",
+  "security",
+  "memory",
+  "tasks",
+  "system",
+  "voice"
+ ],
+ "visible": true,
+ "layers": {
+  "kind": "hologram_array",
+  "cards": [
+   {
+    "id": "report",
+    "layer": "front",
+    "tone": "warm",
+    "x": -0.7208,
+    "y": 0.2,
+    "z": 1.0328,
+    "w": 0.3,
+    "h": 0.21,
+    "right": [
+     0.9831,
+     0,
+     0.1829
+    ],
+    "anchor": [
+     -0.821,
+     0.095,
+     1.0142
+    ]
+   },
+   {
+    "id": "model",
+    "layer": "front",
+    "tone": "warm",
+    "x": -0.405,
+    "y": -0.18,
+    "z": 1.08,
+    "w": 0.3,
+    "h": 0.21,
+    "right": [
+     1,
+     0,
+     0
+    ],
+    "anchor": [
+     -0.507,
+     -0.285,
+     1.08
+    ]
+   },
+   {
+    "id": "security",
+    "layer": "front",
+    "tone": "cool",
+    "x": -0.0892,
+    "y": 0.16,
+    "z": 1.0328,
+    "w": 0.3,
+    "h": 0.21,
+    "right": [
+     0.9831,
+     0,
+     -0.1829
+    ],
+    "anchor": [
+     -0.1895,
+     0.055,
+     1.0515
+    ]
+   },
+   {
+    "id": "memory",
+    "layer": "back",
+    "tone": "cool",
+    "x": -0.651,
+    "y": 0.26,
+    "z": 0.3648,
+    "w": 0.24,
+    "h": 0.18,
+    "right": [
+     0.9331,
+     0,
+     0.3597
+    ],
+    "anchor": [
+     -0.7272,
+     0.17,
+     0.3354
+    ]
+   },
+   {
+    "id": "tasks",
+    "layer": "back",
+    "tone": "cool",
+    "x": -0.489,
+    "y": 0.02,
+    "z": 0.4319,
+    "w": 0.24,
+    "h": 0.18,
+    "right": [
+     0.9929,
+     0,
+     0.1188
+    ],
+    "anchor": [
+     -0.57,
+     -0.07,
+     0.4222
+    ]
+   },
+   {
+    "id": "system",
+    "layer": "back",
+    "tone": "cool",
+    "x": -0.226,
+    "y": -0.36,
+    "z": 0.402,
+    "w": 0.24,
+    "h": 0.18,
+    "right": [
+     0.9665,
+     0,
+     -0.2568
+    ],
+    "anchor": [
+     -0.3049,
+     -0.45,
+     0.4229
+    ]
+   },
+   {
+    "id": "voice",
+    "layer": "back",
+    "tone": "cool",
+    "x": -0.1654,
+    "y": -0.06,
+    "z": 0.369,
+    "w": 0.24,
+    "h": 0.18,
+    "right": [
+     0.9369,
+     0,
+     -0.3496
+    ],
+    "anchor": [
+     -0.2418,
+     -0.15,
+     0.3975
+    ]
+   }
+  ],
+  "links": 14,
+  "layers": [
+   {
+    "id": "back",
+    "zRange": [
+     0.36477653192421833,
+     0.43191596071697214
+    ],
+    "size": [
+     0.24,
+     0.18
+    ],
+    "count": 4
+   },
+   {
+    "id": "front",
+    "zRange": [
+     1.0328091364400784,
+     1.08
+    ],
+    "size": [
+     0.3,
+     0.21
+    ],
+    "count": 3
+   }
+  ],
+  "minDepthGap": 0.6009,
+  "sizeRatio": 1.25,
+  "heightRatio": 1.1667,
+  "excludeSea": true
+ },
+ "css_vars": {
+  "title": "#eafaff",
+  "big": "#f2fbff",
+  "warm_big": "#ffe1b8",
+  "line": "rgba(224,244,255,.92)",
+  "dim": "rgba(190,232,255,.82)",
+  "card_bg": "linear-gradient(155deg, rgba(12,34,58,.82), rgba(4,11,22,.68))",
+  "card_border": "rgba(111,214,255,.34)"
+ }
+}
