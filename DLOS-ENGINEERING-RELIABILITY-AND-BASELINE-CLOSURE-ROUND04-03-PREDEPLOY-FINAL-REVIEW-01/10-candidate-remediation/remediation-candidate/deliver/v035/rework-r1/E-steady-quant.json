@@ -1,0 +1,225 @@
+{
+  "tag": "final",
+  "seconds": 4.41,
+  "frames": 37,
+  "window_s": 4.31,
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "px_per_world_unit": 395.1,
+  "dbg_first": {
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "variant": "",
+    "formKey": "abstract_humanoid",
+    "theme": "deep_ocean",
+    "autonomy": "DIRECT",
+    "intent": "",
+    "motion": "",
+    "layers": 1,
+    "fps": 60,
+    "count": 46000,
+    "total": 46000,
+    "renderMs": 0.33,
+    "level": 0,
+    "beat": 0,
+    "bloom": 0.92,
+    "morph": 1,
+    "body": 1,
+    "core": 0,
+    "calm": 1,
+    "lines": 135,
+    "lineOp": 1,
+    "calls": 19,
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "w": 1440,
+    "h": 900,
+    "dpr": 1
+  },
+  "dbg_last": {
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "variant": "",
+    "formKey": "abstract_humanoid",
+    "theme": "deep_ocean",
+    "autonomy": "DIRECT",
+    "intent": "",
+    "motion": "",
+    "layers": 1,
+    "fps": 60,
+    "count": 46000,
+    "total": 46000,
+    "renderMs": 0.29,
+    "level": 0,
+    "beat": 0,
+    "bloom": 0.92,
+    "morph": 1,
+    "body": 1,
+    "core": 0,
+    "calm": 1,
+    "lines": 135,
+    "lineOp": 1,
+    "calls": 19,
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "w": 1440,
+    "h": 900,
+    "dpr": 1
+  },
+  "fps_min": 60,
+  "fps_max": 65.8,
+  "limits": {
+    "drift_max_px": 4.0,
+    "drift_max_world": 0.012,
+    "radius_std_pct": 4.0,
+    "area_std_pct": 6.0
+  },
+  "limits_flow_zone": {
+    "drift_max_px": 9.0,
+    "drift_max_world": 0.024,
+    "radius_std_pct": 8.0,
+    "area_std_pct": 8.0
+  },
+  "rois": {
+    "head": {
+      "n": 37,
+      "roi_px": [
+        660,
+        43,
+        779,
+        173
+      ],
+      "centroid_mean_px": [
+        719.09,
+        116.98
+      ],
+      "drift_max_px": 0.93,
+      "drift_max_world": 0.0023,
+      "drift_rms_px": 0.5,
+      "radius_mean_px": 49.41,
+      "radius_std_pct": 0.25,
+      "area_mean_px": 5801,
+      "area_std_pct": 0.6,
+      "lum_std_pct": 1.54,
+      "flow_zone": false,
+      "pass": true
+    },
+    "shoulders": {
+      "n": 37,
+      "roi_px": [
+        554,
+        232,
+        885,
+        319
+      ],
+      "centroid_mean_px": [
+        718.37,
+        281.85
+      ],
+      "drift_max_px": 1.7,
+      "drift_max_world": 0.0043,
+      "drift_rms_px": 0.76,
+      "radius_mean_px": 91.83,
+      "radius_std_pct": 0.57,
+      "area_mean_px": 10376,
+      "area_std_pct": 1.15,
+      "lum_std_pct": 1.16,
+      "flow_zone": false,
+      "pass": true
+    },
+    "waist": {
+      "n": 37,
+      "roi_px": [
+        640,
+        394,
+        799,
+        485
+      ],
+      "centroid_mean_px": [
+        719.83,
+        439.65
+      ],
+      "drift_max_px": 0.97,
+      "drift_max_world": 0.0025,
+      "drift_rms_px": 0.56,
+      "radius_mean_px": 52.75,
+      "radius_std_pct": 0.36,
+      "area_mean_px": 4123,
+      "area_std_pct": 0.74,
+      "lum_std_pct": 1.11,
+      "flow_zone": false,
+      "pass": true
+    },
+    "handL": {
+      "n": 37,
+      "roi_px": [
+        534,
+        497,
+        605,
+        564
+      ],
+      "centroid_mean_px": [
+        566.6,
+        535.56
+      ],
+      "drift_max_px": 3.07,
+      "drift_max_world": 0.0078,
+      "drift_rms_px": 1.59,
+      "radius_mean_px": 22.55,
+      "radius_std_pct": 1.79,
+      "area_mean_px": 2117,
+      "area_std_pct": 3.23,
+      "lum_std_pct": 6.34,
+      "flow_zone": true,
+      "pass": true
+    },
+    "handR": {
+      "n": 37,
+      "roi_px": [
+        834,
+        497,
+        905,
+        564
+      ],
+      "centroid_mean_px": [
+        872.05,
+        533.43
+      ],
+      "drift_max_px": 4.57,
+      "drift_max_world": 0.0116,
+      "drift_rms_px": 1.72,
+      "radius_mean_px": 22.15,
+      "radius_std_pct": 1.0,
+      "area_mean_px": 2095,
+      "area_std_pct": 2.78,
+      "lum_std_pct": 7.19,
+      "flow_zone": true,
+      "pass": true
+    },
+    "waterfall": {
+      "n": 37,
+      "roi_px": [
+        617,
+        552,
+        822,
+        904
+      ],
+      "centroid_mean_px": [
+        710.3,
+        693.67
+      ],
+      "drift_max_px": 7.51,
+      "drift_max_world": 0.019,
+      "drift_rms_px": 4.19,
+      "radius_mean_px": 103.24,
+      "radius_std_pct": 2.41,
+      "area_mean_px": 15723,
+      "area_std_pct": 3.02,
+      "lum_std_pct": 2.6,
+      "flow_zone": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}

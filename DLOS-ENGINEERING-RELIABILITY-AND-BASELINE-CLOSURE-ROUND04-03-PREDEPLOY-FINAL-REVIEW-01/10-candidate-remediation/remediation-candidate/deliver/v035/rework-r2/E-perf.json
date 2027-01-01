@@ -1,0 +1,251 @@
+{
+  "tag": "r2final",
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "count": 46000,
+  "ts": "2026-12-18 15:09:44",
+  "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gpu_process_pid": 14376,
+  "renderer_pids": [
+    2296,
+    22256
+  ],
+  "gpu_mem_mb_start": 495.2,
+  "gpu_proc_ws_mb_start": 650.6,
+  "system_ram": {
+    "used_pct": 77.0,
+    "used_gb": 11.5,
+    "total_gb": 14.9
+  },
+  "humanoid_60s": {
+    "frames": 3583,
+    "duration_s": 59.97,
+    "fps_avg": 59.75,
+    "frame_ms": {
+      "mean": 16.74,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 27.7,
+      "max": 28
+    },
+    "fps_1pct_low": 36.0,
+    "fps_1pct_low_p99": 36.1,
+    "fps_min_1s_window": 58.67,
+    "jank_gt20ms": 47,
+    "jank_gt33ms": 0,
+    "renderMs_avg": 0.154,
+    "renderMs_max": 0.32,
+    "calls": [
+      19
+    ],
+    "js_heap_mb_start": 37.9,
+    "js_heap_mb_end": 32.3,
+    "engine_fps_samples_min": 57.4,
+    "dbg_end": {
+      "state": "SPEAKING",
+      "form": "abstract_humanoid",
+      "variant": "",
+      "formKey": "abstract_humanoid",
+      "theme": "deep_ocean",
+      "autonomy": "DIRECT",
+      "intent": "",
+      "motion": "",
+      "layers": 1,
+      "fps": 59.3,
+      "count": 46000,
+      "total": 46000,
+      "renderMs": 0.2,
+      "level": 0,
+      "beat": 0,
+      "bloom": 0.92,
+      "morph": 1,
+      "body": 1,
+      "core": 0,
+      "calm": 1,
+      "lines": 135,
+      "lineOp": 1,
+      "calls": 19,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "w": 1440,
+      "h": 900,
+      "dpr": 1,
+      "mem": {
+        "geo": 4,
+        "tex": 15,
+        "prog": 14,
+        "passes": 3
+      },
+      "frameMaxMs": 16.8,
+      "frameN": 3943,
+      "hitch": [
+        49,
+        2,
+        0
+      ]
+    }
+  },
+  "gpu_mem_mb_end": 381.4,
+  "gpu_proc_ws_mb_end": 643.2,
+  "system_ram_end": {
+    "used_pct": 78.0,
+    "used_gb": 11.8,
+    "total_gb": 14.9
+  },
+  "forms": {
+    "stardust": {
+      "frames": 471,
+      "duration_s": 7.98,
+      "fps_avg": 59.05,
+      "fps_1pct_low": 29.98,
+      "fps_min_1s_window": 57.37,
+      "jank_gt20ms": 12,
+      "jank_gt33ms": 3,
+      "renderMs_avg": 0.189,
+      "renderMs_max": 0.25,
+      "calls": [
+        19
+      ]
+    },
+    "energy_core": {
+      "frames": 476,
+      "duration_s": 7.97,
+      "fps_avg": 59.72,
+      "fps_1pct_low": 36.0,
+      "fps_min_1s_window": 59.35,
+      "jank_gt20ms": 5,
+      "jank_gt33ms": 0,
+      "renderMs_avg": 0.193,
+      "renderMs_max": 0.3,
+      "calls": [
+        19
+      ]
+    },
+    "nebula": {
+      "frames": 475,
+      "duration_s": 7.98,
+      "fps_avg": 59.51,
+      "fps_1pct_low": 35.92,
+      "fps_min_1s_window": 59.03,
+      "jank_gt20ms": 9,
+      "jank_gt33ms": 0,
+      "renderMs_avg": 0.177,
+      "renderMs_max": 0.23,
+      "calls": [
+        19
+      ]
+    },
+    "ring_ribbon:ring": {
+      "frames": 474,
+      "duration_s": 7.97,
+      "fps_avg": 59.47,
+      "fps_1pct_low": 33.27,
+      "fps_min_1s_window": 58.69,
+      "jank_gt20ms": 8,
+      "jank_gt33ms": 1,
+      "renderMs_avg": 0.189,
+      "renderMs_max": 0.22,
+      "calls": [
+        19
+      ]
+    },
+    "ring_ribbon:ribbon": {
+      "frames": 474,
+      "duration_s": 7.97,
+      "fps_avg": 59.47,
+      "fps_1pct_low": 33.31,
+      "fps_min_1s_window": 58.69,
+      "jank_gt20ms": 11,
+      "jank_gt33ms": 1,
+      "renderMs_avg": 0.211,
+      "renderMs_max": 0.29,
+      "calls": [
+        19
+      ]
+    },
+    "hologram_array": {
+      "frames": 471,
+      "duration_s": 7.97,
+      "fps_avg": 59.09,
+      "fps_1pct_low": 33.27,
+      "fps_min_1s_window": 57.37,
+      "jank_gt20ms": 15,
+      "jank_gt33ms": 1,
+      "renderMs_avg": 0.187,
+      "renderMs_max": 0.23,
+      "calls": [
+        19
+      ]
+    }
+  },
+  "reduced_motion": {
+    "frames": 594,
+    "duration_s": 9.97,
+    "fps_avg": 59.58,
+    "frame_ms": {
+      "mean": 16.78,
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 27.8,
+      "max": 38.9
+    },
+    "fps_1pct_low": 33.69,
+    "fps_1pct_low_p99": 35.97,
+    "fps_min_1s_window": 58.68,
+    "jank_gt20ms": 14,
+    "jank_gt33ms": 1,
+    "renderMs_avg": 0.195,
+    "renderMs_max": 0.23,
+    "calls": [
+      17
+    ],
+    "js_heap_mb_start": 26.4,
+    "js_heap_mb_end": 19.3,
+    "engine_fps_samples_min": 57.4,
+    "dbg": {
+      "state": "SPEAKING",
+      "form": "abstract_humanoid",
+      "variant": "",
+      "formKey": "abstract_humanoid",
+      "theme": "deep_ocean",
+      "autonomy": "DIRECT",
+      "intent": "",
+      "motion": "",
+      "layers": 1,
+      "fps": 58.7,
+      "count": 12000,
+      "total": 12000,
+      "renderMs": 0.18,
+      "level": 0,
+      "beat": 0,
+      "bloom": 0.92,
+      "morph": 1,
+      "body": 1,
+      "core": 0,
+      "calm": 1,
+      "lines": 135,
+      "lineOp": 1,
+      "calls": 17,
+      "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "w": 1440,
+      "h": 900,
+      "dpr": 1,
+      "mem": {
+        "geo": 4,
+        "tex": 12,
+        "prog": 12,
+        "passes": 3
+      },
+      "frameMaxMs": 17.2,
+      "frameN": 757,
+      "hitch": [
+        19,
+        2,
+        0
+      ]
+    },
+    "count_instances": 12000
+  }
+}

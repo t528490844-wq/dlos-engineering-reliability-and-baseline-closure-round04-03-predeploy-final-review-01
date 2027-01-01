@@ -1,0 +1,251 @@
+{
+  "tag": "r2final",
+  "seconds": 4.47,
+  "frames": 37,
+  "window_s": 4.35,
+  "viewport": [
+    1440,
+    900
+  ],
+  "dpr": 1,
+  "px_per_world_unit": 395.1,
+  "dbg_first": {
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "variant": "",
+    "formKey": "abstract_humanoid",
+    "theme": "deep_ocean",
+    "autonomy": "DIRECT",
+    "intent": "",
+    "motion": "",
+    "layers": 1,
+    "fps": 58.8,
+    "count": 46000,
+    "total": 46000,
+    "renderMs": 0.24,
+    "level": 0,
+    "beat": 0,
+    "bloom": 0.92,
+    "morph": 1,
+    "body": 1,
+    "core": 0,
+    "calm": 1,
+    "lines": 135,
+    "lineOp": 1,
+    "calls": 19,
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "w": 1440,
+    "h": 900,
+    "dpr": 1,
+    "mem": {
+      "geo": 4,
+      "tex": 15,
+      "prog": 14,
+      "passes": 3
+    },
+    "frameMaxMs": 16.8,
+    "frameN": 316,
+    "hitch": [
+      8,
+      3,
+      0
+    ]
+  },
+  "dbg_last": {
+    "state": "SPEAKING",
+    "form": "abstract_humanoid",
+    "variant": "",
+    "formKey": "abstract_humanoid",
+    "theme": "deep_ocean",
+    "autonomy": "DIRECT",
+    "intent": "",
+    "motion": "",
+    "layers": 1,
+    "fps": 60,
+    "count": 46000,
+    "total": 46000,
+    "renderMs": 0.24,
+    "level": 0,
+    "beat": 0,
+    "bloom": 0.92,
+    "morph": 1,
+    "body": 1,
+    "core": 0,
+    "calm": 1,
+    "lines": 135,
+    "lineOp": 1,
+    "calls": 19,
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "w": 1440,
+    "h": 900,
+    "dpr": 1,
+    "mem": {
+      "geo": 4,
+      "tex": 15,
+      "prog": 14,
+      "passes": 3
+    },
+    "frameMaxMs": 16.7,
+    "frameN": 575,
+    "hitch": [
+      12,
+      3,
+      0
+    ]
+  },
+  "fps_min": 58.7,
+  "fps_max": 60,
+  "limits": {
+    "drift_max_px": 4.0,
+    "drift_max_world": 0.012,
+    "radius_std_pct": 4.0,
+    "area_std_pct": 6.0
+  },
+  "limits_flow_zone": {
+    "drift_max_px": 9.0,
+    "drift_max_world": 0.024,
+    "radius_std_pct": 8.0,
+    "area_std_pct": 8.0
+  },
+  "rois": {
+    "head": {
+      "n": 37,
+      "roi_px": [
+        660,
+        43,
+        779,
+        173
+      ],
+      "centroid_mean_px": [
+        719.16,
+        115.31
+      ],
+      "drift_max_px": 1.17,
+      "drift_max_world": 0.003,
+      "drift_rms_px": 0.68,
+      "radius_mean_px": 48.09,
+      "radius_std_pct": 0.34,
+      "area_mean_px": 5537,
+      "area_std_pct": 1.44,
+      "lum_std_pct": 1.05,
+      "flow_zone": false,
+      "pass": true
+    },
+    "shoulders": {
+      "n": 37,
+      "roi_px": [
+        554,
+        232,
+        885,
+        319
+      ],
+      "centroid_mean_px": [
+        719.05,
+        280.91
+      ],
+      "drift_max_px": 1.09,
+      "drift_max_world": 0.0028,
+      "drift_rms_px": 0.51,
+      "radius_mean_px": 97.62,
+      "radius_std_pct": 0.26,
+      "area_mean_px": 10513,
+      "area_std_pct": 0.6,
+      "lum_std_pct": 0.72,
+      "flow_zone": false,
+      "pass": true
+    },
+    "waist": {
+      "n": 37,
+      "roi_px": [
+        640,
+        394,
+        799,
+        485
+      ],
+      "centroid_mean_px": [
+        719.91,
+        439.09
+      ],
+      "drift_max_px": 0.91,
+      "drift_max_world": 0.0023,
+      "drift_rms_px": 0.54,
+      "radius_mean_px": 53.99,
+      "radius_std_pct": 0.43,
+      "area_mean_px": 3865,
+      "area_std_pct": 0.75,
+      "lum_std_pct": 1.25,
+      "flow_zone": false,
+      "pass": true
+    },
+    "handL": {
+      "n": 37,
+      "roi_px": [
+        534,
+        497,
+        605,
+        564
+      ],
+      "centroid_mean_px": [
+        567.92,
+        534.1
+      ],
+      "drift_max_px": 2.41,
+      "drift_max_world": 0.0061,
+      "drift_rms_px": 0.96,
+      "radius_mean_px": 23.15,
+      "radius_std_pct": 1.07,
+      "area_mean_px": 2187,
+      "area_std_pct": 2.98,
+      "lum_std_pct": 3.56,
+      "flow_zone": true,
+      "pass": true
+    },
+    "handR": {
+      "n": 37,
+      "roi_px": [
+        834,
+        497,
+        905,
+        564
+      ],
+      "centroid_mean_px": [
+        870.52,
+        533.5
+      ],
+      "drift_max_px": 3.05,
+      "drift_max_world": 0.0077,
+      "drift_rms_px": 1.12,
+      "radius_mean_px": 22.88,
+      "radius_std_pct": 0.97,
+      "area_mean_px": 2153,
+      "area_std_pct": 3.56,
+      "lum_std_pct": 4.24,
+      "flow_zone": true,
+      "pass": true
+    },
+    "waterfall": {
+      "n": 37,
+      "roi_px": [
+        617,
+        552,
+        822,
+        904
+      ],
+      "centroid_mean_px": [
+        710.16,
+        694.05
+      ],
+      "drift_max_px": 7.88,
+      "drift_max_world": 0.0199,
+      "drift_rms_px": 4.09,
+      "radius_mean_px": 102.91,
+      "radius_std_pct": 2.31,
+      "area_mean_px": 15903,
+      "area_std_pct": 3.03,
+      "lum_std_pct": 2.71,
+      "flow_zone": true,
+      "pass": true
+    }
+  },
+  "pass": true
+}

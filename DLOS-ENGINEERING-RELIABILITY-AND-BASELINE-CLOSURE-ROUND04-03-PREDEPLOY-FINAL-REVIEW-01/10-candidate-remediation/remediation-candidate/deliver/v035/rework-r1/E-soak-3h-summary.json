@@ -1,0 +1,94 @@
+{
+  "file": ".uishot/rw8h-r1-soak.jsonl",
+  "boot": {
+    "ts": "2026-12-18 11:39:14",
+    "gpu": "ANGLE (AMD, AMD Radeon RX 9070 XT (0x00007550) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "viewport": [
+      1440,
+      900
+    ],
+    "planned_hours": 8.0
+  },
+  "finished": false,
+  "end": null,
+  "duration_h": 3.004,
+  "duration_s": 10815.2,
+  "samples": 5359,
+  "form_switches": 360,
+  "fps": {
+    "n": 5359,
+    "min": 55.4,
+    "p50": 60,
+    "p95": 60,
+    "max": 62.6,
+    "mean": 59.966
+  },
+  "fps_below_59": 149,
+  "renderMs": {
+    "n": 5359,
+    "min": 0.06,
+    "p50": 0.12,
+    "p95": 0.17,
+    "max": 0.3,
+    "mean": 0.126
+  },
+  "calls": [
+    "19"
+  ],
+  "js_heap_mb": {
+    "n": 5359,
+    "min": 19.14,
+    "p50": 23.38,
+    "p95": 28.97,
+    "max": 31.33,
+    "mean": 23.877
+  },
+  "js_heap_trend": {
+    "start": 23.2,
+    "end": 28.3,
+    "min": 19.1,
+    "max": 31.3,
+    "slope_per_hour": 0.99,
+    "delta": 5.1
+  },
+  "gpu_mem_mb": {
+    "n": 36,
+    "min": 403.7,
+    "p50": 412.0,
+    "p95": 432.0,
+    "max": 433.0,
+    "mean": 416.647
+  },
+  "gpu_mem_trend": {
+    "start": 403.7,
+    "end": 427.3,
+    "min": 403.7,
+    "max": 433.0,
+    "slope_per_hour": 1.58,
+    "delta": 23.6
+  },
+  "ws_mb": {
+    "n": 36,
+    "min": 947.7,
+    "p50": 1087.8,
+    "p95": 1267.0,
+    "max": 1276.4,
+    "mean": 1093.375
+  },
+  "ws_trend": {
+    "start": 947.7,
+    "end": 1276.4,
+    "min": 947.7,
+    "max": 1276.4,
+    "slope_per_hour": 114.33,
+    "delta": 328.7
+  },
+  "ram_used_pct": {
+    "n": 36,
+    "min": 55.0,
+    "p50": 58.0,
+    "p95": 61.0,
+    "max": 62.0,
+    "mean": 57.861
+  }
+}
