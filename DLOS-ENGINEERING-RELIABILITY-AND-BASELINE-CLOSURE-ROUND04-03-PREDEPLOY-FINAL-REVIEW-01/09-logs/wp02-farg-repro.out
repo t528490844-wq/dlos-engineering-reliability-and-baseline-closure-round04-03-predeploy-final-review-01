@@ -1,0 +1,62 @@
+{
+ "label": "before-remediation",
+ "total": 35,
+ "passed": 24,
+ "failed": [
+  {
+   "id": "P05_differ",
+   "expect": "REJECT",
+   "actual": "PASS_TEST_A"
+  },
+  {
+   "id": "P06_arg_empty_env_set",
+   "expect": "REJECT",
+   "actual": "PASS_TEST_A"
+  },
+  {
+   "id": "P07_arg_empty_no_env",
+   "expect": "REJECT",
+   "actual": "PRODUCTION"
+  },
+  {
+   "id": "P12_env_illegal_arg_ok",
+   "expect": "REJECT",
+   "actual": "PASS_TEST_A"
+  },
+  {
+   "id": "E01_app_differ",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E02_core_differ",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E03_inference_differ",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E04_supervisor_differ",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E08_app_arg_empty_env_set",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E09_inference_arg_empty_env_set",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  },
+  {
+   "id": "E10_supervisor_arg_empty_env_set",
+   "expect": "REJECT",
+   "actual": "SILENT_START"
+  }
+ ]
+}

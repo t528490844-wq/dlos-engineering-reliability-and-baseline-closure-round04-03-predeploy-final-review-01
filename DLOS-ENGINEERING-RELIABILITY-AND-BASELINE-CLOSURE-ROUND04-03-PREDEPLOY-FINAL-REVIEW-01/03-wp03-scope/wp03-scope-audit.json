@@ -1,0 +1,557 @@
+{
+  "schema": "dlos.prefinalreview.wp03.scope-audit.v1",
+  "generated_utc": "2027-01-01T11:09:04Z",
+  "roots": {
+    "site": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis",
+    "frozen": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-POST-CORRECTION-01-CLOSURE\\03-remediation-validation\\candidate-code",
+    "remediated": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\10-candidate-remediation\\remediation-candidate"
+  },
+  "checks": {
+    "registry": {
+      "count": 10,
+      "all_in_scope": true,
+      "all_present_in_candidate": true,
+      "config_toml_site_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f",
+      "config_toml_candidate_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f",
+      "config_toml_unchanged": true,
+      "files": [
+        {
+          "path": ".uishot/gate_on_verify.py",
+          "site_exists": true,
+          "site_sha256": "6330fcec66ab02c7c0b598de1d6fbfd017d5a5e1e08e8c592d5df5f08434f56a",
+          "frozen_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+          "remediated_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+          "remediated_bytes": 23736,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": false,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "app.py",
+          "site_exists": true,
+          "site_sha256": "a3f40a2bce6a1b9c37939e5ccbdec7f2bc604ecd475a59924d34d8393afc3b26",
+          "frozen_sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5",
+          "remediated_sha256": "1a70e919e905f901043664c0385106702150e0d04f24450721206e1c90fa6659",
+          "remediated_bytes": 2303,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "core_main.py",
+          "site_exists": true,
+          "site_sha256": "4645a7d4205614f14d66433cbde1a77096d72a0d48834a9c7961b7af1c385d96",
+          "frozen_sha256": "54da9661268c5fb04eff1d762cebae12151835d1685f58108b71bee5abb33868",
+          "remediated_sha256": "c760ff4d023fe6ad46f54027101bdea1d868d90ac524d0afb92bd85f73c9a60b",
+          "remediated_bytes": 2292,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "inference_main.py",
+          "site_exists": true,
+          "site_sha256": "2b34334550429811a97492ac98c810753fbd805ccaf22dfdbd9ceb8e322137a3",
+          "frozen_sha256": "f3e9d7ee07c442d87626cadf741209a3f00d358be278b8cb6520521f0279b477",
+          "remediated_sha256": "7b8fa616024110bb95f664c97a0fc429efd6deba804266c32f2effdd212191b7",
+          "remediated_bytes": 5326,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "jarvis/cli.py",
+          "site_exists": true,
+          "site_sha256": "dd6113e4af2e6375beb70847073e69dd97ac1f2eba50b758e65ed89741e4a08b",
+          "frozen_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+          "remediated_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+          "remediated_bytes": 12544,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": false,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "jarvis/config.py",
+          "site_exists": true,
+          "site_sha256": "6da0e27d65b7abe2c991ce4a9954ad8cb311051b6039fb804e612f4d1e5404f9",
+          "frozen_sha256": "0769bb3f7310a7300dc6993d27f2446b60c5a49860c71c244892c548a27b5eb4",
+          "remediated_sha256": "93980592c0f7b41756b843d86e808e4681a24e78f0a1fe9e6c5bb31bd6e4353d",
+          "remediated_bytes": 12562,
+          "in_approved_scope": true,
+          "is_entry": false,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "jarvis/entry.py",
+          "site_exists": true,
+          "site_sha256": "4d237e5256312b6337f94557128a838cbb845fa052807f8ce89e014d67d64bfb",
+          "frozen_sha256": "66f0a1f6c65dcf24463fafc1b72204fc490cd210cd7f0487fda4b1c7e222cbc1",
+          "remediated_sha256": "26c569c4e1434495a7446ed7a0de841783316fffd00f3626fd0f3a823c232d4a",
+          "remediated_bytes": 12094,
+          "in_approved_scope": true,
+          "is_entry": false,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "jarvis/isolation.py",
+          "site_exists": false,
+          "site_sha256": null,
+          "frozen_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+          "remediated_sha256": "5f33ef4bfb85586b26901e7c2ce46f6b46e6b88251c4bfb126f51ba398f31958",
+          "remediated_bytes": 27808,
+          "in_approved_scope": true,
+          "is_entry": false,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "jarvis/supervisor.py",
+          "site_exists": true,
+          "site_sha256": "4c1fcdc8cba93bd550931074b75e2ebec408508405b00533dca55eb6c6fdf07f",
+          "frozen_sha256": "c216d04dad6e0fd9ff85d26a79075241edf6c55b124c2356c96e256b04844d3b",
+          "remediated_sha256": "eeb9c4a36196c4e9c673bae7cf792e46a9cc1db393cc32f7f7736f415be872fc",
+          "remediated_bytes": 17638,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": true,
+          "candidate_equals_site": false
+        },
+        {
+          "path": "launch.pyw",
+          "site_exists": true,
+          "site_sha256": "13802eba9f6fd3e47b212af3e12c9e2ffa01218146c83dc9f23ded524f693307",
+          "frozen_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+          "remediated_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+          "remediated_bytes": 8419,
+          "in_approved_scope": true,
+          "is_entry": true,
+          "remediation_changed": false,
+          "candidate_equals_site": false
+        }
+      ]
+    },
+    "changed_sets": {
+      "candidate_vs_site_changed": [
+        ".uishot/gate_on_verify.py",
+        "app.py",
+        "core_main.py",
+        "inference_main.py",
+        "jarvis/cli.py",
+        "jarvis/config.py",
+        "jarvis/entry.py",
+        "jarvis/isolation.py",
+        "jarvis/supervisor.py",
+        "launch.pyw"
+      ],
+      "candidate_vs_site_changed_count": 10,
+      "equals_deploy_registry": true,
+      "comparison": "LF-normalised semantic comparison (candidate CRLF vs site LF is not a change)",
+      "candidate_vs_frozen_changed": [
+        "app.py",
+        "core_main.py",
+        "inference_main.py",
+        "jarvis/config.py",
+        "jarvis/entry.py",
+        "jarvis/isolation.py",
+        "jarvis/supervisor.py"
+      ],
+      "candidate_vs_frozen_changed_count": 7,
+      "only_remediation_files": true
+    },
+    "dependencies": {
+      "local_module_count": 109,
+      "graph": {
+        ".uishot/gate_on_verify.py": {
+          "imports": [
+            "__future__",
+            "atexit",
+            "datetime",
+            "hashlib",
+            "jarvis",
+            "jarvis.config",
+            "jarvis.isolation",
+            "jarvis.server.app",
+            "json",
+            "os",
+            "pathlib",
+            "re",
+            "secrets",
+            "shutil",
+            "socket",
+            "subprocess",
+            "sys",
+            "threading",
+            "time",
+            "urllib.error",
+            "urllib.request"
+          ],
+          "jarvis_refs": [
+            "jarvis",
+            "jarvis.config",
+            "jarvis.isolation",
+            "jarvis.server.app"
+          ],
+          "unresolved_local": []
+        },
+        "app.py": {
+          "imports": [
+            "__future__",
+            "argparse",
+            "jarvis.entry",
+            "pathlib",
+            "sys"
+          ],
+          "jarvis_refs": [
+            "jarvis.entry"
+          ],
+          "unresolved_local": []
+        },
+        "core_main.py": {
+          "imports": [
+            "__future__",
+            "argparse",
+            "jarvis.entry",
+            "os",
+            "pathlib",
+            "sys"
+          ],
+          "jarvis_refs": [
+            "jarvis.entry"
+          ],
+          "unresolved_local": []
+        },
+        "inference_main.py": {
+          "imports": [
+            "__future__",
+            "argparse",
+            "jarvis",
+            "jarvis.config",
+            "jarvis.inference.backends",
+            "jarvis.inference.service",
+            "jarvis.isolation",
+            "json",
+            "os",
+            "pathlib",
+            "secrets",
+            "sys",
+            "time"
+          ],
+          "jarvis_refs": [
+            "jarvis",
+            "jarvis.config",
+            "jarvis.inference.backends",
+            "jarvis.inference.service",
+            "jarvis.isolation"
+          ],
+          "unresolved_local": []
+        },
+        "jarvis/cli.py": {
+          "imports": [
+            "__future__",
+            "jarvis.actions",
+            "jarvis.config",
+            "jarvis.core",
+            "jarvis.core.checkpoint",
+            "jarvis.core.flags",
+            "jarvis.core.idempotency",
+            "jarvis.core.policy",
+            "jarvis.isolation",
+            "jarvis.llm.client",
+            "jarvis.llm.router",
+            "jarvis.memory",
+            "os",
+            "pathlib",
+            "sys",
+            "tomllib",
+            "uuid"
+          ],
+          "jarvis_refs": [
+            "jarvis.actions",
+            "jarvis.config",
+            "jarvis.core",
+            "jarvis.core.checkpoint",
+            "jarvis.core.flags",
+            "jarvis.core.idempotency",
+            "jarvis.core.policy",
+            "jarvis.isolation",
+            "jarvis.llm.client",
+            "jarvis.llm.router",
+            "jarvis.memory"
+          ],
+          "unresolved_local": []
+        },
+        "jarvis/config.py": {
+          "imports": [
+            "__future__",
+            "dataclasses",
+            "jarvis.isolation",
+            "json",
+            "os",
+            "pathlib",
+            "tomllib"
+          ],
+          "jarvis_refs": [
+            "jarvis.isolation"
+          ],
+          "unresolved_local": []
+        },
+        "jarvis/entry.py": {
+          "imports": [
+            "__future__",
+            "ctypes",
+            "jarvis.",
+            "jarvis.config",
+            "jarvis.desktop",
+            "jarvis.inference.backends",
+            "jarvis.inference.gateway",
+            "jarvis.isolation",
+            "jarvis.server.app",
+            "os",
+            "pathlib",
+            "subprocess",
+            "sys",
+            "threading",
+            "webbrowser"
+          ],
+          "jarvis_refs": [
+            "jarvis.",
+            "jarvis.config",
+            "jarvis.desktop",
+            "jarvis.inference.backends",
+            "jarvis.inference.gateway",
+            "jarvis.isolation",
+            "jarvis.server.app"
+          ],
+          "unresolved_local": []
+        },
+        "jarvis/isolation.py": {
+          "imports": [
+            "__future__",
+            "ctypes",
+            "os",
+            "pathlib",
+            "re",
+            "stat"
+          ],
+          "jarvis_refs": [],
+          "unresolved_local": []
+        },
+        "jarvis/supervisor.py": {
+          "imports": [
+            "__future__",
+            "argparse",
+            "jarvis.config",
+            "json",
+            "os",
+            "pathlib",
+            "secrets",
+            "socket",
+            "subprocess",
+            "sys",
+            "threading",
+            "time"
+          ],
+          "jarvis_refs": [
+            "jarvis.config"
+          ],
+          "unresolved_local": []
+        },
+        "launch.pyw": {
+          "imports": [
+            "__future__",
+            "app",
+            "ctypes",
+            "jarvis.config",
+            "jarvis.isolation",
+            "json",
+            "os",
+            "pathlib",
+            "runpy",
+            "socket",
+            "sys",
+            "traceback",
+            "urllib.error",
+            "urllib.request"
+          ],
+          "jarvis_refs": [
+            "jarvis.config",
+            "jarvis.isolation"
+          ],
+          "unresolved_local": []
+        }
+      },
+      "third_party_imports": [],
+      "unresolved_local": [],
+      "new_module_jarvis_isolation_present": true,
+      "site_lacks_jarvis_isolation": true
+    },
+    "behaviour_scan_added_lines": {
+      ".uishot/gate_on_verify.py": {
+        "network": 0,
+        "win32_ctypes": 1,
+        "subprocess": 1,
+        "env_read": 2,
+        "write_api": 3,
+        "acl_priv": 0,
+        "added_lines": 235
+      },
+      "app.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 0,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 3
+      },
+      "core_main.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 0,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 3
+      },
+      "inference_main.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 1,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 12
+      },
+      "jarvis/cli.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 1,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 20
+      },
+      "jarvis/config.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 5,
+        "write_api": 3,
+        "acl_priv": 0,
+        "added_lines": 126
+      },
+      "jarvis/entry.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 2,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 19
+      },
+      "jarvis/isolation.py": {
+        "network": 0,
+        "win32_ctypes": 47,
+        "subprocess": 0,
+        "env_read": 2,
+        "write_api": 1,
+        "acl_priv": 5,
+        "added_lines": 654
+      },
+      "jarvis/supervisor.py": {
+        "network": 0,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 0,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 36
+      },
+      "launch.pyw": {
+        "network": 5,
+        "win32_ctypes": 0,
+        "subprocess": 0,
+        "env_read": 1,
+        "write_api": 0,
+        "acl_priv": 0,
+        "added_lines": 128
+      }
+    },
+    "write_anchors": [
+      {
+        "file": "jarvis/isolation.py",
+        "line": 562,
+        "code": "p.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/isolation.py",
+        "line": 626,
+        "code": "ok = _k32.RemoveDirectoryW(str(q))"
+      },
+      {
+        "file": "jarvis/isolation.py",
+        "line": 632,
+        "code": "ok = _k32.DeleteFileW(str(q))"
+      },
+      {
+        "file": "jarvis/config.py",
+        "line": 81,
+        "code": "d.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/config.py",
+        "line": 87,
+        "code": "d.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/config.py",
+        "line": 89,
+        "code": "d.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "launch.pyw",
+        "line": 50,
+        "code": "d.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "launch.pyw",
+        "line": 57,
+        "code": "return open(p, \"a\", encoding=\"utf-8\", buffering=1)"
+      },
+      {
+        "file": "jarvis/supervisor.py",
+        "line": 103,
+        "code": "p.parent.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/supervisor.py",
+        "line": 104,
+        "code": "return open(p, \"a\", encoding=\"utf-8\", buffering=1)"
+      },
+      {
+        "file": "jarvis/entry.py",
+        "line": 74,
+        "code": "profile_dir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/entry.py",
+        "line": 143,
+        "code": "logdir.mkdir(parents=True, exist_ok=True)"
+      },
+      {
+        "file": "jarvis/entry.py",
+        "line": 144,
+        "code": "log = open(logdir / \"ball.log\", \"a\", encoding=\"utf-8\", buffering=1)"
+      }
+    ]
+  },
+  "failures": [],
+  "status": "PASS"
+}

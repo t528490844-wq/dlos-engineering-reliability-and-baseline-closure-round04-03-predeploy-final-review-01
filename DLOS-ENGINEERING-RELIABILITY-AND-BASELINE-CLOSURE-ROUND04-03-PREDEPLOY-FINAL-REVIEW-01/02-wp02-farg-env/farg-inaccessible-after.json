@@ -1,0 +1,50 @@
+{
+  "schema": "dlos.prefinalreview.farg-inaccessible.v1",
+  "generated_utc": "2027-01-01T11:08:02Z",
+  "code_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\10-candidate-remediation\\remediation-candidate",
+  "acl_applied": true,
+  "user": "SHAONVDEMENG",
+  "total": 4,
+  "passed": 4,
+  "failed_ids": [],
+  "results": [
+    {
+      "id": "N01_plan_inaccessible",
+      "actual": "REJECTED",
+      "pass": true,
+      "writes": [],
+      "detail": {
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)"
+        ]
+      }
+    },
+    {
+      "id": "N02_app_inaccessible_arg",
+      "exit_code": 4,
+      "timed_out": false,
+      "writes": [],
+      "pass": true,
+      "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)"
+    },
+    {
+      "id": "N03_app_inaccessible_env",
+      "exit_code": 4,
+      "timed_out": false,
+      "writes": [],
+      "pass": true,
+      "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)"
+    },
+    {
+      "id": "N04_app_inaccessible_conflict",
+      "exit_code": 4,
+      "timed_out": false,
+      "writes": [],
+      "other_writes": [],
+      "pass": true,
+      "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root_conflict: multiple sources disagree (--test-root='E:\\\\DLOS-PREDEPLOY-FARG-NOPERM\\\\locked' -> E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked; JARVIS_TEST_ROOT='E:\\\\DLOS-PREDEPLOY-FARG-NOPERM\\\\other' -> E:\\DLOS-PREDEPLOY-FARG-NOPERM\\other)\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)"
+    }
+  ]
+}

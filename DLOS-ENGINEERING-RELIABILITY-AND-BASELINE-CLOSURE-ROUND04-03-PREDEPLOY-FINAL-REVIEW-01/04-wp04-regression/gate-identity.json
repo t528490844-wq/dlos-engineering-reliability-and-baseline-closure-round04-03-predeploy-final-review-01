@@ -1,0 +1,47 @@
+{
+  "schema": "dlos.gate.engineering-identity.v1",
+  "start_time_local": "2027-01-01 19:13:20 +0800",
+  "start_time_utc": "2027-01-01T11:13:20Z",
+  "end_time_local": "2027-01-01 19:14:05 +0800",
+  "end_time_utc": "2027-01-01T11:14:05Z",
+  "git_head": "UNAVAILABLE(head: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+  "branch": "UNAVAILABLE(branch: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+  "workspace_clean": "UNAVAILABLE(git status)",
+  "tracked_diff_status": "UNAVAILABLE",
+  "tracked_diff_sha256": null,
+  "staged_diff_status": "UNAVAILABLE",
+  "untracked_file_count": "UNAVAILABLE",
+  "untracked_list_sha256": null,
+  "untracked_sample": [],
+  "untracked_ignored_count": "UNAVAILABLE",
+  "untracked_ignored_sample": [],
+  "version_string": "0.35.8",
+  "version_source_sha256": "e015cdf78acbf6e3090258f48be2efe17b9790b549c7072c005fe3510df39333",
+  "nearest_tag": "v0.35.8",
+  "nearest_tag_commit": "UNAVAILABLE(tag_commit: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+  "tag_equals_head": false,
+  "head_commits_ahead_of_tag": "UNAVAILABLE(head_ahead_of_tag: git rev-list rc=128: fatal: not a git repository (or any of the parent directories): .git)",
+  "test_code_snapshot": {
+    "file_count": 145,
+    "digest_sha256": "05528ff1eaeda653edb50131dec40ac3c874b5e1ed0aba947c448271482c2990"
+  },
+  "test_config_identity": {
+    "isolated_config_path": "E:\\DLOS-PREDEPLOY-REVIEW-TEST\\tmp\\jarvis-gateon-45460-43b54e3d\\config.toml",
+    "isolated_config_sha256": "b11067acc6456f2f95620e3d765529e5588847150a30ff85fd3608b9bcc4c8c4",
+    "template_config_path": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\10-candidate-remediation\\remediation-candidate\\config.toml",
+    "template_config_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f",
+    "require_auth": true
+  },
+  "end_snapshot_match": true,
+  "unavailable_fields": [
+    "head: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "branch: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "tracked_diff: git diff rc=129: warning: Not a git repository. Use --no-index to compare two paths outside a working tree\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\n",
+    "staged_diff: git diff rc=129: error: unknown option `cached'\nusage: git diff --no-index [<options>] <path> <path> [<pathspec>...]\n\nDiff output format options\n    -p, --patch           genera",
+    "untracked: git ls-files rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "ignored_untracked: git ls-files rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "tag_commit: git rev-parse rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "head_ahead_of_tag: git rev-list rc=128: fatal: not a git repository (or any of the parent directories): .git",
+    "describe: git describe rc=128: fatal: not a git repository (or any of the parent directories): .git"
+  ]
+}

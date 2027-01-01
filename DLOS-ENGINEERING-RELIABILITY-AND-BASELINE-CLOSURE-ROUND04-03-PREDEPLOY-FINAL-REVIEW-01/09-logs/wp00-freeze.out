@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "manifest": {
+    "declared_files": 869,
+    "ok": 869,
+    "bad": 0,
+    "status": "PASS"
+  },
+  "sha256sums": {
+    "lines": 870,
+    "ok": 870,
+    "bad": 0,
+    "status": "PASS"
+  },
+  "zip": {
+    "sha256": "cf07737e6f95a70ec60bc13fa8a5fd332524bdb2dbdc844785c5d40bfa25e6d0",
+    "bytes": 1021499908,
+    "member_count": 871,
+    "crc_bad_member": null,
+    "status": "PASS"
+  },
+  "disk_files": 875,
+  "disk_bytes": 2060325352,
+  "findings": []
+}

@@ -1,0 +1,89 @@
+{
+  "schema": "dlos.prefinalreview.entry-start.v1",
+  "generated_utc": "2027-01-01T11:32:03Z",
+  "code_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\10-candidate-remediation\\remediation-candidate",
+  "test_root": "E:\\DLOS-PREDEPLOY-REVIEW-TEST",
+  "total": 6,
+  "passed": 6,
+  "failed_ids": [],
+  "results": [
+    {
+      "id": "S01_app",
+      "entry": "app.py",
+      "markers_ok": true,
+      "killed_after_marker": true,
+      "exit_code": 1,
+      "expect_exit": null,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 40.17,
+      "log_tail": "========\r\n  界面地址 : http://127.0.0.1:62109/\r\n  进程模型 : 单进程（Core 自己管模型）\r\n  推理后端 : llamacpp-server  (模型已配置，尚未加载)\r\n  模型角色 : chat / extract\r\n             · Qwen3-8B               chat/extract\r\n  模型目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\models  (1 个)\r\n  数据目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\data\r\n  身份状态 : 未初始化（首次需设置密码）\r\n  动作数量 : 19\r\n==============================================================\r\n  按 Ctrl+C 退出",
+      "pass": true
+    },
+    {
+      "id": "S02_core_main",
+      "entry": "core_main.py",
+      "markers_ok": true,
+      "killed_after_marker": true,
+      "exit_code": 1,
+      "expect_exit": null,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 40.16,
+      "log_tail": ": http://127.0.0.1:62147/\r\n  进程模型 : Core + Inference 分离\r\n  推理服务 : http://127.0.0.1:1  (离线 · URLError: <urlopen error timed out>)\r\n  推理后端 : offline  (URLError: <urlopen error timed out>)\r\n  模型目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\models  (0 个)\r\n  数据目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\data\r\n  身份状态 : 未初始化（首次需设置密码）\r\n  动作数量 : 19\r\n==============================================================\r\n  按 Ctrl+C 退出",
+      "pass": true
+    },
+    {
+      "id": "S03_inference_main",
+      "entry": "inference_main.py",
+      "markers_ok": true,
+      "killed_after_marker": true,
+      "exit_code": 1,
+      "expect_exit": null,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 40.15,
+      "log_tail": "JARVIS_INFERENCE_PORT=62183\r\nJARVIS_INFERENCE_URL=http://127.0.0.1:62183\r\nJARVIS_INFERENCE_TOKEN=496db6279d1cedec54e91dc98da8d5dd",
+      "pass": true
+    },
+    {
+      "id": "S04_supervisor",
+      "entry": "jarvis.supervisor",
+      "markers_ok": true,
+      "killed_after_marker": true,
+      "exit_code": 1,
+      "expect_exit": null,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 3.15,
+      "log_tail": "al cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index\r\n[ WARN:0@0.927] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index\r\n[ WARN:0@0.928] global cap.cpp:477 open VIDEOIO(DSHOW): backend is generally available but can't be used to capture by index\r\n[19:31:48] Core 就绪 · http://127.0.0.1:8766",
+      "pass": true
+    },
+    {
+      "id": "S05_launch_pyw",
+      "entry": "launch.pyw",
+      "markers_ok": true,
+      "killed_after_marker": true,
+      "exit_code": 1,
+      "expect_exit": null,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 7.67,
+      "log_tail": "Core 自己管模型）\r\n  推理后端 : llamacpp-server  (子进程托管 · 端口 54576)\r\n  模型角色 : chat / extract\r\n             · Qwen3-8B               chat/extract\r\n  已加载   : Qwen3-8B-Q4_K_M.gguf  ctx=32768  ngl=99\r\n  模型目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\models  (1 个)\r\n  数据目录 : E:\\DLOS-PREDEPLOY-REVIEW-TEST\\data\r\n  身份状态 : 未初始化（首次需设置密码）\r\n  动作数量 : 19\r\n==============================================================\r\n  按 Ctrl+C 退出",
+      "pass": true
+    },
+    {
+      "id": "S06_cli",
+      "entry": "jarvis.cli",
+      "markers_ok": true,
+      "killed_after_marker": false,
+      "exit_code": 0,
+      "expect_exit": 0,
+      "candidate_tree_unchanged": true,
+      "formal_unchanged": true,
+      "elapsed_s": 3.06,
+      "log_tail": "╭──────────────────────────────────────────────╮\r\n│  Jarvis 0.1  ·  全本地 · 可审计 · 可撤销      │\r\n│  输入 /help 查看命令，/quit 退出              │\r\n╰──────────────────────────────────────────────╯\r\n\r\n[模型] 未检测到本地推理服务，当前为纯规则模式（基础指令仍可用）\r\n[审计] E:\\DLOS-PREDEPLOY-REVIEW-TEST\\data\\audit.jsonl\r\n[记忆] E:\\DLOS-PREDEPLOY-REVIEW-TEST\\data\\memory.db\r\n\r\n你 > \r\n再见。",
+      "pass": true
+    }
+  ]
+}

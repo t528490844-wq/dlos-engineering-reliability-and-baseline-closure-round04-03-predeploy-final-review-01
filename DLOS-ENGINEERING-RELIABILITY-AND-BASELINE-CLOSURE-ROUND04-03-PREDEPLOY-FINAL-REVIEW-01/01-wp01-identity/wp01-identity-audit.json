@@ -1,0 +1,548 @@
+{
+  "schema": "dlos.prefinalreview.wp01.identity-audit.v1",
+  "generated_utc": "2027-01-01T10:54:01Z",
+  "candidate_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-POST-CORRECTION-01-CLOSURE\\03-remediation-validation\\candidate-code",
+  "site_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis",
+  "source_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-IMPLEMENTATION-01-CORRECTION-01\\01-remediation",
+  "checks": {
+    "candidate_tree": {
+      "files_including_git": 775,
+      "bytes_including_git": 1035605989,
+      "digest_recomputed": "6313b8a5463246b214efdcf7e551cf42d1c2790d5e15de7a896a04cf424af505",
+      "declared_digest": "561528886fbe7406f796731c74475a576fc2ffc0b26cacdf3802751fe22f89a7",
+      "declared_digest_matches": false,
+      "files_excluding_git_and_cache": 711,
+      "bytes_excluding_git_and_cache": 550365268,
+      "digest_excluding_git_and_cache": "ca1cc257d13daf47dc90777460eb94063a8b1c64a01ebe3befb4e231a8f9cdc0",
+      "input_manifest_declared_count": 775,
+      "input_manifest_declared_digest": "561528886fbe7406f796731c74475a576fc2ffc0b26cacdf3802751fe22f89a7",
+      "input_manifest_entries": 775,
+      "input_manifest_per_file_mismatches": [
+        {
+          "path": ".git/index",
+          "manifest_sha256": "284f8be0c2d7cbcf4aa83b44dc8554de0f545c91f3925aa16e2824afce4dd538",
+          "actual_sha256": "0ddcc350bb496936ffbe7571cb3b52b4724bdac9c43acc1450607bb171c732f8"
+        }
+      ],
+      "source_tree_files": 775,
+      "source_tree_digest": "181b196d421acbc153d42e537df9d10465aa61efbcff3f2691846f18ddc8c340",
+      "source_vs_frozen_diff_paths": [
+        ".git/index"
+      ],
+      "readonly_files": 774
+    },
+    "git": {
+      "head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+      "branch": "master",
+      "describe": "v0.35.8-5-ge0171d8",
+      "tags_at_head": [],
+      "nearest_tag": "v0.35.8",
+      "nearest_tag_commit": "6be35dc0552ed5daf01a59b7eec2023b00fc3d7f",
+      "tag_equals_head": false,
+      "head_commits_ahead_of_tag": "5",
+      "tracked_diff_semantic_ignore_cr": [
+        {
+          "path": "app.py",
+          "added": "3",
+          "deleted": "1"
+        },
+        {
+          "path": "core_main.py",
+          "added": "3",
+          "deleted": "1"
+        },
+        {
+          "path": "inference_main.py",
+          "added": "9",
+          "deleted": "4"
+        },
+        {
+          "path": "jarvis/cli.py",
+          "added": "20",
+          "deleted": "3"
+        },
+        {
+          "path": "jarvis/config.py",
+          "added": "106",
+          "deleted": "13"
+        },
+        {
+          "path": "jarvis/entry.py",
+          "added": "14",
+          "deleted": "7"
+        },
+        {
+          "path": "jarvis/supervisor.py",
+          "added": "38",
+          "deleted": "7"
+        },
+        {
+          "path": "launch.pyw",
+          "added": "128",
+          "deleted": "15"
+        }
+      ],
+      "untracked_not_ignored": [
+        "jarvis/isolation.py"
+      ],
+      "untracked_ignored": [
+        ".uishot/gate_on_verify.py"
+      ],
+      "porcelain_line_count": 159,
+      "staged_diff": "",
+      "site_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+      "site_branch": "master",
+      "site_tracked_diff": "",
+      "site_staged_diff": "",
+      "site_untracked_not_ignored_count": 5172
+    },
+    "candidate_vs_site": {
+      "candidate_code_files": 711,
+      "site_code_files_excl_runtime_dirs": 7445,
+      "identical": 551,
+      "line_ending_only": 150,
+      "semantic_changed": [
+        ".uishot/gate_on_verify.py",
+        "app.py",
+        "core_main.py",
+        "inference_main.py",
+        "jarvis/cli.py",
+        "jarvis/config.py",
+        "jarvis/entry.py",
+        "jarvis/isolation.py",
+        "jarvis/supervisor.py",
+        "launch.pyw"
+      ],
+      "only_in_candidate": [
+        "jarvis/isolation.py"
+      ],
+      "only_in_site_count": 6735,
+      "only_in_site_top_level": [
+        ".uishot",
+        "deliver",
+        "tests"
+      ],
+      "only_in_site_source_like": [
+        ".uishot/_keep_pages.html",
+        ".uishot/_keep_tail.html",
+        ".uishot/_mi_test.py",
+        ".uishot/_mi_test2.py",
+        ".uishot/_mi_test3.py",
+        ".uishot/analyze_leak.py",
+        ".uishot/analyze_static.py",
+        ".uishot/asr_test.py",
+        ".uishot/audit_ui.py",
+        ".uishot/build_evidence.py",
+        ".uishot/caps_shot.py",
+        ".uishot/chat_test.py",
+        ".uishot/chunk_ablate.py",
+        ".uishot/chunk_ablate2.py",
+        ".uishot/chunk_ablate3.py",
+        ".uishot/class_probe.py",
+        ".uishot/collect_perf.py",
+        ".uishot/collect_static.py",
+        ".uishot/collect_video.py",
+        ".uishot/echo3.py",
+        ".uishot/echo_audio.py",
+        ".uishot/echo_audio2.py",
+        ".uishot/echo_bar.py",
+        ".uishot/echo_bounce.py",
+        ".uishot/echo_bounce2.py",
+        ".uishot/echo_cmp.py",
+        ".uishot/echo_crop.py",
+        ".uishot/echo_curve.py",
+        ".uishot/echo_final.py",
+        ".uishot/echo_iso.py",
+        ".uishot/echo_states.py",
+        ".uishot/echo_v31.py",
+        ".uishot/echo_v31_final.py",
+        ".uishot/echo_v31b.py",
+        ".uishot/echo_wake.py",
+        ".uishot/echo_zoom.py",
+        ".uishot/expand_trace.py",
+        ".uishot/fill_app8h2.py",
+        ".uishot/fill_fix2.py",
+        ".uishot/fix1_classes.py",
+        ".uishot/fix_verify.py",
+        ".uishot/forms_shot.py",
+        ".uishot/gen_doc01.py",
+        ".uishot/gen_doc01b.py",
+        ".uishot/gen_v2v3_r1.py",
+        ".uishot/geom_trace.py",
+        ".uishot/hud_mcp.py",
+        ".uishot/index.bak.html",
+        ".uishot/l4_probe.py",
+        ".uishot/leak_attach.py",
+        ".uishot/leak_soak.py",
+        ".uishot/life_alive.py",
+        ".uishot/life_err.py",
+        ".uishot/life_record.py",
+        ".uishot/life_shot.py",
+        ".uishot/links_zoom.py",
+        ".uishot/load_test.py",
+        ".uishot/make_charts.py",
+        ".uishot/mapped64_mon.py",
+        ".uishot/measure_v2.js"
+      ],
+      "site_excluded_runtime_prefixes": [
+        "data/",
+        "logs/",
+        "models/",
+        "runtime/",
+        "q12/",
+        ".shots/"
+      ]
+    },
+    "deployment_files": {
+      "declared_count": 10,
+      "all_ok": true,
+      "files": [
+        {
+          "path": ".uishot/gate_on_verify.py",
+          "candidate_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+          "candidate_bytes": 23736,
+          "declared_candidate_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "LF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "app.py",
+          "candidate_sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5",
+          "candidate_bytes": 2301,
+          "declared_candidate_sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "CRLF"
+        },
+        {
+          "path": "core_main.py",
+          "candidate_sha256": "54da9661268c5fb04eff1d762cebae12151835d1685f58108b71bee5abb33868",
+          "candidate_bytes": 2290,
+          "declared_candidate_sha256": "54da9661268c5fb04eff1d762cebae12151835d1685f58108b71bee5abb33868",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "inference_main.py",
+          "candidate_sha256": "f3e9d7ee07c442d87626cadf741209a3f00d358be278b8cb6520521f0279b477",
+          "candidate_bytes": 5202,
+          "declared_candidate_sha256": "f3e9d7ee07c442d87626cadf741209a3f00d358be278b8cb6520521f0279b477",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "jarvis/cli.py",
+          "candidate_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+          "candidate_bytes": 12544,
+          "declared_candidate_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "jarvis/config.py",
+          "candidate_sha256": "0769bb3f7310a7300dc6993d27f2446b60c5a49860c71c244892c548a27b5eb4",
+          "candidate_bytes": 11602,
+          "declared_candidate_sha256": "0769bb3f7310a7300dc6993d27f2446b60c5a49860c71c244892c548a27b5eb4",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "jarvis/entry.py",
+          "candidate_sha256": "66f0a1f6c65dcf24463fafc1b72204fc490cd210cd7f0487fda4b1c7e222cbc1",
+          "candidate_bytes": 11884,
+          "declared_candidate_sha256": "66f0a1f6c65dcf24463fafc1b72204fc490cd210cd7f0487fda4b1c7e222cbc1",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "jarvis/isolation.py",
+          "candidate_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+          "candidate_bytes": 25777,
+          "declared_candidate_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": false,
+          "declared_site_before_exists": false,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "LF",
+          "site_line_ending": null
+        },
+        {
+          "path": "jarvis/supervisor.py",
+          "candidate_sha256": "c216d04dad6e0fd9ff85d26a79075241edf6c55b124c2356c96e256b04844d3b",
+          "candidate_bytes": 17691,
+          "declared_candidate_sha256": "c216d04dad6e0fd9ff85d26a79075241edf6c55b124c2356c96e256b04844d3b",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "LF"
+        },
+        {
+          "path": "launch.pyw",
+          "candidate_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+          "candidate_bytes": 8419,
+          "declared_candidate_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+          "candidate_sha_ok": true,
+          "candidate_copy_byte_identical": true,
+          "site_before_exists": true,
+          "declared_site_before_exists": true,
+          "backup_byte_identical": true,
+          "site_before_sha_ok": true,
+          "in_semantic_changed": true,
+          "candidate_line_ending": "CRLF",
+          "site_line_ending": "CRLF"
+        }
+      ]
+    },
+    "dependencies": {
+      "python_changed_files": [
+        ".uishot/gate_on_verify.py",
+        "app.py",
+        "core_main.py",
+        "inference_main.py",
+        "jarvis/cli.py",
+        "jarvis/config.py",
+        "jarvis/entry.py",
+        "jarvis/isolation.py",
+        "jarvis/supervisor.py",
+        "launch.pyw"
+      ],
+      "imports": {
+        ".uishot/gate_on_verify.py": [
+          "__future__",
+          "atexit",
+          "datetime",
+          "hashlib",
+          "jarvis",
+          "jarvis.config",
+          "jarvis.isolation",
+          "jarvis.server.app",
+          "json",
+          "os",
+          "pathlib",
+          "re",
+          "secrets",
+          "shutil",
+          "socket",
+          "subprocess",
+          "sys",
+          "threading",
+          "time",
+          "urllib.error",
+          "urllib.request"
+        ],
+        "app.py": [
+          "__future__",
+          "argparse",
+          "jarvis.entry",
+          "pathlib",
+          "sys"
+        ],
+        "core_main.py": [
+          "__future__",
+          "argparse",
+          "jarvis.entry",
+          "os",
+          "pathlib",
+          "sys"
+        ],
+        "inference_main.py": [
+          "__future__",
+          "argparse",
+          "jarvis",
+          "jarvis.config",
+          "jarvis.inference.backends",
+          "jarvis.inference.service",
+          "jarvis.isolation",
+          "json",
+          "os",
+          "pathlib",
+          "secrets",
+          "sys",
+          "time"
+        ],
+        "jarvis/cli.py": [
+          ".config",
+          ".isolation",
+          "__future__",
+          "jarvis.actions",
+          "jarvis.core",
+          "jarvis.core.checkpoint",
+          "jarvis.core.flags",
+          "jarvis.core.idempotency",
+          "jarvis.core.policy",
+          "jarvis.llm.client",
+          "jarvis.llm.router",
+          "jarvis.memory",
+          "os",
+          "pathlib",
+          "sys",
+          "tomllib",
+          "uuid"
+        ],
+        "jarvis/config.py": [
+          ".isolation",
+          "__future__",
+          "dataclasses",
+          "json",
+          "os",
+          "pathlib",
+          "tomllib"
+        ],
+        "jarvis/entry.py": [
+          ".",
+          ".config",
+          ".desktop",
+          ".inference.backends",
+          ".inference.gateway",
+          ".isolation",
+          ".server.app",
+          "__future__",
+          "ctypes",
+          "os",
+          "pathlib",
+          "subprocess",
+          "sys",
+          "threading",
+          "webbrowser"
+        ],
+        "jarvis/isolation.py": [
+          "__future__",
+          "ctypes",
+          "os",
+          "pathlib",
+          "re",
+          "stat"
+        ],
+        "jarvis/supervisor.py": [
+          ".config",
+          "__future__",
+          "argparse",
+          "json",
+          "os",
+          "pathlib",
+          "secrets",
+          "socket",
+          "subprocess",
+          "sys",
+          "threading",
+          "time"
+        ],
+        "launch.pyw": [
+          "__future__",
+          "app",
+          "ctypes",
+          "jarvis.config",
+          "jarvis.isolation",
+          "json",
+          "os",
+          "pathlib",
+          "runpy",
+          "socket",
+          "sys",
+          "traceback",
+          "urllib.error",
+          "urllib.request"
+        ]
+      },
+      "third_party_imports": [
+        ".",
+        ".config",
+        ".desktop",
+        ".inference.backends",
+        ".inference.gateway",
+        ".isolation",
+        ".server.app",
+        "app"
+      ],
+      "jarvis_module_refs": [
+        "jarvis",
+        "jarvis.actions",
+        "jarvis.config",
+        "jarvis.core",
+        "jarvis.core.checkpoint",
+        "jarvis.core.flags",
+        "jarvis.core.idempotency",
+        "jarvis.core.policy",
+        "jarvis.entry",
+        "jarvis.inference.backends",
+        "jarvis.inference.service",
+        "jarvis.isolation",
+        "jarvis.llm.client",
+        "jarvis.llm.router",
+        "jarvis.memory",
+        "jarvis.server.app"
+      ]
+    }
+  },
+  "findings": [
+    {
+      "id": "F-WP01-01",
+      "severity": "LOW-MEDIUM",
+      "title": "Declared candidate_code_digest_sha256 is not reproducible from the frozen copy",
+      "detail": "Only .git/index (77,261 B, stat cache) differs from input-manifest.json and from the CORRECTION-01/01-remediation source; its mtime (13:53:07 +0800) predates package finalisation and postdates the freeze (13:50). All 774 other files, including every source file, match the manifest byte-for-byte.",
+      "declared": "561528886fbe7406f796731c74475a576fc2ffc0b26cacdf3802751fe22f89a7",
+      "actual": "6313b8a5463246b214efdcf7e551cf42d1c2790d5e15de7a896a04cf424af505",
+      "diff_paths": [
+        ".git/index"
+      ]
+    }
+  ],
+  "failures": [],
+  "status": "PASS_WITH_FINDINGS"
+}

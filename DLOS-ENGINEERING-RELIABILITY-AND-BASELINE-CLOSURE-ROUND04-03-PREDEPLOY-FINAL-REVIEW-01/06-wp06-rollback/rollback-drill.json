@@ -1,0 +1,42 @@
+{
+  "schema": "dlos.prefinalreview.rollback-drill.v1",
+  "generated_utc": "2027-01-01T11:32:46Z",
+  "target": "E:\\DLOS-PREDEPLOY-REVIEW-ROLLBACK-SITE",
+  "formal_untouched": true,
+  "all_ok": true,
+  "baseline": {
+    "file_count": 82,
+    "digest": "2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0"
+  },
+  "deploy": {
+    "rc": 0,
+    "ok": true,
+    "registered_matched": 10,
+    "unregistered_changed": []
+  },
+  "applied_functional_check": {
+    "launch_formal_root_rc": 4,
+    "launch_preflight_reject": true,
+    "arg_env_conflict_rc": 4,
+    "arg_env_conflict_rejected": true,
+    "conflict_no_writes": true,
+    "isolation_module_from_target": true,
+    "ok": true
+  },
+  "version_mismatch_stop": {
+    "rc": 3,
+    "stopped_reason": "version_mismatch_no_writes",
+    "zero_writes": true,
+    "ok": true
+  },
+  "rollback": {
+    "rc": 0,
+    "ok": true,
+    "registered_restored": 10,
+    "added_file_removed": true,
+    "snapshot_equals_baseline": true,
+    "baseline_digest": "2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0",
+    "after_rollback_digest": "2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0"
+  },
+  "simulated_site_cleaned": true
+}

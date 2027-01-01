@@ -1,0 +1,319 @@
+{
+  "schema": "dlos.prefinalreview.wp05.site-protection.v1",
+  "generated_utc": "2027-01-01T11:33:22Z",
+  "checks": {
+    "source_repo": {
+      "current": {
+        "head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+        "branch": "master",
+        "tracked_diff_numstat": "",
+        "tracked_diff_bytes": 0,
+        "staged_diff_numstat": "",
+        "staged_diff_bytes": 0,
+        "untracked_file_count": 5172,
+        "untracked_list_sha256": "9d06319eecc96c88e0cfa3fc3e992765e44cf475676f6a2a4da1e0c2cf295938"
+      },
+      "baseline_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+      "baseline_branch": "master",
+      "baseline_tracked_diff_bytes": 0,
+      "baseline_staged_diff_bytes": 0,
+      "baseline_untracked_file_count": 5172,
+      "baseline_untracked_list_sha256": "9d06319eecc96c88e0cfa3fc3e992765e44cf475676f6a2a4da1e0c2cf295938",
+      "identical_to_baseline": true
+    },
+    "registered_files_unchanged": {
+      "checked": 10,
+      "mismatches": [],
+      "ok": true
+    },
+    "formal_root": {
+      "root": "E:\\Jarvis",
+      "baseline_file_count": 1511,
+      "baseline_total_bytes": 9465126632,
+      "current_file_count": 1511,
+      "current_total_bytes": 9465126632,
+      "added": [],
+      "removed": [],
+      "changed": [],
+      "reparse_points": [],
+      "audit_sha256": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+      "audit_record_count": 142,
+      "identical_to_baseline": true
+    },
+    "acl_22": {
+      "current_user_sid": "S-1-5-21-110481005-1684135374-2650112510-1001",
+      "target_count": 22,
+      "all_match_owner_d01": true,
+      "mismatches": [],
+      "note": "只读比较 DACL SDDL 与对象身份；未修改、未恢复、未扩大任何 ACL。",
+      "targets": [
+        {
+          "path": "E:\\Jarvis\\models",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 5348024557530669,
+          "identity_unchanged": true,
+          "deny_ace_present": true
+        },
+        {
+          "path": "E:\\Jarvis\\runtime",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870854,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\backend-manifest.json",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870857,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\display-data.json",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870858,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\engine-protocol-server-artifacts.json",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870859,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\ggml-base.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870860,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\ggml-cpu.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870861,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\ggml-vulkan.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870862,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\ggml_llamacpp.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870863,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\liblmstudio_bindings_vulkan.node",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870864,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llama-common.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870865,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llama-server-impl.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870866,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llama-server.exe",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870867,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llama.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870868,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llm_engine.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870869,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\llm_engine_vulkan.node",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870870,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\lmstudiocore.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870871,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\MSVCP140.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870872,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\mtmd.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870873,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\VCOMP140.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870874,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\VCRUNTIME140.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870875,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        },
+        {
+          "path": "E:\\Jarvis\\runtime\\VCRUNTIME140_1.dll",
+          "exists": true,
+          "dacl_matches_expected_after": true,
+          "dacl_matches_baseline_before": false,
+          "st_dev": 14309747575755868591,
+          "st_ino": 1125899906870876,
+          "identity_unchanged": true,
+          "deny_ace_present": false
+        }
+      ]
+    },
+    "desktop_shortcut": {
+      "current": {
+        "exists": true,
+        "bytes": 2453,
+        "sha256": "3464bdd2b0978dc156ed39ea2472c78fab0dd34269f231f86aa34e986bbddae3",
+        "mtime_utc": "2026-12-05T04:35:25Z"
+      },
+      "baseline": {
+        "exists": true,
+        "bytes": 2453,
+        "sha256": "3464bdd2b0978dc156ed39ea2472c78fab0dd34269f231f86aa34e986bbddae3",
+        "mtime_utc": "2026-12-05T04:35:25Z"
+      },
+      "unchanged": true
+    },
+    "processes": {
+      "python_or_llama": [
+        {
+          "pid": 37828,
+          "name": "python.exe",
+          "cmd": "E:\\9\\Python3.12\\python.exe code/c06_sim.py configs/wp02_stress_matrix.json configs/wp02_truth.json results/author/wp02_stress.json logs/wp02_full.log --only boundary_same50_kind45_fam45,boundary_same50_kind45_fam50,boundary_same50_kind45_fam55,boundary_same50_",
+          "references_formal_root": false,
+          "references_review_candidate": false
+        },
+        {
+          "pid": 36988,
+          "name": "python.exe",
+          "cmd": "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe -B verify_site_protection.py",
+          "references_formal_root": false,
+          "references_review_candidate": false
+        }
+      ],
+      "formal_root_processes": [],
+      "review_leftovers": [],
+      "port_8765_listeners": []
+    },
+    "test_roots": {
+      "roots": [
+        "E:\\DLOS-PREDEPLOY-REVIEW-TEST",
+        "E:\\DLOS-PREDEPLOY-FARG",
+        "E:\\DLOS-PREDEPLOY-FARG-NOPERM"
+      ],
+      "none_equals_or_inside_formal": true
+    }
+  },
+  "findings": [],
+  "status": "PASS"
+}

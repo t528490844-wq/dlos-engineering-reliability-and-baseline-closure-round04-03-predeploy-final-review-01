@@ -1,0 +1,101 @@
+{
+  "schema": "dlos.prefinalreview.wp06.rollback-audit.v1",
+  "generated_utc": "2027-01-01T11:34:34Z",
+  "drilled_scope": {
+    "registered_files": 10,
+    "replaced_existing": 9,
+    "newly_added": [
+      "jarvis/isolation.py"
+    ],
+    "files": [
+      ".uishot/gate_on_verify.py",
+      "app.py",
+      "core_main.py",
+      "inference_main.py",
+      "jarvis/cli.py",
+      "jarvis/config.py",
+      "jarvis/entry.py",
+      "jarvis/isolation.py",
+      "jarvis/supervisor.py",
+      "launch.pyw"
+    ],
+    "drill_all_ok": true,
+    "deploy_ok": true,
+    "mismatch_zero_writes": true,
+    "rollback_snapshot_equals_baseline": true
+  },
+  "not_covered_by_drill": [
+    "运行中进程状态（未演练：部署/回滚均在无进程运行的模拟现场进行；真实切换需先停止 8765 上的服务）",
+    "正式数据目录 E:\\Jarvis（data/models/runtime/browser-profile）：不随候选部署，也不在回滚范围内",
+    "22 项 ACL Deny（Owner D-01 临时保留）：不随部署/回滚变更，回滚脚本不触碰 ACL",
+    "桌面快捷方式 Jarvis.lnk：不替换、不备份、不回滚",
+    "config.toml：字节一致，不部署、不回滚",
+    "其余 701 个候选树文件（deliver/docs/tests/tools 等）：不部署",
+    "部署/回滚过程中的磁盘写失败、断电等中断场景（脚本逐文件写后校验，失败即停，但不是事务性的：已写入的前序文件需要重新执行对应模式恢复）",
+    "Python 字节码缓存（__pycache__）：候选目录部署后首次导入可能生成；回滚不清理（Python 按 mtime/size 自动失效，不影响正确性）",
+    "正式环境首次启动后的运行时数据（数据库迁移/审计新增）不在回滚范围"
+  ],
+  "input_package_script_review": {
+    "path": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-POST-CORRECTION-01-CLOSURE\\07-rollback\\apply_registered.py",
+    "sha256": "2759a3bbade623fe6248c63c86c3da4bf5e9f3c9af6e9ea60089bb59b65f5fed",
+    "target_prefix_required": "DLOS-POSTCORR01-",
+    "forbidden_targets": [
+      "C:\\Users\\SHAONVDEMENG\\Desktop\\Jarvis",
+      "E:\\Jarvis"
+    ],
+    "precheck_all_files_before_write": true,
+    "stops_on_version_mismatch": "return 3 before any write",
+    "post_write_verification": true,
+    "limitation": "登记表硬编码为 POST 包的 10 个候选哈希；整改后 7 个文件哈希变化，旧脚本无法用于整改后候选的部署/回滚，必须重建登记表。",
+    "stale_entries_after_remediation": [
+      {
+        "path": "app.py",
+        "post_candidate_sha256": "d20de40135479d62fa20738d4b044d56acab7fe6da97c8615a84b1ed05f4fff5",
+        "remediated_candidate_sha256": "1a70e919e905f901043664c0385106702150e0d04f24450721206e1c90fa6659"
+      },
+      {
+        "path": "core_main.py",
+        "post_candidate_sha256": "54da9661268c5fb04eff1d762cebae12151835d1685f58108b71bee5abb33868",
+        "remediated_candidate_sha256": "c760ff4d023fe6ad46f54027101bdea1d868d90ac524d0afb92bd85f73c9a60b"
+      },
+      {
+        "path": "inference_main.py",
+        "post_candidate_sha256": "f3e9d7ee07c442d87626cadf741209a3f00d358be278b8cb6520521f0279b477",
+        "remediated_candidate_sha256": "7b8fa616024110bb95f664c97a0fc429efd6deba804266c32f2effdd212191b7"
+      },
+      {
+        "path": "jarvis/config.py",
+        "post_candidate_sha256": "0769bb3f7310a7300dc6993d27f2446b60c5a49860c71c244892c548a27b5eb4",
+        "remediated_candidate_sha256": "93980592c0f7b41756b843d86e808e4681a24e78f0a1fe9e6c5bb31bd6e4353d"
+      },
+      {
+        "path": "jarvis/entry.py",
+        "post_candidate_sha256": "66f0a1f6c65dcf24463fafc1b72204fc490cd210cd7f0487fda4b1c7e222cbc1",
+        "remediated_candidate_sha256": "26c569c4e1434495a7446ed7a0de841783316fffd00f3626fd0f3a823c232d4a"
+      },
+      {
+        "path": "jarvis/isolation.py",
+        "post_candidate_sha256": "96187093f321fbd8ec2f273434803b2465262be2ab6663dd03ed66731bb126be",
+        "remediated_candidate_sha256": "5f33ef4bfb85586b26901e7c2ce46f6b46e6b88251c4bfb126f51ba398f31958"
+      },
+      {
+        "path": "jarvis/supervisor.py",
+        "post_candidate_sha256": "c216d04dad6e0fd9ff85d26a79075241edf6c55b124c2356c96e256b04844d3b",
+        "remediated_candidate_sha256": "eeb9c4a36196c4e9c673bae7cf792e46a9cc1db393cc32f7f7736f415be872fc"
+      }
+    ]
+  },
+  "review_side_script": {
+    "path": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\06-wp06-rollback\\apply_registered.py",
+    "sha256": "9149be93b1411d21dc6fcc4d35cce91d9f400276dfcb560f0a5c8e33c534952f",
+    "target_prefix_required": "DLOS-PREDEPLOY-REVIEW-",
+    "note": "仅为本轮演练工具，不是正式部署工具；正式部署脚本须由 Owner 授权后基于最终候选重建登记表。"
+  },
+  "missing_protections_before_deployment": [
+    "停止正式服务并确认 8765 无监听、无 llama-server 残留（部署前置步骤，未执行）",
+    "为最终候选重建 10 文件登记表与备份（本轮已产出可审查版本，需 Owner 授权后使用）",
+    "部署前对正式源码目录做一次只读全量指纹并归档（部署时执行）",
+    "部署后首个启动的 smoke 验证（隔离预检拒绝正式根 / 正常生产启动）与回滚触发条件（见报告）"
+  ],
+  "conclusion": "10 文件演练范围回滚可逆且精确；范围之外（运行状态、数据目录、ACL、快捷方式、配置）未演练、不声称具备完整回滚保障。"
+}

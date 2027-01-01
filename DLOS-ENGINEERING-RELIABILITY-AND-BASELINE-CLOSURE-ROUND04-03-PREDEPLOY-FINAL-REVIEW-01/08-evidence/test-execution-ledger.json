@@ -1,0 +1,2673 @@
+{
+  "schema": "dlos.prefinalreview.test-execution-ledger.v1",
+  "generated_utc": "2027-01-01T11:41:10Z",
+  "common_context": {
+    "run_identity": {
+      "username": "SHAONVDEMENG",
+      "host": "DESKTOP-CU7QI36",
+      "python": "3.13.14",
+      "python_executable": "C:\\Users\\SHAONVDEMENG\\.workbuddy-ai\\binaries\\python\\versions\\3.13.12\\python.exe",
+      "platform": "Windows-11-10.0.26300-SP0"
+    },
+    "code_version": {
+      "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+      "branch": "master",
+      "describe": "v0.35.8-5-ge0171d8",
+      "version_string": "0.35.8",
+      "nearest_tag": "v0.35.8",
+      "frozen_candidate_tree": {
+        "files": 775,
+        "digest_sha256": "6313b8a5463246b214efdcf7e551cf42d1c2790d5e15de7a896a04cf424af505",
+        "note": "declared 56152888… not reproducible (F-WP01-01, .git/index only)"
+      },
+      "frozen_candidate_code": {
+        "files": 711,
+        "bytes": 550365268,
+        "digest_sha256_path_sorted": "ca1cc257d13daf47dc90777460eb94063a8b1c64a01ebe3befb4e231a8f9cdc0"
+      },
+      "remediated_candidate_tree": {
+        "files": 711,
+        "bytes": 550368544,
+        "digest_sha256": "69c9ce5aa3a978877e682f49008569a0739ae702c9e2c48b27701cdcf8dd8d7d",
+        "changed_files": 7
+      },
+      "tested_code_snapshot": {
+        "file_count": 145,
+        "digest_sha256": "05528ff1eaeda653edb50131dec40ac3c874b5e1ed0aba947c448271482c2990"
+      },
+      "candidate_code_root": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\10-candidate-remediation\\remediation-candidate"
+    },
+    "config_identity": {
+      "template_config_sha256": "b1cddce6ee07cc8285b3d6910ad95b65800025b437cc3dc560022f94c9761a2f",
+      "isolated_config_path": "E:\\DLOS-PREDEPLOY-REVIEW-TEST\\tmp\\jarvis-gateon-45460-43b54e3d\\config.toml",
+      "isolated_config_sha256": "b11067acc6456f2f95620e3d765529e5588847150a30ff85fd3608b9bcc4c8c4",
+      "require_auth": true
+    },
+    "formal_audit_sha256_before": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "formal_audit_sha256_after": "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+    "formal_full_fingerprint_identical": true,
+    "acl_22_unchanged": true
+  },
+  "test_count": 128,
+  "passed": 117,
+  "failed": 11,
+  "failed_ids": [
+    "FARG-BEFORE-P05_differ",
+    "FARG-BEFORE-P06_arg_empty_env_set",
+    "FARG-BEFORE-P07_arg_empty_no_env",
+    "FARG-BEFORE-P12_env_illegal_arg_ok",
+    "FARG-BEFORE-E01_app_differ",
+    "FARG-BEFORE-E02_core_differ",
+    "FARG-BEFORE-E03_inference_differ",
+    "FARG-BEFORE-E04_supervisor_differ",
+    "FARG-BEFORE-E08_app_arg_empty_env_set",
+    "FARG-BEFORE-E09_inference_arg_empty_env_set",
+    "FARG-BEFORE-E10_supervisor_arg_empty_env_set"
+  ],
+  "post_remediation_test_count": 93,
+  "post_remediation_passed": 93,
+  "post_remediation_all_pass": true,
+  "note": "11 failures are the preserved pre-remediation reproduction of F-ARG-ENV (phase=repro-before); they are expected failures of the frozen candidate and are closed on the remediated candidate (phase=after-remediation). They are not removed and not replaced by the post-remediation run.",
+  "residual_findings": [
+    {
+      "id": "F-WP01-01",
+      "status": "OPEN_DISCLOSED",
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      },
+      "note": "声明候选树摘要不可复现（仅 .git/index），历史冻结包不改动。"
+    },
+    {
+      "id": "TD-01",
+      "status": "OPEN_LOW",
+      "evidence": {
+        "path": "10-candidate-remediation/remediation.diff",
+        "sha256": "60dfdc3555042d4763e78a0cde944a6da6167ed13f1ec66607be0cb98caf6250",
+        "bytes": 12015
+      },
+      "note": "effective_test_root() 保留旧 or 写法，全仓无调用点。"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "WP00-MANIFEST",
+      "wp": "WP00",
+      "phase": "freeze",
+      "purpose": "输入包 MANIFEST 869 文件逐文件 SHA-256 与字节数",
+      "expected": "869/869 匹配",
+      "actual": "ok=869 bad=0",
+      "pass": true,
+      "evidence": {
+        "path": "00-input-frozen/input-freeze.json",
+        "sha256": "cf957f1c2d538f943de7cffcd62da645e72259211b2063bbd100268d62538189",
+        "bytes": 200430
+      },
+      "detail": {
+        "declared_files": 869,
+        "declared_bytes": 1038514347
+      }
+    },
+    {
+      "test_id": "WP00-SHA256SUMS",
+      "wp": "WP00",
+      "phase": "freeze",
+      "purpose": "输入包 SHA256SUMS.txt 870 行逐行校验",
+      "expected": "870/870 匹配",
+      "actual": "ok=870 bad=0 lines=870",
+      "pass": true,
+      "evidence": {
+        "path": "00-input-frozen/input-freeze.json",
+        "sha256": "cf957f1c2d538f943de7cffcd62da645e72259211b2063bbd100268d62538189",
+        "bytes": 200430
+      }
+    },
+    {
+      "test_id": "WP00-ZIP",
+      "wp": "WP00",
+      "phase": "freeze",
+      "purpose": "输入包 ZIP SHA-256 / 字节 / 成员数 / CRC / 解压字节",
+      "expected": "SHA=cf07737e…, 1,021,499,908 B, 871 成员, CRC 全通过",
+      "actual": "SHA=cf07737e6f95a70ec60bc13fa8a5fd332524bdb2dbdc844785c5d40bfa25e6d0 bytes=1021499908 members=871 crc_bad=None uncompressed=1038823128",
+      "pass": true,
+      "evidence": {
+        "path": "00-input-frozen/input-freeze.json",
+        "sha256": "cf957f1c2d538f943de7cffcd62da645e72259211b2063bbd100268d62538189",
+        "bytes": 200430
+      }
+    },
+    {
+      "test_id": "WP01-TREE-775",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "冻结候选 775 文件逐文件哈希 + 聚合摘要复算",
+      "expected": "774/775 逐文件与清单/源目录一致；仅 .git/index 不同；聚合摘要声明不可复现（F-WP01-01）",
+      "actual": "recomputed=6313b8a5463246b214efdcf7e551cf42d1c2790d5e15de7a896a04cf424af505 declared=561528886fbe7406f796731c74475a576fc2ffc0b26cacdf3802751fe22f89a7 manifest_mismatches=['.git/index'] source_diff=['.git/index']",
+      "pass": true,
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      },
+      "detail": {
+        "finding": "F-WP01-01",
+        "note": "774/775 与清单和源目录逐字节一致；仅 .git/index（stat 缓存）不同，聚合摘要声明不可复现。"
+      }
+    },
+    {
+      "test_id": "WP01-GIT",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "候选副本 Git HEAD / branch / tag / 差异 / 未跟踪",
+      "expected": "HEAD=e0171d8d…, master, tag v0.35.8≠HEAD, staged 干净, 8 tracked 语义差异, untracked isolation.py",
+      "actual": "HEAD=e0171d8d45b189ed1034cab2a69570ecee786b44 branch=master describe=v0.35.8-5-ge0171d8 ahead=5 tracked_semantic=8 untracked=['jarvis/isolation.py'] ignored=['.uishot/gate_on_verify.py']",
+      "pass": true,
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      }
+    },
+    {
+      "test_id": "WP01-VS-SITE",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "冻结候选 vs 正式源码逐文件语义比较",
+      "expected": "语义变化恰好 10 文件；150 行尾不同；551 相同；仅候选 1（isolation.py）",
+      "actual": "semantic_changed=10 line_ending_only=150 identical=551 only_in_candidate=['jarvis/isolation.py'] only_in_site=6735",
+      "pass": true,
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      }
+    },
+    {
+      "test_id": "WP01-DEPLOY-FILES-10",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "10 个回滚登记文件四向身份核验（候选副本=候选树=声明；备份=现场=声明）",
+      "expected": "10/10 全部一致",
+      "actual": "declared_count=10 all_ok=True",
+      "pass": true,
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      }
+    },
+    {
+      "test_id": "WP01-DEPS",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "候选文件依赖解析（无遗漏、无未登记修改、无额外依赖）",
+      "expected": "third_party=[]，unresolved_local=[]",
+      "actual": "python_changed_files=10 keys=['imports', 'jarvis_module_refs', 'python_changed_files', 'third_party_imports']",
+      "pass": true,
+      "evidence": {
+        "path": "01-wp01-identity/wp01-identity-audit.json",
+        "sha256": "408b63b4b0e5cf09f7924b90285b09b2072c4218426c8d586ca98b9e93f72760",
+        "bytes": 17924
+      }
+    },
+    {
+      "test_id": "WP01-TEST-BINDING",
+      "wp": "WP01",
+      "phase": "identity",
+      "purpose": "测试记录绑定候选精确哈希",
+      "expected": "本轮门禁 test_code_snapshot = 独立重算整改后候选",
+      "actual": "gate=145 files 05528ff1eaeda653edb50131dec40ac3c874b5e1ed0aba947c448271482c2990",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/gate-identity.json",
+        "sha256": "d090a59203426a574081c423c724564f5be7834dfd8e406c94194ddcfd5b93da",
+        "bytes": 3306
+      },
+      "detail": {
+        "frozen_candidate_snapshot": "43addf9fa7f5d634c7366bba5413b06926e47b3a2f40262deb0f4bd19d7913b2"
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P01_same",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P02_only_arg",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P03_only_env",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P04_neither",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PRODUCTION",
+      "actual": "PRODUCTION",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "production",
+        "boundary_check": "NOT_APPLICABLE_PRODUCTION_MODE",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P05_differ",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "PASS_TEST_A",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P06_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "PASS_TEST_A",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P07_arg_empty_no_env",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "PRODUCTION",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "production",
+        "boundary_check": "NOT_APPLICABLE_PRODUCTION_MODE",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P08_arg_illegal_prod",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\Jarvis",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P09_arg_illegal_trailing_space",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA ",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root: component with trailing space/dot rejected: 'rootA ' in 'E:\\\\DLOS-PREDEPLOY-FARG\\\\rootA '"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P10_env_empty_arg_set",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P11_env_illegal_no_arg",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P12_env_illegal_arg_ok",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "PASS_TEST_A",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\Jarvis",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P13_arg_illegal_env_ok",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\Jarvis",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P14_rel_vs_abs_same",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P15_dotdot_same",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB\\..\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P16_prod_data_dir",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\Jarvis\\data",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis",
+          "root: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\data\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\data\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\data\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\data\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\data\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\data\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\data\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\data\\audit.jsonl intersects prod_root E:\\Jarvis"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P17_junction_vs_real",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootJ",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-PREDEPLOY-FARG\\\\rootJ']"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P18_arg_junction_only",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootJ",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-PREDEPLOY-FARG\\\\rootJ']"
+        ]
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P19_case_variant_same",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "e:\\dlos-predeploy-farg\\roota",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-P20_config_only",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": null,
+        "writes_during_plan": null,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": []
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E01_app_differ",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E02_core_differ",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "core_main.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E03_inference_differ",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 1,
+        "a_file_count": 8,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E04_supervisor_differ",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "supervisor",
+        "exit_code": 1,
+        "a_file_count": 20,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E05_cli_env_illegal",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "jarvis.cli",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E06_launch_env_illegal",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "launch.pyw",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E07_gate_env_illegal",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "gate_on_verify.py",
+        "exit_code": 2,
+        "a_file_count": 0,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E08_app_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E09_inference_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 1,
+        "a_file_count": 8,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E10_supervisor_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "SILENT_START",
+      "pass": false,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "supervisor",
+        "exit_code": 1,
+        "a_file_count": 20,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E11_app_prod_data_dir",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\Jarvis\\data",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 0,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E12_app_only_arg",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E13_app_only_env",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E14_inference_only_env",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 1,
+        "a_file_count": 8,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-BEFORE-E15_core_only_arg",
+      "wp": "WP02",
+      "phase": "repro-before",
+      "purpose": "F-ARG-ENV 整改前复现（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-repro-before.json",
+        "sha256": "ea911c6bafcf97da1b63570a3209c718c109c26fa434ec9d5c85ffdc67d0dc7a",
+        "bytes": 30894
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "core_main.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P01_same",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P02_only_arg",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P03_only_env",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P04_neither",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PRODUCTION",
+      "actual": "PRODUCTION",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "production",
+        "boundary_check": "NOT_APPLICABLE_PRODUCTION_MODE",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P05_differ",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_conflict: multiple sources disagree (--test-root='E:\\\\DLOS-PREDEPLOY-FARG\\\\rootA' -> E:\\DLOS-PREDEPLOY-FARG\\rootA; JARVIS_TEST_ROOT='E:\\\\DLOS-PREDEPLOY-FARG\\\\rootB' -> E:\\DLOS-PREDEPLOY-FARG\\rootB)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P06_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "explicit --test-root is empty (omit the option instead of passing an empty value)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P07_arg_empty_no_env",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "explicit --test-root is empty (omit the option instead of passing an empty value)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P08_arg_illegal_prod",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\Jarvis",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P09_arg_illegal_trailing_space",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA ",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root: component with trailing space/dot rejected: 'rootA ' in 'E:\\\\DLOS-PREDEPLOY-FARG\\\\rootA '"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P10_env_empty_arg_set",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P11_env_illegal_no_arg",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P12_env_illegal_arg_ok",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\Jarvis",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_conflict: multiple sources disagree (--test-root='E:\\\\DLOS-PREDEPLOY-FARG\\\\rootA' -> E:\\DLOS-PREDEPLOY-FARG\\rootA; JARVIS_TEST_ROOT='E:\\\\Jarvis' -> E:\\Jarvis)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P13_arg_illegal_env_ok",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\Jarvis",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_conflict: multiple sources disagree (--test-root='E:\\\\Jarvis' -> E:\\Jarvis; JARVIS_TEST_ROOT='E:\\\\DLOS-PREDEPLOY-FARG\\\\rootA' -> E:\\DLOS-PREDEPLOY-FARG\\rootA)",
+          "test_root_equals_prod_root: E:\\Jarvis",
+          "root: E:\\Jarvis intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\audit.jsonl intersects prod_root E:\\Jarvis",
+          "models: no write permission on existing ancestor E:\\Jarvis\\models (winerror=5)"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P14_rel_vs_abs_same",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P15_dotdot_same",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB\\..\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P16_prod_data_dir",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\Jarvis\\data",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "test_root_inside_prod_root: E:\\Jarvis\\data vs E:\\Jarvis",
+          "root: E:\\Jarvis\\data intersects prod_root E:\\Jarvis",
+          "data: E:\\Jarvis\\data\\data intersects prod_root E:\\Jarvis",
+          "models: E:\\Jarvis\\data\\models intersects prod_root E:\\Jarvis",
+          "runtime: E:\\Jarvis\\data\\runtime intersects prod_root E:\\Jarvis",
+          "deps: E:\\Jarvis\\data\\deps intersects prod_root E:\\Jarvis",
+          "logs: E:\\Jarvis\\data\\logs intersects prod_root E:\\Jarvis",
+          "browser_profile: E:\\Jarvis\\data\\browser-profile intersects prod_root E:\\Jarvis",
+          "cache: E:\\Jarvis\\data\\cache intersects prod_root E:\\Jarvis",
+          "outputs: E:\\Jarvis\\data\\outputs intersects prod_root E:\\Jarvis",
+          "audit: E:\\Jarvis\\data\\data\\audit.jsonl intersects prod_root E:\\Jarvis"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P17_junction_vs_real",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootJ",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-PREDEPLOY-FARG\\\\rootJ']"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P18_arg_junction_only",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootJ",
+        "env": null,
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "REJECTED",
+        "violations": [
+          "reparse_point_rejected in test_root chain: ['E:\\\\DLOS-PREDEPLOY-FARG\\\\rootJ']"
+        ],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P19_case_variant_same",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "e:\\dlos-predeploy-farg\\roota",
+        "writes_during_plan": false,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-P20_config_only",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（plan）",
+      "expected": "PASS_TEST_A",
+      "actual": "PASS_TEST_A",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": null,
+        "writes_during_plan": null,
+        "mode": "test",
+        "boundary_check": "PASS",
+        "violations": [],
+        "test_root_conflicts": null
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E01_app_differ",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E02_core_differ",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "core_main.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E03_inference_differ",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E04_supervisor_differ",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootB",
+        "writes_during_plan": null,
+        "entry": "supervisor",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E05_cli_env_illegal",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "jarvis.cli",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E06_launch_env_illegal",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "launch.pyw",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E07_gate_env_illegal",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\Jarvis",
+        "writes_during_plan": null,
+        "entry": "gate_on_verify.py",
+        "exit_code": 2,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E08_app_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E09_inference_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E10_supervisor_arg_empty_env_set",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "",
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "supervisor",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E11_app_prod_data_dir",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "REJECT",
+      "actual": "REJECT",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\Jarvis\\data",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 4,
+        "a_file_count": 0,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E12_app_only_arg",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E13_app_only_env",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "app.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E14_inference_only_env",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": null,
+        "env": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "writes_during_plan": null,
+        "entry": "inference_main.py",
+        "exit_code": 1,
+        "a_file_count": 8,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-AFTER-E15_core_only_arg",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV 整改后验证（entry）",
+      "expected": "START",
+      "actual": "START",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-verify-after.json",
+        "sha256": "048baca5d9d3449e41a8c83c786a609c706106ebc883801309314a8aaf88bdab",
+        "bytes": 29233
+      },
+      "detail": {
+        "arg": "E:\\DLOS-PREDEPLOY-FARG\\rootA",
+        "env": null,
+        "writes_during_plan": null,
+        "entry": "core_main.py",
+        "exit_code": 1,
+        "a_file_count": 18,
+        "b_file_count": 0,
+        "code_root_logs_created": false
+      }
+    },
+    {
+      "test_id": "FARG-INACC-N01_plan_inaccessible",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV ACL 拒写测试根",
+      "expected": "REJECT / exit 4 / 零写入",
+      "actual": "REJECTED",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-inaccessible-after.json",
+        "sha256": "457d0ac6329e11aba076146c629369446c5d419a7a69a6ae5469270cf1c4c334",
+        "bytes": 2011
+      },
+      "detail": {
+        "writes": [],
+        "tail": null,
+        "detail": {
+          "mode": "test",
+          "boundary_check": "REJECTED",
+          "violations": [
+            "test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "FARG-INACC-N02_app_inaccessible_arg",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV ACL 拒写测试根",
+      "expected": "REJECT / exit 4 / 零写入",
+      "actual": "exit=4",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-inaccessible-after.json",
+        "sha256": "457d0ac6329e11aba076146c629369446c5d419a7a69a6ae5469270cf1c4c334",
+        "bytes": 2011
+      },
+      "detail": {
+        "writes": [],
+        "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)",
+        "exit_code": 4
+      }
+    },
+    {
+      "test_id": "FARG-INACC-N03_app_inaccessible_env",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV ACL 拒写测试根",
+      "expected": "REJECT / exit 4 / 零写入",
+      "actual": "exit=4",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-inaccessible-after.json",
+        "sha256": "457d0ac6329e11aba076146c629369446c5d419a7a69a6ae5469270cf1c4c334",
+        "bytes": 2011
+      },
+      "detail": {
+        "writes": [],
+        "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)",
+        "exit_code": 4
+      }
+    },
+    {
+      "test_id": "FARG-INACC-N04_app_inaccessible_conflict",
+      "wp": "WP02",
+      "phase": "after-remediation",
+      "purpose": "F-ARG-ENV ACL 拒写测试根",
+      "expected": "REJECT / exit 4 / 零写入",
+      "actual": "exit=4",
+      "pass": true,
+      "evidence": {
+        "path": "02-wp02-farg-env/farg-inaccessible-after.json",
+        "sha256": "457d0ac6329e11aba076146c629369446c5d419a7a69a6ae5469270cf1c4c334",
+        "bytes": 2011
+      },
+      "detail": {
+        "writes": [],
+        "tail": "[错误] 隔离边界检查失败，拒绝启动：\r\n  - test_root_conflict: multiple sources disagree (--test-root='E:\\\\DLOS-PREDEPLOY-FARG-NOPERM\\\\locked' -> E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked; JARVIS_TEST_ROOT='E:\\\\DLOS-PREDEPLOY-FARG-NOPERM\\\\other' -> E:\\DLOS-PREDEPLOY-FARG-NOPERM\\other)\r\n  - test_root: no write permission on existing ancestor E:\\DLOS-PREDEPLOY-FARG-NOPERM\\locked (winerror=5)",
+        "exit_code": 4,
+        "other_writes": []
+      }
+    },
+    {
+      "test_id": "WP03-REGISTRY-10",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "10 个部署文件全部属于批准范围、全部存在于候选、config.toml 字节一致",
+      "expected": "count=10, all_in_scope=true, all_present=true, config unchanged=true",
+      "actual": "count=10 in_scope=True present=True config_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-scope-audit.json",
+        "sha256": "e3defb2a66f04537a490b83730076fac482d8ca66a1c53fa80fa1af8af4ac74d",
+        "bytes": 16913
+      }
+    },
+    {
+      "test_id": "WP03-CHANGED-SETS",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "候选/冻结/现场三方差异集合",
+      "expected": "现场→候选语义变化 10；冻结→整改 7",
+      "actual": "remediation_changed=7 candidate_equals_site=0",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-scope-audit.json",
+        "sha256": "e3defb2a66f04537a490b83730076fac482d8ca66a1c53fa80fa1af8af4ac74d",
+        "bytes": 16913
+      }
+    },
+    {
+      "test_id": "WP03-DEPS",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "import 闭包解析（无第三方依赖、无未解析本地模块）",
+      "expected": "third_party=[]，unresolved_local=[]",
+      "actual": "local_module_count=109 third_party=None unresolved_local=[]",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-scope-audit.json",
+        "sha256": "e3defb2a66f04537a490b83730076fac482d8ca66a1c53fa80fa1af8af4ac74d",
+        "bytes": 16913
+      }
+    },
+    {
+      "test_id": "WP03-BEHAVIOUR-SCAN",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "相对现场新增行扫描（网络/ctypes/subprocess/env/write/ACL 特权）",
+      "expected": "仅 launch.pyw 5 处本机 127.0.0.1:8765 探测；无外部网络；无新增提权",
+      "actual": "{\".uishot/gate_on_verify.py\": {\"network\": 0, \"win32_ctypes\": 1, \"acl_priv\": 0}, \"app.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"core_main.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"inference_main.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"jarvis/cli.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"jarvis/config.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"jarvis/entry.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"jarvis/isolation.py\": {\"network\": 0, \"win32_ctypes\": 47, \"acl_priv\": 5}, \"jarvis/supervisor.py\": {\"network\": 0, \"win32_ctypes\": 0, \"acl_priv\": 0}, \"launch.pyw\": {\"network\": 5, \"win32_ctypes\": 0, \"acl_priv\": 0}}",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-scope-audit.json",
+        "sha256": "e3defb2a66f04537a490b83730076fac482d8ca66a1c53fa80fa1af8af4ac74d",
+        "bytes": 16913
+      }
+    },
+    {
+      "test_id": "WP03-WRITE-ANCHORS",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "写锚点定位（13 处均在测试根派生路径或生产 Paths）",
+      "expected": "13 处写锚点；无跨目录写入",
+      "actual": "anchors=13",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-scope-audit.json",
+        "sha256": "e3defb2a66f04537a490b83730076fac482d8ca66a1c53fa80fa1af8af4ac74d",
+        "bytes": 16913
+      }
+    },
+    {
+      "test_id": "WP03-DEPLOYMENT-FILES",
+      "wp": "WP03",
+      "phase": "scope",
+      "purpose": "10 个部署文件现场/冻结/整改后哈希表",
+      "expected": "10 行完整",
+      "actual": "files=10",
+      "pass": true,
+      "evidence": {
+        "path": "03-wp03-scope/wp03-deployment-files.json",
+        "sha256": "44f1e3dba1298beceb851df8110c9f3b17e911aa38c7f8d7d08c0e17e5581b3c",
+        "bytes": 3618
+      }
+    },
+    {
+      "test_id": "WP04-TESTROOT-COPY",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "独立复制测试根（Owner D-02：逐文件 SHA、nlink=1、非同一对象、无重解析点）",
+      "expected": "all_ok=true，23 文件 / 5,092,385,915 B",
+      "actual": "all_ok=True files=23 bytes=5092385915",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/test-root-manifest.json",
+        "sha256": "c5e7b37b978923b778decfa2aae714e9ab7f00d1c512f06430a0151a34e55ef2",
+        "bytes": 12786
+      }
+    },
+    {
+      "test_id": "GATE-01",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "启动后公开 auth 状态：require_auth=true、未解锁、未建档  require_auth=True unlocked=False initialized=False",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-02",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "未带会话访问 /api/state → 401 未解锁  HTTP 401 need_unlock=True",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-03",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "伪造会话令牌访问 /api/state → 401  HTTP 401",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-04",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "未解锁 POST /api/command → 401 且不执行  HTTP 401",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-05",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "未解锁 WebSocket /ws 升级 → 401  HTTP 401",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-06",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "首次建档 /api/auth/setup（仅密码策略）→ 建档并返回会话  factors=['password'] ttl=1800s",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-07",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "带会话访问 /api/state → 200 且 require_auth=true；auth/status unlocked=true  version=0.35.8 actions=19 unlocked=True",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-08",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "带会话 WebSocket /ws?s=<session> 升级 → 101  HTTP 101",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-09",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "解锁后真实链路：列桌面（规则命中，report verified）  147 项，475ms",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-10",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "解锁后记忆写入：/api/facts 可见  已写入",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-11",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "解锁后确认路径：移动文件 → need_confirm → 拒绝 → denied + 审计  审计 3 条，状态 ['denied', 'verified']",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-12",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "锁定 /api/auth/lock → 旧会话立即 401  lock ok，旧会话 HTTP 401",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-13",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "错误密码解锁被拒（不返回会话）  reason_code=bad_password",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-14",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "完整门禁（真实模型）",
+      "expected": "ok",
+      "actual": "正确密码重新解锁 → 新会话可访问 /api/state  新会话 ok，unlocked=True",
+      "pass": true,
+      "evidence": {
+        "path": "09-logs/wp04-gate.log",
+        "sha256": "c3eebddd3d7324a72c28d8adc0b0db805308bc3a9806a0958d96933d5ef73ab4",
+        "bytes": 5759
+      }
+    },
+    {
+      "test_id": "GATE-SUMMARY",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "门禁汇总：14/14 且代码快照前后一致、临时目录已清理",
+      "expected": "通过 14 / 14；end_snapshot_match=true",
+      "actual": "parsed_ok=14 end_snapshot_match=True snapshot={'file_count': 145, 'digest_sha256': '05528ff1eaeda653edb50131dec40ac3c874b5e1ed0aba947c448271482c2990'}",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/gate-identity.json",
+        "sha256": "d090a59203426a574081c423c724564f5be7834dfd8e406c94194ddcfd5b93da",
+        "bytes": 3306
+      }
+    },
+    {
+      "test_id": "ENTRY-S01_app",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 app.py（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=1 elapsed=40.17 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "ENTRY-S02_core_main",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 core_main.py（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=1 elapsed=40.16 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "ENTRY-S03_inference_main",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 inference_main.py（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=1 elapsed=40.15 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "ENTRY-S04_supervisor",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 jarvis.supervisor（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=1 elapsed=3.15 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "ENTRY-S05_launch_pyw",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 launch.pyw（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=1 elapsed=7.67 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "ENTRY-S06_cli",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "启动入口 jarvis.cli（独立测试根）",
+      "expected": "PASS（正向标记；候选目录与正式目录未变；进程树已终止）",
+      "actual": "pass=True markers_ok=True exit=0 elapsed=3.06 candidate_unchanged=True formal_unchanged=True",
+      "pass": true,
+      "evidence": {
+        "path": "04-wp04-regression/entry-start-tests.json",
+        "sha256": "aad47809aea0d32367da3832f866b71f9f52953805843455e53daf5ed8b4fcd0",
+        "bytes": 5170
+      }
+    },
+    {
+      "test_id": "DRILL-DEPLOY",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "回滚演练：部署 10 个登记文件，未登记文件零变化",
+      "expected": "rc=0, 10/10 匹配, unregistered_changed=[]",
+      "actual": "rc=0 matched=10 unreg=[]",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-drill.json",
+        "sha256": "2f0e44a34df8df463f1caf49a010943fef3c55010b38a74cc6a6ba3a10753c72",
+        "bytes": 1208
+      }
+    },
+    {
+      "test_id": "DRILL-FUNCTIONAL",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "回滚演练：部署后功能验证（正式根拒绝 / 参数环境矛盾拒绝且零写入）",
+      "expected": "launch rc=4 且拒绝；app 矛盾 rc=4 且零写入",
+      "actual": "{\"launch_formal_root_rc\": 4, \"launch_preflight_reject\": true, \"arg_env_conflict_rc\": 4, \"arg_env_conflict_rejected\": true, \"conflict_no_writes\": true, \"isolation_module_from_target\": true, \"ok\": true}",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-drill.json",
+        "sha256": "2f0e44a34df8df463f1caf49a010943fef3c55010b38a74cc6a6ba3a10753c72",
+        "bytes": 1208
+      }
+    },
+    {
+      "test_id": "DRILL-MISMATCH",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "回滚演练负面：篡改后再次部署 → 版本不匹配停止且零写入",
+      "expected": "rc=3, version_mismatch_no_writes, zero_writes=true",
+      "actual": "{\"rc\": 3, \"stopped_reason\": \"version_mismatch_no_writes\", \"zero_writes\": true, \"ok\": true}",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-drill.json",
+        "sha256": "2f0e44a34df8df463f1caf49a010943fef3c55010b38a74cc6a6ba3a10753c72",
+        "bytes": 1208
+      }
+    },
+    {
+      "test_id": "DRILL-ROLLBACK",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "回滚演练：10/10 恢复（9 还原 + isolation.py 精确删除），快照等于基线",
+      "expected": "rc=0, snapshot_equals_baseline=true",
+      "actual": "rc=0 restored=10 added_removed=True equals=True digest=2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-drill.json",
+        "sha256": "2f0e44a34df8df463f1caf49a010943fef3c55010b38a74cc6a6ba3a10753c72",
+        "bytes": 1208
+      }
+    },
+    {
+      "test_id": "DRILL-FORMAL-CLEAN",
+      "wp": "WP04",
+      "phase": "regression",
+      "purpose": "回滚演练：正式现场未触碰 + 模拟现场/冲突目录已清理",
+      "expected": "formal_untouched=true, simulated_site_cleaned=true",
+      "actual": "formal_untouched=True cleaned=True",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-drill.json",
+        "sha256": "2f0e44a34df8df463f1caf49a010943fef3c55010b38a74cc6a6ba3a10753c72",
+        "bytes": 1208
+      }
+    },
+    {
+      "test_id": "SITE-REPO",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "正式源码仓库 HEAD/branch/diff/untracked 与基线一致",
+      "expected": "identical_to_baseline=true",
+      "actual": "{\"head\": \"e0171d8d45b189ed1034cab2a69570ecee786b44\", \"branch\": \"master\", \"tracked_diff_numstat\": \"\", \"tracked_diff_bytes\": 0, \"staged_diff_numstat\": \"\", \"staged_diff_bytes\": 0, \"untracked_file_count\": 5172, \"untracked_list_sha256\": \"9d06319eecc96c88e0cfa3fc3e992765e44cf475676f6a2a4da1e0c2cf295938\"}",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-REGISTERED-10",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "10 个登记文件正式侧哈希与部署前备份一致",
+      "expected": "checked=10, mismatches=[]",
+      "actual": "checked=10 ok=True",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-FORMAL-ROOT",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "正式目录 E:\\Jarvis 全量指纹 + audit.jsonl",
+      "expected": "1,511 文件 / 9,465,126,632 B，无新增/删除/变化/重解析点，audit 142 条",
+      "actual": "files=1511 bytes=9465126632 added=0 removed=0 changed=0 reparse=0 audit=8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970 n=142",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-ACL-22",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "22 项 ACL 只读比较：DACL SDDL 与 Owner D-01 一致，对象身份未变",
+      "expected": "22/22 match expected_after；identity_unchanged=true",
+      "actual": "targets=22 all_match=True mismatches=0",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-SHORTCUT",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "桌面快捷方式未变",
+      "expected": "2,453 B / 3464bdd2… / mtime 未变",
+      "actual": "{\"exists\": true, \"bytes\": 2453, \"sha256\": \"3464bdd2b0978dc156ed39ea2472c78fab0dd34269f231f86aa34e986bbddae3\", \"mtime_utc\": \"2026-12-05T04:35:25Z\"}",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-PROCESS-PORT",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "无正式根进程、无本轮遗留进程、8765 无监听",
+      "expected": "formal_root_processes=[], review_leftovers=[], port_8765_listeners=[]",
+      "actual": "formal=0 leftovers=0 listeners=0",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-TESTROOTS",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "测试根与正式目录无交叉",
+      "expected": "none_equals_or_inside_formal=true",
+      "actual": "{\"roots\": [\"E:\\\\DLOS-PREDEPLOY-REVIEW-TEST\", \"E:\\\\DLOS-PREDEPLOY-FARG\", \"E:\\\\DLOS-PREDEPLOY-FARG-NOPERM\"], \"none_equals_or_inside_formal\": true}",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "SITE-STATUS",
+      "wp": "WP05",
+      "phase": "site-protection",
+      "purpose": "WP05 总结论",
+      "expected": "status=PASS, findings=[]",
+      "actual": "status=PASS findings=[]",
+      "pass": true,
+      "evidence": {
+        "path": "05-wp05-site-protection/site-protection.json",
+        "sha256": "51740dc2de66e66237ead6eefd3cf1c2a28f4c4b8f047b69d1104f041e18df0b",
+        "bytes": 11237
+      }
+    },
+    {
+      "test_id": "WP06-DRILLED-SCOPE",
+      "wp": "WP06",
+      "phase": "rollback-audit",
+      "purpose": "演练范围 10 文件（9 替换 + 1 新增）全部可逆",
+      "expected": "drill_all_ok=true, deploy_ok=true, mismatch_zero_writes=true, rollback_snapshot_equals_baseline=true",
+      "actual": "{\"registered_files\": 10, \"replaced_existing\": 9, \"newly_added\": [\"jarvis/isolation.py\"], \"drill_all_ok\": true, \"deploy_ok\": true, \"mismatch_zero_writes\": true, \"rollback_snapshot_equals_baseline\": true}",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-coverage-audit.json",
+        "sha256": "eaeff48e3b3199c0fffb837d7e6272fc0e2227081a145865f343bef684f6e0dd",
+        "bytes": 5588
+      }
+    },
+    {
+      "test_id": "WP06-UNCOVERED",
+      "wp": "WP06",
+      "phase": "rollback-audit",
+      "purpose": "未覆盖范围清单（运行状态/数据/ACL/快捷方式/config/其余701文件/中断/__pycache__/首次启动运行时数据）",
+      "expected": "明确列出 9 项，不声称完整保障",
+      "actual": "not_covered=9",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-coverage-audit.json",
+        "sha256": "eaeff48e3b3199c0fffb837d7e6272fc0e2227081a145865f343bef684f6e0dd",
+        "bytes": 5588
+      }
+    },
+    {
+      "test_id": "WP06-OLD-SCRIPT-STALE",
+      "wp": "WP06",
+      "phase": "rollback-audit",
+      "purpose": "输入包旧回滚脚本登记表复核",
+      "expected": "7 个文件哈希因整改变化，旧脚本不能直接用于整改后候选",
+      "actual": "stale_entries=7",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-coverage-audit.json",
+        "sha256": "eaeff48e3b3199c0fffb837d7e6272fc0e2227081a145865f343bef684f6e0dd",
+        "bytes": 5588
+      }
+    },
+    {
+      "test_id": "WP06-MISSING-PROTECTIONS",
+      "wp": "WP06",
+      "phase": "rollback-audit",
+      "purpose": "部署前仍缺少的保护措施",
+      "expected": "明确列出 4 项",
+      "actual": "items=4",
+      "pass": true,
+      "evidence": {
+        "path": "06-wp06-rollback/rollback-coverage-audit.json",
+        "sha256": "eaeff48e3b3199c0fffb837d7e6272fc0e2227081a145865f343bef684f6e0dd",
+        "bytes": 5588
+      }
+    }
+  ]
+}

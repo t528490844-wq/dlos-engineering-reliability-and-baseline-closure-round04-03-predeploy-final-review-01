@@ -1,0 +1,1 @@
+{"drilled_files": 10, "stale_entries": ["app.py", "core_main.py", "inference_main.py", "jarvis/config.py", "jarvis/entry.py", "jarvis/isolation.py", "jarvis/supervisor.py"], "drill_all_ok": true}

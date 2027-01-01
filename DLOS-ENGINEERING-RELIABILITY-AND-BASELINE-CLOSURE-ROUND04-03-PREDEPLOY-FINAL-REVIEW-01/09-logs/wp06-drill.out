@@ -1,0 +1,6 @@
+baseline: {'file_count': 82, 'digest': '2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0'}
+deploy: {'rc': 0, 'ok': True, 'registered_matched': 10, 'unregistered_changed': []}
+applied: {'launch_formal_root_rc': 4, 'launch_preflight_reject': True, 'arg_env_conflict_rc': 4, 'arg_env_conflict_rejected': True, 'conflict_no_writes': True, 'isolation_module_from_target': True, 'ok': True}
+mismatch: {'rc': 3, 'stopped_reason': 'version_mismatch_no_writes', 'zero_writes': True, 'ok': True}
+rollback: {'rc': 0, 'ok': True, 'registered_restored': 10, 'added_file_removed': True, 'snapshot_equals_baseline': True, 'baseline_digest': '2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0', 'after_rollback_digest': '2bf4864fbda3b5af1ecae812714faca6e7c377d386829ac5a5d58e68741c8ab0'}
+ROLLBACK DRILL all_ok= True

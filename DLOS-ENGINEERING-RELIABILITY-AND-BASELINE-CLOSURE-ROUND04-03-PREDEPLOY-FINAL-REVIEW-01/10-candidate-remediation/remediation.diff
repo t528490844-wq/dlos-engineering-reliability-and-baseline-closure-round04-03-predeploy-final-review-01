@@ -1,0 +1,265 @@
+--- candidate-frozen/app.py
++++ candidate-remediated/app.py
+@@ -33,7 +33,7 @@
+     ap.add_argument("--no-browser", action="store_true", help="不自动打开窗口")
+     ap.add_argument("--no-model", action="store_true", help="本次不加载模型")
+     ap.add_argument("--data-dir", default="", help="覆盖数据目录（测试/隔离用）")
+-    ap.add_argument("--test-root", default="", help="独立测试根目录（激活隔离硬检查）")
++    ap.add_argument("--test-root", default=None, help="独立测试根目录（激活隔离硬检查）")
+     ap.add_argument("--inference", default="", help="推理服务地址（留空=单进程）")
+     ap.add_argument("--token", default="", help="推理服务令牌")
+     ap.add_argument("--endpoint-file", default="", help="推理服务端点文件")
+
+--- candidate-frozen/core_main.py
++++ candidate-remediated/core_main.py
+@@ -30,7 +30,7 @@
+     ap.add_argument("--port", type=int, default=0, help="界面端口，0 表示自动分配")
+     ap.add_argument("--no-browser", action="store_true", help="不自动打开窗口")
+     ap.add_argument("--data-dir", default="", help="覆盖数据目录")
+-    ap.add_argument("--test-root", default="", help="独立测试根目录（激活隔离硬检查）")
++    ap.add_argument("--test-root", default=None, help="独立测试根目录（激活隔离硬检查）")
+     ap.add_argument("--inference", default="", help="推理服务地址")
+     ap.add_argument("--token", default=os.environ.get("JARVIS_INFERENCE_TOKEN", ""),
+                     help="推理服务令牌")
+
+--- candidate-frozen/inference_main.py
++++ candidate-remediated/inference_main.py
+@@ -28,6 +28,7 @@
+ 
+ from jarvis import __version__  # noqa: E402
+ from jarvis.config import load as load_config  # noqa: E402
++from jarvis.isolation import IsolationError  # noqa: E402
+ from jarvis.inference.backends import ModelManager  # noqa: E402
+ from jarvis.inference.service import load_async, serve  # noqa: E402
+ 
+@@ -50,7 +51,7 @@
+     ap.add_argument("--no-model", action="store_true", help="不自动加载模型")
+     ap.add_argument("--endpoint-file", default="", help="把端点信息写到这里")
+     ap.add_argument("--data-dir", default="", help="覆盖数据目录")
+-    ap.add_argument("--test-root", default="", help="独立测试根目录（激活隔离硬检查）")
++    ap.add_argument("--test-root", default=None, help="独立测试根目录（激活隔离硬检查）")
+     args = ap.parse_args()
+ 
+     try:
+@@ -58,11 +59,13 @@
+     except Exception:
+         pass
+ 
+-    # 纯预检在 load_config 内完成（测试模式越界抛 IsolationError，未写入任何文件）
+-    cfg = load_config(ROOT, test_root=(args.test_root or None), data_dir=(args.data_dir or None))
+-    test_root_active = args.test_root or os.environ.get("JARVIS_TEST_ROOT", "")
+-    if not test_root_active.strip():
+-        test_root_active = ""
++    # 纯预检在 load_config 内完成（测试模式越界或来源矛盾抛 IsolationError，未写入任何文件）
++    try:
++        cfg = load_config(ROOT, test_root=args.test_root, data_dir=(args.data_dir or None))
++    except IsolationError as e:
++        print(f"  [错误] {e}", flush=True)
++        return 4
++    test_root_active = (args.test_root or os.environ.get("JARVIS_TEST_ROOT", "") or "").strip()
+     if args.endpoint_file and test_root_active:
+         from jarvis.isolation import validate_output_path
+         validate_output_path(args.endpoint_file, test_root=test_root_active)
+
+--- candidate-frozen/jarvis/config.py
++++ candidate-remediated/jarvis/config.py
+@@ -19,7 +19,7 @@
+ from pathlib import Path
+ 
+ from .isolation import (ENV_TEST_ROOT, IsolationError, initialize_test_paths, normalize,
+-                        pure_preflight)
++                        pure_preflight, test_root_conflicts)
+ 
+ DEFAULT_ROOT = r"E:\Jarvis"
+ 
+@@ -177,7 +177,17 @@
+ 
+     pc = raw.get("paths", {})
+     iso = raw.get("isolation", {})
+-    raw_tr = test_root or os.environ.get(ENV_TEST_ROOT) or iso.get("test_root") or ""
++    env_tr = os.environ.get(ENV_TEST_ROOT)
++    cfg_tr = iso.get("test_root")
++    # F-ARG-ENV：显式 --test-root / 环境变量 / config [isolation].test_root 互相矛盾时
++    # 一律拒绝启动（边界检查 REJECTED），不再用静默优先级掩盖。
++    conflicts = test_root_conflicts(explicit=test_root, env=env_tr, config=cfg_tr)
++    if test_root is not None and str(test_root).strip():
++        raw_tr = str(test_root)
++    elif env_tr is not None and str(env_tr).strip():
++        raw_tr = env_tr
++    else:
++        raw_tr = cfg_tr or ""
+     tr = normalize(raw_tr) if str(raw_tr).strip() else None
+     explicit_data = data_dir or pc.get("data_dir")
+ 
+@@ -200,10 +210,20 @@
+ 
+     report = pure_preflight(
+         test_root=(str(raw_tr) if str(raw_tr).strip() else None),
++        config_test_root=(str(cfg_tr) if (cfg_tr is not None and str(cfg_tr).strip()) else None),
+         planned_paths=paths.writable_paths(),
+         data_dir=(str(explicit_data) if explicit_data else None),
+         config_source=p,
+     )
++    if conflicts:
++        report["mode"] = "test"
++        report["boundary_check"] = "REJECTED"
++        report["test_root_conflicts"] = list(conflicts)
++        existing = list(report.get("violations") or [])
++        for item in conflicts:
++            if item not in existing:
++                existing.append(item)
++        report["violations"] = existing
+     return raw, paths, report, p
+ 
+ 
+
+--- candidate-frozen/jarvis/entry.py
++++ candidate-remediated/jarvis/entry.py
+@@ -20,6 +20,7 @@
+ 
+ from . import __version__
+ from .config import load as load_config
++from .isolation import IsolationError, active_guard
+ from .desktop import frame
+ from .inference.backends import BackendError
+ from .inference.gateway import make_gateway
+@@ -154,15 +155,19 @@
+ def run(*, port: int = 0, no_browser: bool = False, no_model: bool = False,
+         data_dir: str = "", inference_url: str = "", token: str = "",
+         endpoint_file: str = "", root: Path | None = None,
+-        test_root: str = "") -> int:
++        test_root: str | None = None) -> int:
+     root = Path(root) if root else Path(__file__).resolve().parent.parent
+     try:
+         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+     except Exception:
+         pass
+ 
+-    cfg = load_config(root, test_root=test_root, data_dir=data_dir)
+-    from .isolation import IsolationError, active_guard
++    try:
++        cfg = load_config(root, test_root=test_root, data_dir=data_dir)
++    except IsolationError as e:
++        # F-ARG-ENV：预检/边界/来源矛盾都在任何写入前拒绝，给出明确错误。
++        print("  [错误] " + str(e))
++        return 4
+     guard = active_guard()
+     if guard is not None:
+         ok, problems = guard.verify()
+
+--- candidate-frozen/jarvis/isolation.py
++++ candidate-remediated/jarvis/isolation.py
+@@ -341,6 +341,42 @@
+     return normalize(raw)
+ 
+ 
++def test_root_conflicts(*, explicit: str | Path | None = None,
++                        env: str | None = None,
++                        config: str | None = None) -> list[str]:
++    """F-ARG-ENV：检测多个测试根来源之间的矛盾（纯函数，不做任何写入）。
++
++    - explicit 为 None 表示未给出 --test-root；显式空值（""/空白）不是"未给出"，
++      而是非法值，直接报告。
++    - env / config 为 None 或空白表示未设置（与既有语义一致）。
++    - 任意两个非空来源规范化后指向不同目录 → 矛盾，调用方必须拒绝启动，
++      不得用静默优先级掩盖。
++    """
++    out: list[str] = []
++    sources: dict[str, str] = {}
++    if explicit is not None:
++        s = str(explicit)
++        if not s.strip():
++            out.append("explicit --test-root is empty (omit the option instead of passing an empty value)")
++        else:
++            sources["--test-root"] = s
++    if env is not None and str(env).strip():
++        sources[ENV_TEST_ROOT] = str(env)
++    if config is not None and str(config).strip():
++        sources["config.toml [isolation].test_root"] = str(config)
++    if len(sources) > 1:
++        normalized: dict[str, str] = {}
++        for k, v in sources.items():
++            try:
++                normalized[k] = str(normalize(v))
++            except Exception:
++                normalized[k] = f"<unresolvable:{v!r}>"
++        if len(set(normalized.values())) > 1:
++            detail = "; ".join(f"{k}={v!r} -> {normalized[k]}" for k, v in sources.items())
++            out.append(f"test_root_conflict: multiple sources disagree ({detail})")
++    return out
++
++
+ def _planned_from_test_root(test_root: Path, data_dir: str | Path | None = None) -> dict[str, Path]:
+     r = test_root
+     paths = {
+@@ -371,21 +407,29 @@
+ 
+     返回机器可读报告；违规时 boundary_check="REJECTED"，由调用方决定拒绝或抛错。
+     """
+-    raw_tr = test_root or os.environ.get(ENV_TEST_ROOT) or config_test_root
++    env_tr = os.environ.get(ENV_TEST_ROOT)
++    conflicts = test_root_conflicts(explicit=test_root, env=env_tr, config=config_test_root)
++    if test_root is not None and str(test_root).strip():
++        raw_tr = test_root
++    elif env_tr is not None and str(env_tr).strip():
++        raw_tr = env_tr
++    else:
++        raw_tr = config_test_root
+     raw_tr_str = "" if raw_tr is None else str(raw_tr)
+     report: dict = {
+         "schema": "dlos.isolation.preflight.v2",
+         "writes_performed": False,
+         "prod_root": str(PROD_ROOT),
+         "raw_test_root": raw_tr_str,
+-        "mode": "test" if raw_tr_str.strip() else "production",
++        "mode": "test" if (raw_tr_str.strip() or conflicts) else "production",
+         "test_root": None,
+         "resolved_paths": {},
+         "extra_paths": {},
+         "permission_checks": [],
+         "reparse_points": [],
+-        "violations": [],
+-        "boundary_check": "NOT_APPLICABLE_PRODUCTION_MODE",
++        "violations": list(conflicts),
++        "test_root_conflicts": conflicts,
++        "boundary_check": "REJECTED" if conflicts else "NOT_APPLICABLE_PRODUCTION_MODE",
+     }
+     if not raw_tr_str.strip():
+         return report
+@@ -395,7 +439,7 @@
+ 
+     tr = normalize(raw_tr_str)
+     report["test_root"] = str(tr)
+-    violations: list[str] = []
++    violations: list[str] = list(conflicts)
+     violations += _path_syntax_violations(raw_tr_str, "test_root")
+     if data_dir:
+         violations += _path_syntax_violations(data_dir, "data_dir")
+
+--- candidate-frozen/jarvis/supervisor.py
++++ candidate-remediated/jarvis/supervisor.py
+@@ -355,20 +355,18 @@
+     ap.add_argument("--no-browser", action="store_true")
+     ap.add_argument("--data-dir", default="")
+     ap.add_argument("--endpoint-file", default="")
+-    ap.add_argument("--test-root", default="")
++    ap.add_argument("--test-root", default=None)
+     args = ap.parse_args(argv)
+ 
+-    tr = args.test_root or os.environ.get("JARVIS_TEST_ROOT", "")
+-    if not tr.strip():
+-        tr = ""
+-    # 纯预检在任何日志/目录写入之前（测试模式越界立即拒绝，不创建任何文件）
++    # 纯预检在任何日志/目录写入之前（测试模式越界或来源矛盾立即拒绝，不创建任何文件）
+     from .config import load as load_config, plan_config
+-    _raw, _paths, report, _cfg_p = plan_config(root, test_root=(tr or None),
++    _raw, _paths, report, _cfg_p = plan_config(root, test_root=args.test_root,
+                                                data_dir=(args.data_dir or None))
+     if report["mode"] == "test" and report["boundary_check"] != "PASS":
+         print("  [错误] 隔离预检失败，拒绝启动（未创建任何目录/日志）：\n  - "
+               + "\n  - ".join(report["violations"]))
+         return 4
++    tr = report["test_root"] or ""
+     if report["mode"] == "test":
+         try:
+             load_config(root, test_root=tr, data_dir=(args.data_dir or None))

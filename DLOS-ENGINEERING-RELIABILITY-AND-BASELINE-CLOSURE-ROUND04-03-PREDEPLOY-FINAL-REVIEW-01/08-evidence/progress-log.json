@@ -1,0 +1,126 @@
+{
+  "schema": "dlos.prefinalreview.progress-log.v1",
+  "generated_utc": "2027-01-01T11:43:30Z",
+  "note": "由各证据文件 generated_utc 与落盘 mtime 在交付前汇总；每一条均可由对应产物核验。",
+  "milestones": [
+    {
+      "utc": "2027-01-01T10:51:55Z",
+      "wp": "WP00",
+      "status": "PASS",
+      "artifact": "00-input-frozen/input-freeze.json",
+      "summary": "输入包 MANIFEST 869/869、SHA256SUMS 870/870、ZIP CRC 全通过"
+    },
+    {
+      "utc": "2027-01-01T10:54:01Z",
+      "wp": "WP01",
+      "status": "PASS_WITH_FINDINGS",
+      "artifact": "01-wp01-identity/wp01-identity-audit.json",
+      "summary": "候选树 775 文件；774/775 一致，仅 .git/index（F-WP01-01）；10 登记文件 all_ok"
+    },
+    {
+      "utc": "2027-01-01T11:05:24Z",
+      "wp": "WP02",
+      "status": "REPRODUCED",
+      "artifact": "02-wp02-farg-env/farg-repro-before.json",
+      "summary": "整改前矩阵 24/35，11 项失败（F-ARG-ENV 成立）"
+    },
+    {
+      "utc": "2027-01-01T11:07:46Z",
+      "wp": "WP02",
+      "status": "PASS",
+      "artifact": "02-wp02-farg-env/farg-verify-after.json",
+      "summary": "7 文件整改后矩阵 35/35"
+    },
+    {
+      "utc": "2027-01-01T11:08:02Z",
+      "wp": "WP02",
+      "status": "PASS",
+      "artifact": "02-wp02-farg-env/farg-inaccessible-after.json",
+      "summary": "ACL 拒写测试根 4/4，全部零写入"
+    },
+    {
+      "utc": "2027-01-01T11:08:30Z",
+      "wp": "WP02",
+      "status": "PASS",
+      "artifact": "10-candidate-remediation/remediation-manifest.json",
+      "summary": "整改后候选 711 文件 / 550,368,544 B / 69c9ce5a…；changed=7"
+    },
+    {
+      "utc": "2027-01-01T11:09:04Z",
+      "wp": "WP03",
+      "status": "PASS",
+      "artifact": "03-wp03-scope/wp03-scope-audit.json",
+      "summary": "范围 10 文件、依赖闭包无第三方、config 字节一致、13 写锚点"
+    },
+    {
+      "utc": "2027-01-01T11:13:20Z",
+      "wp": "WP04",
+      "status": "RUNNING",
+      "artifact": "04-wp04-regression/gate-identity.json",
+      "summary": "完整门禁开始（真实模型，独立测试根）"
+    },
+    {
+      "utc": "2027-01-01T11:14:05Z",
+      "wp": "WP04",
+      "status": "PASS",
+      "artifact": "09-logs/wp04-gate.log",
+      "summary": "门禁 14/14，end_snapshot_match=true，快照 145 文件 05528ff1…"
+    },
+    {
+      "utc": "2027-01-01T11:29:39Z",
+      "wp": "WP04",
+      "status": "PASS",
+      "artifact": "04-wp04-regression/test-root-manifest.json",
+      "summary": "独立测试根 23 文件 / 5,092,385,915 B，all_ok=true"
+    },
+    {
+      "utc": "2027-01-01T11:32:03Z",
+      "wp": "WP04",
+      "status": "PASS",
+      "artifact": "04-wp04-regression/entry-start-tests.json",
+      "summary": "全部启动入口 6/6，无残留进程，候选/正式目录未变"
+    },
+    {
+      "utc": "2027-01-01T11:32:46Z",
+      "wp": "WP04/WP06",
+      "status": "PASS",
+      "artifact": "06-wp06-rollback/rollback-drill.json",
+      "summary": "回滚演练 all_ok=True（部署 10/10、版本不匹配 rc=3 零写入、回滚=基线）"
+    },
+    {
+      "utc": "2027-01-01T11:33:22Z",
+      "wp": "WP05",
+      "status": "PASS",
+      "artifact": "05-wp05-site-protection/site-protection.json",
+      "summary": "正式仓库/正式目录 1,511 文件/audit 142 条/22 ACL/快捷方式/进程 全部与基线一致"
+    },
+    {
+      "utc": "2027-01-01T11:34:34Z",
+      "wp": "WP06",
+      "status": "PASS",
+      "artifact": "06-wp06-rollback/rollback-coverage-audit.json",
+      "summary": "旧脚本登记表 7 文件过期；未覆盖 9 项；缺保护 4 项"
+    },
+    {
+      "utc": "2027-01-01T11:40:00Z",
+      "wp": "WP07",
+      "status": "IN_PROGRESS",
+      "artifact": "07-reports/02-executive-summary.md",
+      "summary": "报告 02–07 落盘"
+    },
+    {
+      "utc": "2027-01-01T11:45:00Z",
+      "wp": "WP07",
+      "status": "IN_PROGRESS",
+      "artifact": "07-reports/01-README.md",
+      "summary": "报告 01、08–13 落盘"
+    },
+    {
+      "utc": "2027-01-01T11:43:30Z",
+      "wp": "WP07",
+      "status": "DELIVERED",
+      "artifact": "08-evidence/test-execution-ledger.json",
+      "summary": "测试台账 128 项（117 通过，11 项整改前失败保留；整改后 93/93）、INDEX、MANIFEST、SHA256SUMS、ZIP 与解压复验"
+    }
+  ]
+}

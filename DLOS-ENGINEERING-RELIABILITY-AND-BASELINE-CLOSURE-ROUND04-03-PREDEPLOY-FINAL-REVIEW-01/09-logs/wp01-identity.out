@@ -1,0 +1,52 @@
+{
+ "status": "PASS_WITH_FINDINGS",
+ "failures": [],
+ "findings": [
+  "F-WP01-01"
+ ],
+ "candidate_files": 775,
+ "digest_recomputed": "6313b8a5463246b214efdcf7e551cf42d1c2790d5e15de7a896a04cf424af505",
+ "declared_digest": "561528886fbe7406f796731c74475a576fc2ffc0b26cacdf3802751fe22f89a7",
+ "manifest_per_file_bad": [
+  {
+   "path": ".git/index",
+   "manifest_sha256": "284f8be0c2d7cbcf4aa83b44dc8554de0f545c91f3925aa16e2824afce4dd538",
+   "actual_sha256": "0ddcc350bb496936ffbe7571cb3b52b4724bdac9c43acc1450607bb171c732f8"
+  }
+ ],
+ "source_vs_frozen_diff": [
+  ".git/index"
+ ],
+ "git_head": "e0171d8d45b189ed1034cab2a69570ecee786b44",
+ "branch": "master",
+ "describe": "v0.35.8-5-ge0171d8",
+ "semantic_changed": [
+  ".uishot/gate_on_verify.py",
+  "app.py",
+  "core_main.py",
+  "inference_main.py",
+  "jarvis/cli.py",
+  "jarvis/config.py",
+  "jarvis/entry.py",
+  "jarvis/isolation.py",
+  "jarvis/supervisor.py",
+  "launch.pyw"
+ ],
+ "crlf_only": 150,
+ "identical": 551,
+ "only_in_candidate": [
+  "jarvis/isolation.py"
+ ],
+ "only_in_site_count": 6735,
+ "deploy_files_all_ok": true,
+ "third_party": [
+  ".",
+  ".config",
+  ".desktop",
+  ".inference.backends",
+  ".inference.gateway",
+  ".isolation",
+  ".server.app",
+  "app"
+ ]
+}

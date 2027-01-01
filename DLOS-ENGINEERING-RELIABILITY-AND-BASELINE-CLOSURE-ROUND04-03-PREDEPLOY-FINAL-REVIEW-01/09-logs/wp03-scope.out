@@ -1,0 +1,28 @@
+{
+ "status": "PASS",
+ "failures": [],
+ "changed_vs_site": [
+  ".uishot/gate_on_verify.py",
+  "app.py",
+  "core_main.py",
+  "inference_main.py",
+  "jarvis/cli.py",
+  "jarvis/config.py",
+  "jarvis/entry.py",
+  "jarvis/isolation.py",
+  "jarvis/supervisor.py",
+  "launch.pyw"
+ ],
+ "changed_vs_frozen": [
+  "app.py",
+  "core_main.py",
+  "inference_main.py",
+  "jarvis/config.py",
+  "jarvis/entry.py",
+  "jarvis/isolation.py",
+  "jarvis/supervisor.py"
+ ],
+ "third_party": [],
+ "unresolved_local": [],
+ "config_unchanged": true
+}

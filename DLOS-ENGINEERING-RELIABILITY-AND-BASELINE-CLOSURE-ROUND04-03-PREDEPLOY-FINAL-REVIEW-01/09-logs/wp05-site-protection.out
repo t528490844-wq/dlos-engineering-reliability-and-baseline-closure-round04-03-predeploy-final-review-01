@@ -1,0 +1,31 @@
+{
+ "status": "PASS",
+ "repo_identical": true,
+ "registered_files_ok": true,
+ "formal_root_identical": true,
+ "formal_counts": [
+  1511,
+  9465126632
+ ],
+ "audit": [
+  "8f196894d07862eeffced9ba7fb669e0759a1bc90710210b0000f4d34e49a970",
+  142
+ ],
+ "acl_ok": true,
+ "shortcut_unchanged": true,
+ "processes": [
+  [
+   "python.exe",
+   37828,
+   false,
+   false
+  ],
+  [
+   "python.exe",
+   36988,
+   false,
+   false
+  ]
+ ],
+ "port_8765": []
+}

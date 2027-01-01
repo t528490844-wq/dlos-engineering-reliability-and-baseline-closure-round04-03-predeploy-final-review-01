@@ -1,0 +1,27 @@
+{
+  "schema": "dlos.prefinalreview.archive-verification.v1",
+  "captured_utc": "2027-01-01T11:43:53Z",
+  "zip_path": "C:\\Users\\SHAONVDEMENG\\Desktop\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01\\11-archive\\DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01.zip",
+  "zip_sha256": "4f9e19d667e97e60dcbefdf54b0aaa4e47c6eb887260e02ca4de1f059e406aff",
+  "zip_bytes": 534232014,
+  "checks": {
+    "zip_crc_test": "OK",
+    "member_count": 816,
+    "expected_member_count": 816,
+    "member_count_match": true,
+    "declared_uncompressed_bytes": 552189943,
+    "actual_extracted_bytes": 552189943,
+    "bytes_match": true,
+    "manifest_sha_ok": true,
+    "sha256sums_sha_ok": true,
+    "sha256sums_lines_ok": 815,
+    "sha256sums_lines_bad": [],
+    "missing": [],
+    "mismatches": [],
+    "extra": [],
+    "key_files_byte_identical": true,
+    "verify_root_cleaned": true,
+    "all_ok": true
+  },
+  "all_ok": true
+}

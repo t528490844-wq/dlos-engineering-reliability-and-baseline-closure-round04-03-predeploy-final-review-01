@@ -1,0 +1,24 @@
+{
+  "schema": "dlos.prefinalreview.archive-sidecar.v1",
+  "package": "DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01",
+  "generated_utc": "2027-01-01T11:43:43Z",
+  "zip": {
+    "path": "DLOS-ENGINEERING-RELIABILITY-AND-BASELINE-CLOSURE-ROUND04-03-PREDEPLOY-FINAL-REVIEW-01.zip",
+    "sha256": "4f9e19d667e97e60dcbefdf54b0aaa4e47c6eb887260e02ca4de1f059e406aff",
+    "bytes": 534232014,
+    "member_count": 816,
+    "uncompressed_bytes": 552189943
+  },
+  "manifest": {
+    "path": "11-archive/MANIFEST.json",
+    "sha256": "f875170cb6a7527b41125952fc5fb2a05eb70efb42c45fa50ff5c8e559382ea3",
+    "bytes": 176692,
+    "files": 814
+  },
+  "sha256sums": {
+    "path": "11-archive/SHA256SUMS.txt",
+    "sha256": "0235739497a0905ff2b10c610e26da3c262cc5f9ce5bcbb93df163c562ebcf9e",
+    "bytes": 120044,
+    "lines": 815
+  }
+}

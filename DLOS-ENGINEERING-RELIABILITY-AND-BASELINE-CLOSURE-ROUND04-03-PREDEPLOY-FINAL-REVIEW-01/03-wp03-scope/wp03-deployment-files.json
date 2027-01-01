@@ -1,0 +1,87 @@
+{
+  "schema": "dlos.prefinalreview.wp03.deployment-files.v1",
+  "generated_utc": "2027-01-01T11:09:04Z",
+  "note": "candidate_sha256 为整改后候选（remediation-candidate）的字节身份；site_before_sha256 为只读读取的正式现场当前字节身份。",
+  "files": [
+    {
+      "path": ".uishot/gate_on_verify.py",
+      "site_before_exists": true,
+      "site_before_sha256": "6330fcec66ab02c7c0b598de1d6fbfd017d5a5e1e08e8c592d5df5f08434f56a",
+      "candidate_sha256": "85713b835953a340966ee28512fcfcfb6f401dd67c89622caaa5f379a4517138",
+      "candidate_bytes": 23736,
+      "changed_by_remediation": false
+    },
+    {
+      "path": "app.py",
+      "site_before_exists": true,
+      "site_before_sha256": "a3f40a2bce6a1b9c37939e5ccbdec7f2bc604ecd475a59924d34d8393afc3b26",
+      "candidate_sha256": "1a70e919e905f901043664c0385106702150e0d04f24450721206e1c90fa6659",
+      "candidate_bytes": 2303,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "core_main.py",
+      "site_before_exists": true,
+      "site_before_sha256": "4645a7d4205614f14d66433cbde1a77096d72a0d48834a9c7961b7af1c385d96",
+      "candidate_sha256": "c760ff4d023fe6ad46f54027101bdea1d868d90ac524d0afb92bd85f73c9a60b",
+      "candidate_bytes": 2292,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "inference_main.py",
+      "site_before_exists": true,
+      "site_before_sha256": "2b34334550429811a97492ac98c810753fbd805ccaf22dfdbd9ceb8e322137a3",
+      "candidate_sha256": "7b8fa616024110bb95f664c97a0fc429efd6deba804266c32f2effdd212191b7",
+      "candidate_bytes": 5326,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "jarvis/cli.py",
+      "site_before_exists": true,
+      "site_before_sha256": "dd6113e4af2e6375beb70847073e69dd97ac1f2eba50b758e65ed89741e4a08b",
+      "candidate_sha256": "3fce2b68c248d9ea69a6ab80995da00b230eaa3f075aba804f6a5bb95a785727",
+      "candidate_bytes": 12544,
+      "changed_by_remediation": false
+    },
+    {
+      "path": "jarvis/config.py",
+      "site_before_exists": true,
+      "site_before_sha256": "6da0e27d65b7abe2c991ce4a9954ad8cb311051b6039fb804e612f4d1e5404f9",
+      "candidate_sha256": "93980592c0f7b41756b843d86e808e4681a24e78f0a1fe9e6c5bb31bd6e4353d",
+      "candidate_bytes": 12562,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "jarvis/entry.py",
+      "site_before_exists": true,
+      "site_before_sha256": "4d237e5256312b6337f94557128a838cbb845fa052807f8ce89e014d67d64bfb",
+      "candidate_sha256": "26c569c4e1434495a7446ed7a0de841783316fffd00f3626fd0f3a823c232d4a",
+      "candidate_bytes": 12094,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "jarvis/isolation.py",
+      "site_before_exists": false,
+      "site_before_sha256": null,
+      "candidate_sha256": "5f33ef4bfb85586b26901e7c2ce46f6b46e6b88251c4bfb126f51ba398f31958",
+      "candidate_bytes": 27808,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "jarvis/supervisor.py",
+      "site_before_exists": true,
+      "site_before_sha256": "4c1fcdc8cba93bd550931074b75e2ebec408508405b00533dca55eb6c6fdf07f",
+      "candidate_sha256": "eeb9c4a36196c4e9c673bae7cf792e46a9cc1db393cc32f7f7736f415be872fc",
+      "candidate_bytes": 17638,
+      "changed_by_remediation": true
+    },
+    {
+      "path": "launch.pyw",
+      "site_before_exists": true,
+      "site_before_sha256": "13802eba9f6fd3e47b212af3e12c9e2ffa01218146c83dc9f23ded524f693307",
+      "candidate_sha256": "ca3718022c696937ccf354a8bd9ac49d357d70960f1443b9a4cabe6638da8e2d",
+      "candidate_bytes": 8419,
+      "changed_by_remediation": false
+    }
+  ]
+}

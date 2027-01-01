@@ -1,0 +1,7 @@
+S01_app PASS markers= True cand_unchanged= True formal_unchanged= True
+S02_core_main PASS markers= True cand_unchanged= True formal_unchanged= True
+S03_inference_main PASS markers= True cand_unchanged= True formal_unchanged= True
+S04_supervisor PASS markers= True cand_unchanged= True formal_unchanged= True
+S05_launch_pyw PASS markers= True cand_unchanged= True formal_unchanged= True
+S06_cli PASS markers= True cand_unchanged= True formal_unchanged= True
+{"total": 6, "passed": 6, "failed": []}

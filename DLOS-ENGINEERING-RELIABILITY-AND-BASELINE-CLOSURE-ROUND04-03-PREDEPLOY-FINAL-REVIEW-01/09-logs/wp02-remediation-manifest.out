@@ -1,0 +1,15 @@
+{
+ "file_count": 711,
+ "changed": [
+  "app.py",
+  "core_main.py",
+  "inference_main.py",
+  "jarvis/config.py",
+  "jarvis/entry.py",
+  "jarvis/isolation.py",
+  "jarvis/supervisor.py"
+ ],
+ "digest": "69c9ce5aa3a978877e682f49008569a0739ae702c9e2c48b27701cdcf8dd8d7d",
+ "frozen_digest": "1c743c37e726f4cd515b29c71bd4c97900f86bdf2dcf1d958a0ec5dcc20751cf",
+ "total_bytes": 550368544
+}
